@@ -1,0 +1,27 @@
+# Local dependencies, build output and runtime data
+frontend/node_modules/
+frontend/dist/*
+!frontend/dist/.gitkeep
+build/
+.task/
+.cache/
+*.exe
+*.dll
+*.dylib
+*.so
+*.zip
+*.dmg
+*.apk
+*.ipa
+*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.keystore
+*.jks
+.DS_Store
+Thumbs.db

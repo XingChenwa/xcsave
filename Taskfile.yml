@@ -1,0 +1,20 @@
+version: '3'
+tasks:
+  bindings:
+    cmds:
+      - wails3 generate bindings -ts -i -clean=true
+  frontend:
+    cmds:
+      - npm --prefix frontend ci
+      - npm --prefix frontend run build
+  build:
+    cmds:
+      - task: frontend
+      - go build -tags production -trimpath -o build/ .
+  run:
+    cmds:
+      - go run .
+  test:
+    cmds:
+      - go test ./...
+      - npm --prefix frontend test

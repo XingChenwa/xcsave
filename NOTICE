@@ -1,0 +1,17 @@
+xcsave Public Core
+Copyright (c) 2026 xiaohaweb.com
+Project website: https://xcsave.fun/
+
+Application code uses the GNU General Public License, version 3; see LICENSE.
+This is an independently buildable general-purpose source candidate, derived
+from the xcsave 1.0.38 source stage. It is not the complete private client.
+
+The source uses Vue, Wails, Lucide and other third-party dependencies.
+Each dependency retains its own license. The project license does not
+replace dependency notices. A dependency inventory and copies of available
+license/notice files are provided under third_party/.
+
+No proprietary game artwork, optional fan-theme illustrations, bundled font
+files, private server implementation, deployment configuration, account data,
+or original repository history is distributed in this source candidate.
+The two example themes contain only color tokens and plain text.
