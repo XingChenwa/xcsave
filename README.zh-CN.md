@@ -2,7 +2,7 @@
 
 **PS5 与桌面端游戏存档管理器，支持模块化存档修改器。**
 
-[官网](https://xcsave.fun/) · [English](README.md) · [反馈问题](https://github.com/XingChenwa/xcsave/issues)
+[官网](https://xcsave.fun/) · [开发者文档](docs/README.zh-CN.md) · [Windows / macOS 下载](https://github.com/XingChenwa/xcsave/releases) · [English](README.md) · [反馈问题](https://github.com/XingChenwa/xcsave/issues)
 
 xcsave 是一款免费的 **PS5 与桌面端游戏存档管理器**，将存档浏览、存档库、备份和**针对不同游戏的存档修改器模块**整合到一个桌面工作区中。
 
@@ -25,6 +25,16 @@ xcsave 是一款免费的 **PS5 与桌面端游戏存档管理器**，将存档�
 本仓库提供 **xcsave Public Core**：使用 **Vue 3、TypeScript、Go 和 Wails 3** 构建、可独立运行的通用开源核心。已公开源码的范围为通用桌面界面、主题和普通本地文件管理。
 
 完整客户端的 PS5 设备流程和针对游戏的存档修改器模块不包含在此通用核心快照中。下方构建说明生成的是 **Public Core**。
+
+当前公开源码版本为 **1.0.46-public-core.1**，对应完整客户端 **1.0.46 / 11497** 的公开核心与接口文档。本次交付沿用已完成的 Windows 和 macOS 包，见[安装包与 SHA-256](docs/RELEASES.zh-CN.md)。
+
+## 模块开发者
+
+新增独立的 [Go WASI SDK](module-sdk/) 与[备注示例](examples/portable-note/)，可将已有 `http.Handler` 接入完整客户端。支持 1.0.31 的单次协议，以及 1.0.46 的 `stdio-stream-v1` 持续运行协议。
+
+[接入流程](docs/MODULE-INTEGRATION.zh-CN.md) · [四端与持续运行](docs/PORTABLE-MODULES.zh-CN.md) · [模块清单 Schema](docs/module.schema.json)
+
+WASI 包使用 `any / wasm32`；移动端兼容性需独立验收。上述 SDK 与 Public Core 分开使用。
 
 ## 当前开源核心可以怎么用？
 
@@ -110,6 +120,7 @@ npm --prefix frontend run dev
 ```powershell
 npm --prefix frontend test
 go test ./...
+node scripts/source-manifest.mjs --check
 .\build\xcsave-public-core.exe -version
 .\build\xcsave-public-core.exe -selftest
 ```

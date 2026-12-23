@@ -1,13 +1,15 @@
 {
   "name": "xcsave-public-core",
-  "version": "public-core-dev",
-  "sourceSnapshot": "1.0.38",
+  "version": "1.0.46-public-core.1",
+  "sourceSnapshot": "1.0.46",
   "completePrivateClient": false,
   "createdAt": "2026-12-23T05:10:48.720722+00:00",
   "includedScope": [
     "general UI",
     "local themes",
-    "ordinary file management"
+    "ordinary file management",
+    "module transport SDK and demonstration",
+    "developer documentation"
   ],
   "excludedScope": [
     "server and database",
@@ -19,24 +21,44 @@
   ],
   "files": [
     {
+      "file": ".gitattributes",
+      "bytes": 19,
+      "sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c"
+    },
+    {
+      "file": ".github/FUNDING.yml",
+      "bytes": 56,
+      "sha256": "22e051f46230133907b5044f7af617a659bc1073d001aa6ed6819b3bef9d60b1"
+    },
+    {
       "file": ".gitignore",
-      "bytes": 279,
-      "sha256": "817a2d90107f845eb944bb59ee88ba7ee69f0f9ea9baaec7514a33e3acf9383e"
+      "bytes": 292,
+      "sha256": "bd5e052608d1e84e7e2b1ad38dc8cdbf733fb2c7cf9a46dd75b59e64f9d51e73"
+    },
+    {
+      "file": "GITHUB_ABOUT.md",
+      "bytes": 493,
+      "sha256": "531aacd8a38fdca0339455094a17008fca65844818dc40c77fcd20d72a6da5dc"
     },
     {
       "file": "LICENSE",
-      "bytes": 35823,
-      "sha256": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809"
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
     },
     {
       "file": "NOTICE",
-      "bytes": 884,
-      "sha256": "585bdffbdb0afa9ffa733225599d5301b2ee5704fc1f8bbdf8d3ccab6e47521f"
+      "bytes": 882,
+      "sha256": "691ac643d79aff61154ec8844368832833047e4c9c8fcc0438a4e99fc1864b18"
     },
     {
       "file": "README.md",
-      "bytes": 4226,
-      "sha256": "6d9f8baa4b307dcc97b4b9440bba79572354e6a47cbe09288a500f8d2ed77df1"
+      "bytes": 8872,
+      "sha256": "c36036f16390269bb1bf6a79d1c73f47f8bba8ebc1756bfd2aa1f4b5e61825b5"
+    },
+    {
+      "file": "README.zh-CN.md",
+      "bytes": 7007,
+      "sha256": "5527e3910ad5ef00fd5ce4ac1e92ae64ec6150bb061ef7b1e45c62d1a525e378"
     },
     {
       "file": "Taskfile.yml",
@@ -57,6 +79,51 @@
       "file": "core_test.go",
       "bytes": 4468,
       "sha256": "fc1ce3ac90711f0498bb509b4f3a2ad4e49b942915aa2065d79557af3d8bed4c"
+    },
+    {
+      "file": "docs/MODULE-INTEGRATION.zh-CN.md",
+      "bytes": 3623,
+      "sha256": "47422930653d01a045093f47b66b67996457d03a7d007c0c5a1b3899df35e49a"
+    },
+    {
+      "file": "docs/PORTABLE-MODULES.zh-CN.md",
+      "bytes": 4111,
+      "sha256": "a744bf16e2ca24c0edec19faa9593a0afa0a4207487d405091ae141f427ee3bc"
+    },
+    {
+      "file": "docs/README.zh-CN.md",
+      "bytes": 1465,
+      "sha256": "fceb783d8817fd4247013c14cbb0ff0838ff4ed192cb2972ac6af183d05b4da8"
+    },
+    {
+      "file": "docs/RELEASES.zh-CN.md",
+      "bytes": 1226,
+      "sha256": "a805110fec4fcbe24e92a06ac6e82882d4a1e134e11f8244ed25fdfd9e3a5b58"
+    },
+    {
+      "file": "docs/module.schema.json",
+      "bytes": 10006,
+      "sha256": "55a0a8e930f243fb2b81fa526c09dc9cd6ebf4323457fbb530812af2f941a294"
+    },
+    {
+      "file": "examples/portable-note/README.md",
+      "bytes": 649,
+      "sha256": "cc4c735302cce0391db9df7f0a5d57f4fdce6e601d279f2ba59526d789c88cf2"
+    },
+    {
+      "file": "examples/portable-note/go.mod",
+      "bytes": 120,
+      "sha256": "037cf9e14962fa98cb11ed07e13457e875d74e1f213431fbf210c8a072786780"
+    },
+    {
+      "file": "examples/portable-note/main.go",
+      "bytes": 2209,
+      "sha256": "fae5d0b4953bcbf5687b00ce522336c467fcf692e9c1eee37e762f8fa1ac6b27"
+    },
+    {
+      "file": "examples/portable-note/module.json",
+      "bytes": 568,
+      "sha256": "35ae204c1c4e0ddeb001a588830f44778da3d8045567c41eaf320a0e32789f83"
     },
     {
       "file": "frontend/bindings/events/index.ts",
@@ -89,29 +156,24 @@
       "sha256": "9f4d7c7ed5b13b132e27c29ad43f64af54c2fe67bc5cb10f75a1010cdbb4616a"
     },
     {
-      "file": "frontend/dist/.gitkeep",
-      "bytes": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    {
       "file": "frontend/index.html",
       "bytes": 260,
       "sha256": "07c01b0263ef198652bee364a7fe1bb360e6fe5ffca9e335cd3f7218e755cf32"
     },
     {
       "file": "frontend/package-lock.json",
-      "bytes": 53204,
-      "sha256": "e3fc034cf044c1ee1725615df8ed1b43ab0898b2809941982bc9a04a43b983a5"
+      "bytes": 51667,
+      "sha256": "ef8a8ea187b1032fb1630805a9e2a36a37c00d640c3a6a845117213cc51dc059"
     },
     {
       "file": "frontend/package.json",
-      "bytes": 565,
-      "sha256": "678cf626d823e2aac8319099ee70967d943e7dd9c0e4c85ee0e5c428bbc801c3"
+      "bytes": 541,
+      "sha256": "f20daf25cda4349be7ad9b84de38184eb99f10cebdf0d53ea378ddf16fede1e4"
     },
     {
       "file": "frontend/src/App.vue",
-      "bytes": 21058,
-      "sha256": "1287fb6e203fa03b8af91d42f65f708f8737503b573646a9e2632935f59c50b9"
+      "bytes": 21683,
+      "sha256": "9162a2e4891d2ea062cd4b725b9f8e0186a52c37e35f452350d8f1d229b7a6af"
     },
     {
       "file": "frontend/src/api.ts",
@@ -130,8 +192,8 @@
     },
     {
       "file": "frontend/src/public-config.ts",
-      "bytes": 247,
-      "sha256": "89c2706b7a20c5e973bcde75df42a9c5b126f930342c26e977f7a0f41182b402"
+      "bytes": 430,
+      "sha256": "feeabc360ed7deb6ec5eaa84689f61ec00e20836f096da453715a9d917605c6b"
     },
     {
       "file": "frontend/src/style.css",
@@ -170,18 +232,43 @@
     },
     {
       "file": "main.go",
-      "bytes": 1376,
-      "sha256": "47eb0fa1044b63d2cbde7e07eb000cc382e0a34a5a8bffa375a8a2cd6a0c5977"
+      "bytes": 1381,
+      "sha256": "9a0bf185010fc9066567efb39c5011fd3f1044e6a0f113c309a7268ece8dbbd8"
+    },
+    {
+      "file": "module-sdk/README.md",
+      "bytes": 769,
+      "sha256": "e25b3c75267d5a9effbc22ed0631b930fb80681e4f02f6d48023d779782671c4"
+    },
+    {
+      "file": "module-sdk/go.mod",
+      "bytes": 36,
+      "sha256": "cb89e3084403b104a9c433ddf4f0cb2ff2e79c0803adeb9759fc7e21ffee04c9"
+    },
+    {
+      "file": "module-sdk/wasimodule/serve.go",
+      "bytes": 3140,
+      "sha256": "e7369a5ede98b61e927e2e7cb57ba052a8bcb8a469553a6e45ebd0bbde62898a"
+    },
+    {
+      "file": "module-sdk/wasimodule/serve_test.go",
+      "bytes": 2311,
+      "sha256": "4d511c76224e32fa53216e11c5c53a1ead99d155257b79b75509524c340c77b1"
+    },
+    {
+      "file": "scripts/source-manifest.mjs",
+      "bytes": 2138,
+      "sha256": "e8b711b09e280312118cfe7bcff881523568a7bffd7d364bb78125b6037d182d"
     },
     {
       "file": "third_party/DEPENDENCIES.json",
-      "bytes": 26336,
-      "sha256": "1858d8443206c66403ee337bacf79e19928641ed75c22c56d1b80918ae582ff5"
+      "bytes": 25301,
+      "sha256": "79036c57a460c65479e98bf836d2c2b093101d36f02886cff6709ddae37685a9"
     },
     {
       "file": "third_party/README.md",
-      "bytes": 500,
-      "sha256": "a5f37478998b2f82a7491726f92e6e6bf05ab222058c771de56b66e1df8c8d1b"
+      "bytes": 497,
+      "sha256": "a99904040f6837d8910b2aaf3c299dbc59d04554f5a5bc1362deb741f8a22dac"
     },
     {
       "file": "third_party/licenses/go/github.com_coder_websocket-v1.8.14/LICENSE.txt",
@@ -455,8 +542,8 @@
     },
     {
       "file": "third_party/licenses/npm/typescript-5.9.3/LICENSE.txt",
-      "bytes": 9197,
-      "sha256": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47"
+      "bytes": 9142,
+      "sha256": "a5e9f9b1575301c7a7a03508fdaa2e05a918cc17fd21c6e898096a96d6a34f61"
     },
     {
       "file": "third_party/licenses/npm/vite-7.3.8/LICENSE.md",
@@ -498,5 +585,7 @@
       "bytes": 1076,
       "sha256": "a56351045b45475385a9479d7310208ff0be9489babdb4e635fcea5d7dc1fb02"
     }
-  ]
+  ],
+  "updatedAt": "2026-12-23T17:36:55.392Z",
+  "hashEncoding": "UTF-8 text uses LF line endings; binary files use original bytes"
 }

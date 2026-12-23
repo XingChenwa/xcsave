@@ -2,7 +2,7 @@
 
 **A PS5 and desktop game-save manager with modular save editors.**
 
-[Website](https://xcsave.fun/) · [简体中文](README.zh-CN.md) · [Report an issue](https://github.com/XingChenwa/xcsave/issues)
+[Website](https://xcsave.fun/) · [Developer docs](docs/README.zh-CN.md) · [Windows / macOS downloads](https://github.com/XingChenwa/xcsave/releases) · [简体中文](README.zh-CN.md) · [Report an issue](https://github.com/XingChenwa/xcsave/issues)
 
 xcsave is a free **PS5 and desktop game-save manager**. It brings save browsing, a save library, backups, and **game-specific save-editor modules** into one desktop workspace.
 
@@ -25,6 +25,16 @@ Available editing features depend on the game, its module, the save format, and 
 This repository publishes **xcsave Public Core**, a standalone open-source subset built with **Vue 3, TypeScript, Go, and Wails 3**. The included source covers the general desktop interface, themes, and ordinary local file management.
 
 The full client's PS5 device workflows and game-specific save-editor modules are outside this public-core snapshot. The build instructions below produce **Public Core**.
+
+The current source version is **1.0.46-public-core.1**, with public-core and module-interface documentation referencing full client **1.0.46 / 11497**. This delivery reuses the existing Windows and macOS client packages; see [artifacts and SHA-256](docs/RELEASES.zh-CN.md).
+
+## Module developers
+
+The standalone [Go WASI SDK](module-sdk/) and [note example](examples/portable-note/) adapt ordinary `http.Handler` implementations to the full client's module transport. The SDK supports one request per instance (host 1.0.31+) and the retained `stdio-stream-v1` session (host 1.0.46+).
+
+[Integration guide](docs/MODULE-INTEGRATION.zh-CN.md) · [Portable transport](docs/PORTABLE-MODULES.zh-CN.md) · [Manifest schema](docs/module.schema.json)
+
+WASI packages use the `any / wasm32` target; mobile compatibility needs separate device validation. The SDK is separate from the Public Core application.
 
 ## What can I use this public core for?
 
@@ -139,6 +149,7 @@ Folder browsing supports up to 10,000 entries per directory. ZIP creation reject
 # Run after installing dependencies and building the frontend.
 npm --prefix frontend test
 go test ./...
+node scripts/source-manifest.mjs --check
 
 # Check the compiled desktop program.
 .\build\xcsave-public-core.exe -version
@@ -163,6 +174,9 @@ archive.go         Ordinary directory-to-ZIP creation
 core_test.go       Local file and archive tests
 main.go            Desktop entry point and command-line self-test
 third_party/       Dependency inventory and license notices
+module-sdk/        Standalone Go WASI transport adapter and tests
+examples/          Demonstration module using the SDK
+docs/              Integration, batch submission, releases and schema
 ```
 
 Bug reports and focused pull requests are welcome. Include your operating system, reproduction steps, and relevant logs with personal information removed.

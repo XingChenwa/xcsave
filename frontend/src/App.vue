@@ -3,7 +3,7 @@ import {computed,onMounted,onUnmounted,ref,watch} from 'vue';
 import {FolderOpen,Folder,FileText,Search,Archive,Download,Palette,Settings,Files,ArrowLeft,RefreshCw,ChevronRight,Globe,ImagePlus,Upload,X,MoreHorizontal,Check,Copy} from 'lucide-vue-next';
 import {api,demoMode,type FileItem,type FolderView} from './api';
 import {defaultTheme,parseTheme,readTheme,resolveTheme,type Theme,type Mode} from './theme';
-import {publicEndpoints} from './public-config';
+import {publicEndpoints,sourceSnapshot} from './public-config';
 type Page='files'|'themes'|'settings';
 const locale=ref<'system'|'zh-CN'|'en'>('system'),page=ref<Page>('files');
 const english=computed(()=>locale.value==='en'||locale.value==='system'&&!/^zh/i.test(navigator.language));
@@ -23,10 +23,11 @@ const words:Record<string,[string,string]>={
  importTheme:['导入主题 JSON','Import theme JSON'],exportTheme:['导出当前主题','Export current theme'],reset:['恢复默认主题','Reset theme'],
  background:['本地背景图','Local background'],backgroundHint:['选择 PNG、JPEG 或 WebP，最大 8 MiB。图片只保存在本机主题中。','Choose PNG, JPEG or WebP, up to 8 MiB. Images stay in your local theme.'],
  addImage:['选择背景图','Choose background'],removeImage:['移除背景','Remove background'],labels:['自定义文字','Custom labels'],themeName:['主题名称','Theme name'],
- language:['语言 / Language','Language'],source:['公开源码候选 · 通用核心','Open-source candidate · Public core'],scope:['通用界面、主题和普通文件管理。','General UI, themes and ordinary file management.'],
+ language:['语言 / Language','Language'],source:['公开源码 · 通用核心','Open source · Public core'],scope:['通用界面、主题和普通文件管理。','General UI, themes and ordinary file management.'],
  localOnly:['文件与主题保存在本地，程序不自动连接云端服务。','Files and themes stay local. The app does not automatically connect to cloud services.'],
  endpoints:['公开服务地址','Public service URLs'],endpointsHint:['这些地址属于公开客户端配置，不包含服务器登录或部署信息。','These are public client settings, without server login or deployment details.'],
  website:['官网','Website'],api:['公开 API','Public API'],updates:['更新接口','Update endpoint'],supported:['当前版本提供','Included here'],
+ project:['项目源码','Project source'],developers:['开发者文档','Developer documentation'],downloads:['客户端下载','Client downloads'],snapshot:['对应客户端版本','Client reference version'],resources:['项目与开发','Project & development'],
  features:['目录浏览、只读文本预览、分目录 ZIP 备份、ZIP 导出、主题导入导出和中英文界面。','Folder browsing, read-only text preview, ZIP backups by folder, ZIP export, theme import/export and Chinese/English UI.'],
  limit:['每个文件夹最多显示 10,000 个条目。归档不覆盖文件，也不跟随目录内的符号链接。','Folders are limited to 10,000 entries. Archives never overwrite existing files or follow internal symlinks.'],
  themeImported:['主题已导入','Theme imported'],imageLarge:['背景图必须小于 8 MiB','Background image must be smaller than 8 MiB'],themeLarge:['主题文件必须小于 12 MiB','Theme file must be smaller than 12 MiB'],
@@ -105,7 +106,7 @@ onUnmounted(()=>{media.removeEventListener('change',mediaChanged);window.removeE
    <div class="brand"><span class="brand-icon">x</span><div><strong>xcsave</strong><small>PUBLIC CORE</small></div></div>
    <span class="nav-label">{{t('source')}}</span>
    <nav><button :aria-label="nav('files')" :class="{active:page==='files'}" @click="page='files'"><Files :size="20"/><span>{{nav('files')}}</span><ChevronRight :size="14"/></button><button :aria-label="nav('themes')" :class="{active:page==='themes'}" @click="page='themes'"><Palette :size="20"/><span>{{nav('themes')}}</span><ChevronRight :size="14"/></button><button :aria-label="nav('settings')" :class="{active:page==='settings'}" @click="page='settings'"><Settings :size="20"/><span>{{nav('settings')}}</span><ChevronRight :size="14"/></button></nav>
-   <div class="sidebar-bottom"><span class="local-dot"/>{{t('scope')}}<small>1.0.38 source snapshot</small></div>
+   <div class="sidebar-bottom"><span class="local-dot"/>{{t('scope')}}<small>{{sourceSnapshot}} source snapshot</small></div>
   </aside>
   <div class="main-shell">
    <header class="topbar"><span>{{nav(page)}}</span><div><span class="edition">{{t('source')}}</span><button class="icon-button" :aria-label="t('website')" @click="api.openWebsite(publicEndpoints.website)"><Globe :size="18"/></button></div></header>
@@ -142,7 +143,9 @@ onUnmounted(()=>{media.removeEventListener('change',mediaChanged);window.removeE
     <section v-else class="settings-page">
      <div class="page-heading"><div><p class="eyebrow">PREFERENCES</p><h1>{{t('settings')}}</h1><p>{{t('localOnly')}}</p></div></div>
      <div class="card"><h2>{{t('language')}}</h2><div class="mode-options language-options"><button v-for="value in (['system','zh-CN','en'] as const)" :key="value" :aria-pressed="locale===value" @click="locale=value">{{value==='system'?t('system'):value==='zh-CN'?'简体中文':'English'}}</button></div></div>
-     <div class="card"><h2>{{t('supported')}}</h2><p>{{t('features')}}</p></div><div class="card endpoint-card"><h2>{{t('endpoints')}}</h2><p>{{t('endpointsHint')}}</p><dl><div v-for="(value,key) in publicEndpoints" :key="key"><dt>{{t(key)}}</dt><dd>{{value}}</dd></div></dl></div>
+     <div class="card"><h2>{{t('supported')}}</h2><p>{{t('features')}}</p><p>{{t('snapshot')}}: {{sourceSnapshot}}</p></div>
+     <div class="card"><h2>{{t('resources')}}</h2><div class="stack-actions"><button v-for="key in (['project','developers','downloads'] as const)" :key="key" class="button" :disabled="busy" @click="run(()=>api.openWebsite(publicEndpoints[key]))"><Globe :size="16"/>{{t(key)}}</button></div></div>
+     <div class="card endpoint-card"><h2>{{t('endpoints')}}</h2><p>{{t('endpointsHint')}}</p><dl><div v-for="(value,key) in publicEndpoints" :key="key"><dt>{{t(key)}}</dt><dd>{{value}}</dd></div></dl></div>
     </section>
    </main>
   </div>

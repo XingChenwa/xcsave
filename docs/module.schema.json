@@ -1,0 +1,461 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xcsave.fun/docs/module.schema.json",
+  "title": "xcsave 独立编辑器模块（API 2）",
+  "description": "桌面外部程序或四端 WASI 模块包。",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "apiVersion",
+    "id",
+    "version",
+    "name",
+    "authors",
+    "platforms",
+    "entry"
+  ],
+  "$defs": {
+    "localized": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "properties": {
+            "zh": {
+              "type": "string"
+            },
+            "en": {
+              "type": "string"
+            }
+          },
+          "anyOf": [
+            {
+              "required": [
+                "zh"
+              ]
+            },
+            {
+              "required": [
+                "en"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^v?(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?(\\+[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "asset": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*\\\\)(?!.*:)(?!.*(^|/)\\.\\.(/|$)).+$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": ["entry"],
+        "properties": {"entry": {"required": ["transport"]}}
+      },
+      "then": {
+        "required": ["minHostVersion"],
+        "properties": {"entry": {"properties": {"type": {"const": "wasm"}}}}
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "ui"
+        ],
+        "properties": {
+          "ui": {
+            "enum": [
+              "editor",
+              "web",
+              "form"
+            ]
+          },
+          "entry": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "external"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entry": {
+            "required": [
+              "url"
+            ],
+            "properties": {
+              "openMode": {
+                "enum": [
+                  "embedded",
+                  "browser"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "ui"
+        ],
+        "properties": {
+          "ui": {
+            "enum": [
+              "editor",
+              "form"
+            ]
+          },
+          "entry": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "external"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "minHostVersion"
+        ],
+        "properties": {
+          "minHostVersion": {
+            "description": "editor 和 form 均至少为 0.1.0。宿主和投稿服务按 SemVer 检查。"
+          },
+          "entry": {
+            "properties": {
+              "url": {
+                "pattern": "^https?://(localhost|127[.][0-9]+[.][0-9]+[.][0-9]+|\\[::1\\])(:|/|$)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "entry"
+        ],
+        "properties": {
+          "entry": {
+            "properties": {
+              "type": {
+                "const": "wasm"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "ui",
+          "minHostVersion"
+        ],
+        "properties": {
+          "ui": {
+            "enum": [
+              "form",
+              "editor"
+            ]
+          },
+          "entry": {
+            "required": [
+              "command"
+            ],
+            "properties": {
+              "command": {
+                "type": "string",
+                "pattern": "[.]wasm$"
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "url"
+                  ]
+                },
+                {
+                  "required": [
+                    "args"
+                  ]
+                },
+                {
+                  "required": [
+                    "env"
+                  ]
+                },
+                {
+                  "required": [
+                    "workingDir"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "ui": {
+      "enum": [
+        "editor",
+        "form",
+        "web",
+        "none",
+        "external"
+      ],
+      "description": "标准编辑器、内置表单、内嵌网页、后台任务。external 仅供旧清单兼容。"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "apiVersion": {
+      "const": 2
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,47}$"
+    },
+    "version": {
+      "$ref": "#/$defs/version"
+    },
+    "minHostVersion": {
+      "$ref": "#/$defs/version",
+      "description": "最低宿主版本，与模块自身版本独立。WASI 至少 1.0.31；stdio-stream-v1 至少 1.0.46，宿主和投稿服务按 SemVer 检查。"
+    },
+    "name": {
+      "$ref": "#/$defs/localized"
+    },
+    "shortName": {
+      "$ref": "#/$defs/localized"
+    },
+    "subtitle": {
+      "$ref": "#/$defs/localized"
+    },
+    "description": {
+      "$ref": "#/$defs/localized"
+    },
+    "permissions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 96
+      },
+      "maxItems": 32,
+      "description": "向用户说明模块用途的权限声明，宿主不提供进程沙箱。"
+    },
+    "authors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https?://"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "language": {
+      "type": "string",
+      "description": "展示语言名字，不限制可用语言"
+    },
+    "homepage": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://"
+    },
+    "license": {
+      "type": "string"
+    },
+    "platforms": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_-]{0,23}$",
+        "not": {
+          "const": "all"
+        }
+      }
+    },
+    "titleIds": {
+      "type": "array",
+      "maxItems": 512,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "edit",
+          "inspect",
+          "files",
+          "convert",
+          "verify",
+          "utility",
+          "device"
+        ]
+      }
+    },
+    "workspaceMode": {
+      "enum": [
+        "required",
+        "optional",
+        "none"
+      ],
+      "description": "required 和 optional 支持 ps5 或 pc。PC 工作区支持 GTA6、GTAVI 和未限定游戏的通用模块。"
+    },
+    "gameNames": {
+      "type": "object",
+      "description": "键取自 titleIds",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "entry": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "command"
+          ]
+        },
+        {
+          "required": [
+            "url"
+          ]
+        }
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "external",
+            "wasm"
+          ]
+        },
+        "transport": {
+          "const": "stdio-stream-v1",
+          "description": "仅用于 WASI 持续会话；minHostVersion 至少为 1.0.46。省略时使用每次请求一个实例的协议（至少 1.0.31）。版本比较由宿主及投稿服务按 SemVer 执行。"
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1
+        },
+        "args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "env": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "workingDir": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "openMode": {
+          "enum": [
+            "embedded",
+            "none",
+            "browser"
+          ],
+          "default": "embedded",
+          "description": "browser 是旧版别名，网页只在宿主内打开。"
+        },
+        "readyTimeoutSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120
+        }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "properties": {
+        "cover": {
+          "$ref": "#/$defs/asset"
+        },
+        "icon": {
+          "$ref": "#/$defs/asset"
+        },
+        "hero": {
+          "$ref": "#/$defs/asset"
+        }
+      }
+    },
+    "hosts": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "windows",
+          "darwin",
+          "linux",
+          "android",
+          "ios"
+        ]
+      }
+    }
+  }
+}

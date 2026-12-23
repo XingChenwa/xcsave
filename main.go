@@ -10,8 +10,8 @@ import (
 //go:embed all:frontend/dist
 var assets embed.FS
 
-const sourceSnapshot = "1.0.38"
-const publicVersion = "public-core-dev"
+const sourceSnapshot = "1.0.46"
+const publicVersion = "1.0.46-public-core.1"
 
 func main() {
 	if len(os.Args) > 1 && os.Args[1] == "-version" {

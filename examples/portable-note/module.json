@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 2,
+  "id": "portable-note",
+  "version": "1.0.0",
+  "minHostVersion": "1.0.46",
+  "name": {"zh": "WASI 备注示例", "en": "WASI note example"},
+  "description": "Stores demonstration text in the module data directory.",
+  "authors": [{"name": "xcsave"}],
+  "homepage": "https://github.com/XingChenwa/xcsave",
+  "license": "GPL-3.0-only",
+  "platforms": ["pc"],
+  "hosts": ["windows", "darwin"],
+  "workspaceMode": "none",
+  "ui": "form",
+  "entry": {"type": "wasm", "command": "module.wasm", "transport": "stdio-stream-v1"}
+}
