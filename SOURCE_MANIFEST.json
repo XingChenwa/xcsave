@@ -52,13 +52,13 @@
     },
     {
       "file": "README.md",
-      "bytes": 8872,
-      "sha256": "c36036f16390269bb1bf6a79d1c73f47f8bba8ebc1756bfd2aa1f4b5e61825b5"
+      "bytes": 9097,
+      "sha256": "e80eb0f1186d451eb83b29327ea26a66b0066a55efd21e7023f68ca9563673dd"
     },
     {
       "file": "README.zh-CN.md",
-      "bytes": 7007,
-      "sha256": "5527e3910ad5ef00fd5ce4ac1e92ae64ec6150bb061ef7b1e45c62d1a525e378"
+      "bytes": 7110,
+      "sha256": "d6ebbb31e3d18eea6a5a68dc74e262477e4226dcd62571bcb2db6217d7bba2fe"
     },
     {
       "file": "Taskfile.yml",
@@ -81,29 +81,39 @@
       "sha256": "fc1ce3ac90711f0498bb509b4f3a2ad4e49b942915aa2065d79557af3d8bed4c"
     },
     {
+      "file": "docs/EMBEDDED-WEB.zh-CN.md",
+      "bytes": 2949,
+      "sha256": "82544f9f660b61d6dc52315c21b10326f0d533909bc8c6d3fc5aacff46a97e37"
+    },
+    {
+      "file": "docs/FOUR-PLATFORMS.zh-CN.md",
+      "bytes": 4436,
+      "sha256": "8269fad17d93d97777666c39be6dea9964e5aed44bfcdfaeb75c6f43522fc75e"
+    },
+    {
       "file": "docs/MODULE-INTEGRATION.zh-CN.md",
-      "bytes": 3623,
-      "sha256": "47422930653d01a045093f47b66b67996457d03a7d007c0c5a1b3899df35e49a"
+      "bytes": 3840,
+      "sha256": "5782f20aa03deea8ae42f814537a709b6664a5b719debbd56c92890ba362d9fe"
     },
     {
       "file": "docs/PORTABLE-MODULES.zh-CN.md",
-      "bytes": 4111,
-      "sha256": "a744bf16e2ca24c0edec19faa9593a0afa0a4207487d405091ae141f427ee3bc"
+      "bytes": 4363,
+      "sha256": "9464bdd609fa9362d8fc7d55e4e2a5226f11d698da405d1ae1fa64a1d1c1353e"
     },
     {
       "file": "docs/README.zh-CN.md",
-      "bytes": 1465,
-      "sha256": "fceb783d8817fd4247013c14cbb0ff0838ff4ed192cb2972ac6af183d05b4da8"
+      "bytes": 1571,
+      "sha256": "1e3948f915cfb4b209f7746dff99bb51e69834b9089f8591e7fc4e1a7c84d9af"
     },
     {
       "file": "docs/RELEASES.zh-CN.md",
-      "bytes": 1226,
-      "sha256": "a805110fec4fcbe24e92a06ac6e82882d4a1e134e11f8244ed25fdfd9e3a5b58"
+      "bytes": 2660,
+      "sha256": "3541230887155d6bc6b6d0e0e9b750674d5fd8bdd5fdd046ca4f7e0477fb7b13"
     },
     {
       "file": "docs/module.schema.json",
-      "bytes": 10006,
-      "sha256": "55a0a8e930f243fb2b81fa526c09dc9cd6ebf4323457fbb530812af2f941a294"
+      "bytes": 12139,
+      "sha256": "89eebb43f9eddee7442327aac3e35b70c0eb5b9b5391cd4d6aec34706dac7994"
     },
     {
       "file": "examples/portable-note/README.md",
@@ -586,6 +596,6 @@
       "sha256": "a56351045b45475385a9479d7310208ff0be9489babdb4e635fcea5d7dc1fb02"
     }
   ],
-  "updatedAt": "2026-12-23T17:36:55.392Z",
+  "updatedAt": "2026-12-24T10:39:00.005Z",
   "hashEncoding": "UTF-8 text uses LF line endings; binary files use original bytes"
 }

@@ -59,12 +59,30 @@
   "allOf": [
     {
       "if": {
-        "required": ["entry"],
-        "properties": {"entry": {"required": ["transport"]}}
+        "required": [
+          "entry"
+        ],
+        "properties": {
+          "entry": {
+            "required": [
+              "transport"
+            ]
+          }
+        }
       },
       "then": {
-        "required": ["minHostVersion"],
-        "properties": {"entry": {"properties": {"type": {"const": "wasm"}}}}
+        "required": [
+          "minHostVersion"
+        ],
+        "properties": {
+          "entry": {
+            "properties": {
+              "type": {
+                "const": "wasm"
+              }
+            }
+          }
+        }
       }
     },
     {
@@ -176,7 +194,8 @@
           "ui": {
             "enum": [
               "form",
-              "editor"
+              "editor",
+              "web"
             ]
           },
           "entry": {
@@ -213,6 +232,82 @@
                 }
               ]
             }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "entry",
+          "ui"
+        ],
+        "properties": {
+          "ui": {
+            "const": "web"
+          },
+          "entry": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "wasm"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entry": {
+            "required": [
+              "webRoot",
+              "transport"
+            ],
+            "properties": {
+              "transport": {
+                "const": "stdio-stream-v1"
+              }
+            }
+          },
+          "minHostVersion": {
+            "description": "WASI 网页最低为 1.0.47，按 SemVer 由宿主与投稿服务校验。"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "entry": {
+            "required": [
+              "webRoot"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "ui",
+          "minHostVersion"
+        ],
+        "properties": {
+          "ui": {
+            "const": "web"
+          },
+          "entry": {
+            "properties": {
+              "type": {
+                "const": "wasm"
+              },
+              "transport": {
+                "const": "stdio-stream-v1"
+              }
+            },
+            "required": [
+              "transport"
+            ]
           }
         }
       }
@@ -390,6 +485,14 @@
         "transport": {
           "const": "stdio-stream-v1",
           "description": "仅用于 WASI 持续会话；minHostVersion 至少为 1.0.46。省略时使用每次请求一个实例的协议（至少 1.0.31）。版本比较由宿主及投稿服务按 SemVer 执行。"
+        },
+        "webRoot": {
+          "$ref": "#/$defs/asset",
+          "description": "WASI 完整网页的资源目录，必须有 index.html；ui=web、stdio-stream-v1，最低客户端 1.0.47。"
+        },
+        "webAssets": {
+          "$ref": "#/$defs/asset",
+          "description": "可选的公开 HTTPS 图片目录 JSON，需同时声明 webRoot。"
         },
         "command": {
           "type": "string",

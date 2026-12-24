@@ -28,11 +28,13 @@ The full client's PS5 device workflows and game-specific save-editor modules are
 
 The current source version is **1.0.46-public-core.1**, with public-core and module-interface documentation referencing full client **1.0.46 / 11497**. This delivery reuses the existing Windows and macOS client packages; see [artifacts and SHA-256](docs/RELEASES.zh-CN.md).
 
+The latest full-client delivery is **1.0.47 / 11498**; its portable browser protocol is documented here. The Public Core snapshot scope remains unchanged.
+
 ## Module developers
 
 The standalone [Go WASI SDK](module-sdk/) and [note example](examples/portable-note/) adapt ordinary `http.Handler` implementations to the full client's module transport. The SDK supports one request per instance (host 1.0.31+) and the retained `stdio-stream-v1` session (host 1.0.46+).
 
-[Integration guide](docs/MODULE-INTEGRATION.zh-CN.md) · [Portable transport](docs/PORTABLE-MODULES.zh-CN.md) · [Manifest schema](docs/module.schema.json)
+[Full browser modules (host 1.0.47+)](docs/EMBEDDED-WEB.zh-CN.md) · [Integration guide](docs/MODULE-INTEGRATION.zh-CN.md) · [Portable transport](docs/PORTABLE-MODULES.zh-CN.md) · [Manifest schema](docs/module.schema.json)
 
 WASI packages use the `any / wasm32` target; mobile compatibility needs separate device validation. The SDK is separate from the Public Core application.
 

@@ -26,13 +26,13 @@ xcsave 是一款免费的 **PS5 与桌面端游戏存档管理器**，将存档�
 
 完整客户端的 PS5 设备流程和针对游戏的存档修改器模块不包含在此通用核心快照中。下方构建说明生成的是 **Public Core**。
 
-当前公开源码版本为 **1.0.46-public-core.1**，对应完整客户端 **1.0.46 / 11497** 的公开核心与接口文档。本次交付沿用已完成的 Windows 和 macOS 包，见[安装包与 SHA-256](docs/RELEASES.zh-CN.md)。
+当前公开源码版本为 **1.0.46-public-core.1**，对应完整客户端 **1.0.46 / 11497** 的公开核心与接口文档。完整客户端最新交付为 **1.0.47 / 11498**，本次同步其完整网页模块协议，见[安装包与 SHA-256](docs/RELEASES.zh-CN.md)。
 
 ## 模块开发者
 
 新增独立的 [Go WASI SDK](module-sdk/) 与[备注示例](examples/portable-note/)，可将已有 `http.Handler` 接入完整客户端。支持 1.0.31 的单次协议，以及 1.0.46 的 `stdio-stream-v1` 持续运行协议。
 
-[接入流程](docs/MODULE-INTEGRATION.zh-CN.md) · [四端与持续运行](docs/PORTABLE-MODULES.zh-CN.md) · [模块清单 Schema](docs/module.schema.json)
+[完整网页模块（1.0.47）](docs/EMBEDDED-WEB.zh-CN.md) · [接入流程](docs/MODULE-INTEGRATION.zh-CN.md) · [四端与持续运行](docs/PORTABLE-MODULES.zh-CN.md) · [模块清单 Schema](docs/module.schema.json)
 
 WASI 包使用 `any / wasm32`；移动端兼容性需独立验收。上述 SDK 与 Public Core 分开使用。
 

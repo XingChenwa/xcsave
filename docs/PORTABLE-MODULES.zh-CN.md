@@ -2,6 +2,8 @@
 
 完整客户端从 **1.0.31** 起支持 WASI；从 **1.0.46** 起支持持续运行的 `stdio-stream-v1`。同一个模块 ZIP 可以使用 `any / wasm32` 发布，供声明在 `hosts` 中的 Windows、macOS、Android 和 iOS 宿主选择。移动端支持仍需真机验收，本次客户端交付仅包含 Windows 和 macOS。
 
+从 **1.0.47** 起可用 `ui: "web"` 保留完整网页，入口通过 `webRoot` 指定包内资源目录。网页使用 `/api/` 数据接口，详情见[内嵌网页协议](EMBEDDED-WEB.zh-CN.md)。下方表单和标准编辑器协议继续兼容。
+
 ## 清单
 
 ```json
