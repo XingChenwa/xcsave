@@ -52,7 +52,7 @@ def main():
             relative = file.relative_to(ROOT)
             if file.is_symlink(): continue
             if file.is_file() and allowed(relative): selected.append(relative)
-    for name in ('LICENSE', 'NOTICE', 'AGENTS.md', '.gitignore', 'README.md'):
+    for name in ('LICENSE', 'NOTICE', 'AGENTS.md', '.gitignore', 'README.md', 'README.zh-CN.md'):
         selected.append(Path(name))
     for name in SCRIPTS: selected.append(Path('scripts') / name)
     for name in DOCS:

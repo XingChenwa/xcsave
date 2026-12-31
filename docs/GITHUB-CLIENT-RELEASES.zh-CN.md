@@ -17,3 +17,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-windows-
 原生 Android 正式签名和 iOS 真机发行仍需持有者签名。不要把私钥、证书、开发者账户或令牌写进源码；后续配置只能使用 GitHub 加密 Secrets / Environments。默认客户端更新匿名请求公开 Releases，不内置 GitHub 私有仓库凭据。
 
 旧客户端不具有 GitHub 更新代码。若要覆盖已经安装的用户，需在原业务更新接口上架本次迁移安装包；不改服务端也可让用户从 GitHub 手动安装一次。本轮不发布或上传服务端内容。
+
+## 发布已验证构建
+
+也可以在 Actions 运行 `Publish verified client build`，填入已完成 Windows/macOS 构建的运行 ID。工作流核对主分支来源、构建提交与两项构建结果，再下载该运行的原始安装包，创建指向构建提交的版本标签并发布。这种方式复用已经测试和校验的包，不重复构建或覆盖旧包。

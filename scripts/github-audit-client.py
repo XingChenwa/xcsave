@@ -12,7 +12,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 TOP = {'desktop-wails','modulehub','native-modules','mobile-native','ui-shared','examples','docs','scripts','.github',
-       '.gitattributes','third_party','.gitignore','AGENTS.md','README.md','LICENSE','NOTICE','CLIENT-SOURCE-MANIFEST.json'}
+       '.gitattributes','third_party','.gitignore','AGENTS.md','README.md','README.zh-CN.md','LICENSE','NOTICE','CLIENT-SOURCE-MANIFEST.json'}
 DENY_PARTS = {'module-server','node_modules','__pycache__','.gradle','.build-maven-cache','xcuserdata',
               'DerivedData','test-output','iosmodules','Frameworks'}
 DENY_SUFFIXES = {'.db','.sqlite','.sqlite3','.keystore','.jks','.p12','.p8','.pem','.key',

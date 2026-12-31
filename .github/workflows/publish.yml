@@ -1,0 +1,83 @@
+name: Publish verified client build
+on:
+  workflow_dispatch:
+    inputs:
+      build_run_id:
+        description: Successful client build run containing Windows and macOS artifacts
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      SOURCE_RUN_ID: ${{ inputs.build_run_id }}
+    steps:
+      - name: Verify build provenance
+        id: source
+        run: |
+          python3 - <<'PY'
+          import base64,json,os,re,subprocess
+          def api(path):
+              return json.loads(subprocess.check_output(['gh','api',path]))
+          run_id=os.environ['SOURCE_RUN_ID']
+          if not re.fullmatch(r'[0-9]+',run_id): raise SystemExit('Invalid build run ID')
+          repo=os.environ['GH_REPO']
+          run=api(f'repos/{repo}/actions/runs/{run_id}')
+          if run['head_repository']['full_name']!=repo or run['event']!='push' or run['head_branch']!='main' or run['path']!='.github/workflows/client.yml':
+              raise SystemExit('Expected a trusted main-branch client build')
+          jobs=api(f'repos/{repo}/actions/runs/{run_id}/jobs?per_page=100')['jobs']
+          for name in ('windows','macos'):
+              if not any(j['name']==name and j['conclusion']=='success' for j in jobs):
+                  raise SystemExit(name+' build has not succeeded')
+          sha=run['head_sha']
+          manifest=api(f'repos/{repo}/contents/desktop-wails/beta/channel.json?ref={sha}')
+          version=json.loads(base64.b64decode(manifest['content']))['version']
+          if not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+',version): raise SystemExit('Invalid client version')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+              out.write('sha='+sha+'\ntag=v'+version+'\n')
+          PY
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ steps.source.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+        with:
+          go-version-file: modulehub/go.mod
+          cache: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: windows-installer
+          path: dist
+          run-id: ${{ inputs.build_run_id }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: macos-universal
+          path: dist
+          run-id: ${{ inputs.build_run_id }}
+          github-token: ${{ github.token }}
+      - name: Create the immutable version tag
+        env:
+          RELEASE_TAG: ${{ steps.source.outputs.tag }}
+          BUILT_SHA: ${{ steps.source.outputs.sha }}
+        run: |
+          python3 - <<'PY'
+          import json,os,subprocess
+          repo,tag,sha=(os.environ[k] for k in ('GH_REPO','RELEASE_TAG','BUILT_SHA'))
+          found=subprocess.run(['gh','api',f'repos/{repo}/git/ref/tags/{tag}'],capture_output=True,text=True)
+          if found.returncode==0:
+              if json.loads(found.stdout)['object']['sha']!=sha: raise SystemExit('Tag already points to another commit')
+          else:
+              subprocess.run(['gh','api','--method','POST',f'repos/{repo}/git/refs','--input','-'],input=json.dumps({'ref':'refs/tags/'+tag,'sha':sha}),text=True,check=True)
+          PY
+      - name: Publish packages and verify update discovery
+        env:
+          RELEASE_TAG: ${{ steps.source.outputs.tag }}
+        run: python3 scripts/github-publish-release.py

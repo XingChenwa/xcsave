@@ -12,12 +12,16 @@
     "sha256": "3a7e85c4c6ec9d9cd8b7d9549b8d0424accffaf0badea42ad902060d5c52816b"
   },
   {
+    "path": ".github/workflows/publish.yml",
+    "sha256": "b7e89e7979620b07c3aacf986ab1ae6a598cc6c94e314064e810bd9feb1b1d0c"
+  },
+  {
     "path": ".gitignore",
     "sha256": "c9abf7cf5d73240767950b8839d8a790433f8f75bb34ae9152acae0cf6f84cd8"
   },
   {
     "path": "AGENTS.md",
-    "sha256": "94bc59c9069aae40e2ae47f83a5e6cb6310c50209188fae0aca8550e5bc35d8b"
+    "sha256": "37cc6c9ff59af5ebd4f013445dc75239039730a2b44d2925b6a91dacbc660593"
   },
   {
     "path": "LICENSE",
@@ -29,7 +33,11 @@
   },
   {
     "path": "README.md",
-    "sha256": "5387d4d8acb165a55cea4191e4e527d87273797e8205d8fdda22581641f3a088"
+    "sha256": "ecc328b6019d696ed5187a92b27423ab1ebc1cf15742f3dc587ecff1eab49e3f"
+  },
+  {
+    "path": "README.zh-CN.md",
+    "sha256": "77505049101d5c98aaebd3cc9dcbf54d303f9ea76e58fb36329d6f504d9f7ef9"
   },
   {
     "path": "desktop-wails/.gitignore",
@@ -3997,7 +4005,7 @@
   },
   {
     "path": "docs/GITHUB-CLIENT-RELEASES.zh-CN.md",
-    "sha256": "339807c22368cdc99fdf1113ba00406a0666a6b7b72a5e0e1e432da5785ecd80"
+    "sha256": "99649e1c779e63493cc1af79d9d063f06b6e37aa6c9fa863a0646b9dc57dbce2"
   },
   {
     "path": "docs/MOBILE-UI-AND-ACCOUNTS.zh-CN.md",
@@ -5889,7 +5897,7 @@
   },
   {
     "path": "scripts/export-client.py",
-    "sha256": "39a7c98263ee70271f32dbb2df76a49b69cf7d895d68d4644303709a58675676"
+    "sha256": "e681e3fbf12482b8f0149f085d1e6d6f540e98e7134b993a81eeecd6037e695e"
   },
   {
     "path": "scripts/generate-game-modules.mjs",
@@ -5897,7 +5905,7 @@
   },
   {
     "path": "scripts/github-audit-client.py",
-    "sha256": "ff2dae981709c42dc6a87b4fc34610a9037eeeb8f28d4941439087a674be7229"
+    "sha256": "619d8924554df2427b40d2bf088c0e955f32f55b2e25822b416f3a29a8ad126b"
   },
   {
     "path": "scripts/github-publish-release.py",
