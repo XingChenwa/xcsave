@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 2,
+  "id": "external-editor-demo",
+  "version": "1.0.0",
+  "minHostVersion": "0.1.0",
+  "authors": [{"name": "xcsave 示例维护者"}],
+  "language": "Python",
+  "name": { "zh": "外部模块示例", "en": "External Module Demo" },
+  "shortName": { "zh": "示例", "en": "Demo" },
+  "subtitle": { "zh": "自带 UI/后端 · Host Bridge 示例" },
+  "description": { "zh": "最小外部模块：自有 Python HTTP 后端 + HTML UI，展示 Host Bridge 上下文、Raw 工作区与传回接口。" },
+  "platforms": ["ps5"],
+  "titleIds": ["PPSA01547", "PPSA38500", "PPSA29660"],
+  "entry": {
+    "type": "external",
+    "command": "python",
+    "args": ["server.py"],
+    "workingDir": ".",
+    "url": "http://127.0.0.1:{port}/",
+    "openMode": "embedded",
+    "readyTimeoutSeconds": 20
+  },
+  "workspaceMode": "optional",
+  "ui": "web",
+  "assets": {
+    "cover": "assets/cover.svg",
+    "icon": "assets/icon.svg"
+  },
+  "permissions": ["loopback"]
+}

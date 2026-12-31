@@ -1,0 +1,3 @@
+// Copy to Signing.local.xcconfig on your Mac. Keep the local file private.
+// Use the ten-character Team ID from your Apple Developer account, not its name.
+DEVELOPMENT_TEAM = YOURTEAMID

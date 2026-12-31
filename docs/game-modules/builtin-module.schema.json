@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xcsave.invalid/schemas/game-module.schema.json",
+  "title": "xcsave Game Module Manifest",
+  "description": "Manifest for a game module compiled into the xcsave desktop app. Draft v0.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "platforms",
+    "version",
+    "apiVersion",
+    "entry",
+    "capabilities"
+  ],
+  "$defs": {
+    "localized": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "object",
+          "required": ["zh", "en"],
+          "additionalProperties": false,
+          "properties": {
+            "zh": { "type": "string", "minLength": 1 },
+            "en": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "assetPath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*\\.\\.)(?!.*:).+$"
+    }
+  },
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,47}$"
+    },
+    "name": { "$ref": "#/$defs/localized" },
+    "shortName": { "$ref": "#/$defs/localized" },
+    "subtitle": { "$ref": "#/$defs/localized" },
+    "description": { "$ref": "#/$defs/localized" },
+    "platforms": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["ps5", "xbox", "pc"] }
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([+-][0-9A-Za-z.-]+)?$"
+    },
+    "apiVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "minHostVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([+-][0-9A-Za-z.-]+)?$"
+    },
+    "entry": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "enum": ["go"] }
+      }
+    },
+    "default": {
+      "type": "boolean",
+      "description": "Marks the module selected by default in the library/editor before any save is opened."
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": ["view", "edit", "export", "undo", "redo", "ps5-import", "ps5-upload"]
+      }
+    },
+    "saveExtensions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9]+$" }
+    },
+    "titleIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[A-Z0-9]{4,16}$" }
+    },
+    "categoryCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "docs": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artMode": {
+      "enum": ["logo", "photo"]
+    },
+    "assets": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cover": { "$ref": "#/$defs/assetPath" },
+        "icon": { "$ref": "#/$defs/assetPath" }
+      }
+    },
+    "slotPattern": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Regex matching save-slot file names inside PS5 images/import packs."
+    },
+    "slotLabels": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/localized" }
+    },
+    "autosaveSlots": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "authors": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

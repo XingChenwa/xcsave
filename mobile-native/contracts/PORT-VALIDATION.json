@@ -1,0 +1,80 @@
+{
+  "checkedAt": "2026-12-25 19:40:09 UTC",
+  "codeFrozen": true,
+  "historicalRecord": true,
+  "activeDiscoverySupersededBy": "NETWORK-VALIDATION.json: active SRCH now uses native source binding with an ephemeral UDP source; 11006 remains the pairing/return service port",
+  "scope": "Android local PS5 listeners and established source announcement; no DT record or cryptographic algorithm change",
+  "configure": {
+    "localControlPort": 11004,
+    "localDataPort": 11005,
+    "localDiscoveryPort": 11006,
+    "zeroOrOmitted": "preserve previous iOS/desktop behavior"
+  },
+  "remotePS5Defaults": {
+    "controlPort": 1004,
+    "dataPort": 1005,
+    "discoveryPort": 1006
+  },
+  "announcement": {
+    "target": "only the explicitly selected unicast PS5 IPv4",
+    "ports": [
+      49152,
+      65535
+    ],
+    "cycleSeconds": 2,
+    "pauseAfterPackets": 512,
+    "pauseMilliseconds": 2,
+    "recentRealSearchSeconds": 60,
+    "knownPeerIntervalSeconds": 1,
+    "waitingLimitSeconds": 300,
+    "stopOnConnectionOrCancellation": true,
+    "owningTransferContextCancelledByLimit": false
+  },
+  "results": [
+    {
+      "cwd": "mobile-native/consolecore",
+      "command": "go test xcsavebeta/ps5 -count=1 -timeout=90s",
+      "exitCode": 0,
+      "package": "xcsavebeta/ps5",
+      "elapsedGoSeconds": 4.115,
+      "mainTests": 23,
+      "subtests": 6,
+      "skipped": 0,
+      "stdoutSummary": "ok xcsavebeta/ps5 4.115s"
+    },
+    {
+      "cwd": "mobile-native/consolecore",
+      "command": "go test ./... -count=1 -timeout=35s",
+      "exitCode": 0,
+      "package": "xcsave.fun/mobile-console",
+      "elapsedGoSeconds": 2.953,
+      "mainTests": 8,
+      "subtests": 7,
+      "skipped": 0,
+      "stdoutSummary": "ok xcsave.fun/mobile-console 2.953s"
+    },
+    {
+      "cwd": "mobile-native/tests/ps5mock",
+      "command": "go test ./... -v -count=1 -timeout=75s",
+      "exitCode": 0,
+      "package": "xcsave.fun/mobile-ps5mock",
+      "elapsedGoSeconds": 4.979,
+      "mainTests": 6,
+      "examples": 1,
+      "skipped": 0,
+      "commandSubpackageCompiled": true,
+      "stdoutSummary": "PASS; ok xcsave.fun/mobile-ps5mock 4.979s; cmd/ps5mock [no test files]"
+    }
+  ],
+  "observedAssertions": [
+    "Unsolicited pairing and return announcements received on the synthetic PS5 UDP49152 socket, from local UDP11006, carrying host-request-port:11004",
+    "Synthetic console follows the received control port and adjacent data port 11005; complete native engine save and PS5 return succeeds",
+    "Actual catalog/download reaches remote TCP1004/TCP1005/UDP1006; persisted backup console endpoints stay unchanged",
+    "Active discovery sends from local UDP11006 to remote UDP1006",
+    "Recent real search suppresses range announcements; stopping announcement does not cancel the parent transfer",
+    "Only ECONNRESET retries the identical destination once; nonreset failure is returned; a second reset does not cause an unbounded retry",
+    "Configured fixed UDP listener refuses an occupied port instead of silently falling back",
+    "Omitted local ports reset to previous defaults"
+  ],
+  "evidenceBoundary": "This records execution results observed from the local tool outputs. All save/service data is synthetic; no production processing tasks or verification emails were sent. Physical PS5 and Android/iOS device or simulator execution were not performed."
+}

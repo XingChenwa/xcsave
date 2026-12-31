@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "xcsave.senren-banka",
+  "name": "千恋＊万花",
+  "author": "xcsave · Fan Theme",
+  "version": "1.1.1",
+  "light": {
+    "accent": "#B4284F",
+    "bg": "#FCF2F2",
+    "panel": "#FFFCFB",
+    "text": "#3B2333"
+  },
+  "dark": {
+    "accent": "#FF98AD",
+    "bg": "#191522",
+    "panel": "#292233",
+    "text": "#FFF1F2"
+  },
+  "radius": 14,
+  "font": "system",
+  "fontSize": 14,
+  "text": {
+    "zh-CN": {
+      "nav.brand": "千恋＊万花",
+      "nav.workspace": "工作区喵",
+      "nav.workbench": "工作台喵",
+      "nav.library": "游戏库喵",
+      "nav.saves": "存档库喵",
+      "nav.pc": "PC 存档喵",
+      "nav.community": "存档分享喵",
+      "nav.devices": "设备喵",
+      "nav.resources": "资源喵",
+      "nav.store": "模块商店喵",
+      "nav.themes": "主题商店喵",
+      "nav.modules": "模块管理喵",
+      "nav.developer": "开发者接入喵",
+      "nav.support": "支持这个项目喵",
+      "nav.updates": "软件更新喵",
+      "nav.settings": "设置喵",
+      "workbench.title": "穗织町 · 存档手记",
+      "workbench.recent": "最近打开",
+      "workbench.emptyTitle": "在穗织町留下第一份存档"
+    },
+    "en": {
+      "nav.brand": "Senren＊Banka",
+      "workbench.title": "Hoori · Save journal",
+      "workbench.recent": "Recently opened",
+      "workbench.emptyTitle": "Make your first save in Hoori"
+    }
+  },
+  "visuals": {
+    "hero": {
+      "image": "images/hoori.webp",
+      "color": "#672344",
+      "darkColor": "#321F34",
+      "layout": "wide",
+      "align": "right",
+      "y": 11,
+      "brightness": 111,
+      "radius": 18,
+      "shadow": "soft"
+    },
+    "background": {
+      "image": "images/spring.webp",
+      "darkImage": "images/lanterns.webp",
+      "fit": "cover", "x": 53, "y": 42, "opacity": 56
+    },
+    "sidebar": {
+      "color": "#FFF9F7", "text": "#622E45",
+      "darkColor": "#231C2C", "darkText": "#FFE2E7",
+      "image": "images/shrine-maiden.webp", "scale": 110, "x": 25, "y": 100, "opacity": 13
+    },
+    "logo": {
+      "image": "images/yoshino.webp", "color": "#FFFFFF",
+      "radius": 22, "border": "#E4B693", "darkBorder": "#E8B982"
+    },
+    "nav.workbench": { "image": "images/flower.png", "fit": "contain" },
+    "topbar": {
+      "image": "images/washi.webp", "fit": "tile", "opacity": 5,
+      "color": "#FFFCFB", "darkColor": "#231C2C", "fillOpacity": 93
+    },
+    "workbench.device": {
+      "image": "images/kazari.webp", "scale": 39, "x": 96, "y": 44, "opacity": 15
+    },
+    "card": {
+      "radius": 16, "border": "#F7E6E7", "darkBorder": "#54445E",
+      "fillOpacity": 80, "shadow": "soft"
+    },
+    "active": { "color": "#FBE2E7", "darkColor": "#542C42", "radius": 12 },
+    "button": { "radius": 10 },
+    "primary": { "radius": 18 },
+    "search": { "radius": 18 }
+  }
+}

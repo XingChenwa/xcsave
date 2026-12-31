@@ -1,0 +1,87 @@
+.search-overlay[data-state="closing"] { pointer-events: none; }
+
+@keyframes xc-search-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes xc-search-enter {
+    from { opacity: 0; transform: translateY(-14px) scale(.975); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes xc-search-leave {
+    from { opacity: 1; transform: none; }
+    to { opacity: 0; transform: translateY(-6px) scale(.99); }
+}
+@keyframes xc-search-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+@keyframes xc-search-match {
+    from { opacity: .62; transform: translateY(4px); }
+}
+@keyframes xc-search-mark {
+    from { background-color: color-mix(in srgb, var(--accent) 32%, transparent); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion='reduced'], [data-motion='off']) {
+        .search-overlay[data-state="open"] {
+            animation: xc-search-fade .15s ease-out both;
+        }
+        .search-overlay[data-state="open"] .search-dialog {
+            transform-origin: top center;
+            animation: xc-search-enter .23s cubic-bezier(.16,.88,.22,1) backwards;
+        }
+        .search-overlay[data-state="closing"] {
+            animation: xc-search-out .13s ease-in both;
+        }
+        .search-overlay[data-state="closing"] .search-dialog {
+            animation: xc-search-leave .125s ease-in both;
+        }
+        .search-overlay .search-item, .search-empty, .search-clear, .search-item-enter {
+            animation: xc-search-match .15s ease-out;
+        }
+        .search-item mark { animation: xc-search-mark .28s ease-out; }
+        .search-item, .search-item-icon {
+            transition: background-color .14s, color .14s, transform .15s;
+        }
+        .search-item.is-active .search-item-icon { transform: scale(1.06); }
+        :is(.gl-search, .standard-filter, .save-find, .sidebar-search, .search-field, .studio-search, .xc-select-find) > .icon,
+        .search-field .search-icon {
+            transition: color .16s, transform .2s cubic-bezier(.2,.8,.3,1);
+        }
+        :is(.gl-search, .standard-filter, .save-find, .sidebar-search, .search-field, .xc-select-find):focus-within > .icon,
+        .search-field:focus-within .search-icon,
+        .studio-search:is(:hover,:focus-visible) > .icon {
+            transform: scale(1.09) rotate(-8deg);
+            color: var(--accent-text);
+        }
+        :is(.gl-search, .save-find, .sidebar-search, .standard-filter, .studio-search, .decrypt-search, .xc-split input[type="search"]) {
+            transition: box-shadow .18s ease, border-color .18s ease, color .18s ease, background-color .18s ease;
+        }
+        :is(.gl-search, .save-find, .sidebar-search, .standard-filter, .decrypt-search, .xc-split input[type="search"]):focus-within {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 13%, transparent);
+        }
+        .studio-search:hover kbd { transform: translateX(-2px); }
+        .studio-search kbd { transition: transform .17s ease; }
+        .decrypt-search:not(:placeholder-shown) + .decrypt-rows > *,
+        .xc-split input[type="search"]:not(:placeholder-shown) ~ .xc-entry {
+            animation: xc-search-match .14s ease-out;
+        }
+    }
+}
+
+.search-dialog .search-field {
+    position: relative;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+}
+.search-dialog .search-field:focus-within {
+    border-color: color-mix(in srgb, var(--accent) 42%, var(--border));
+}
+.search-dialog .search-field:focus-within > .icon {
+    color: var(--accent-text);
+}

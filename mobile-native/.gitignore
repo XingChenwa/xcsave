@@ -1,0 +1,13 @@
+**/__pycache__/
+**/*.pyc
+android/.gradle/
+android/build/
+android/app/build/
+android/app/libs/*.aar
+android/app/libs/*-sources.jar
+android/local.properties
+android/*.log
+ios/Frameworks/
+ios/build/
+ios/DerivedData/
+ios/**/xcuserdata/

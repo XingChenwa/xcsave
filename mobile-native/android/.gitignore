@@ -1,0 +1,8 @@
+.gradle/
+**/build/
+local.properties
+*.log
+.build-*
+app/libs/*.aar
+app/libs/*-sources.jar
+*.iml

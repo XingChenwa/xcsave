@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 2,
+  "id": "ninja-wars-spirit-gems",
+  "version": "0.1.4",
+  "minHostVersion": "1.0.67",
+  "name": {
+    "zh": "忍者大战 海王星 × 闪乱神乐 灵珠编辑器",
+    "en": "Neptunia × SENRAN KAGURA: Ninja Wars Spirit Gem Editor"
+  },
+  "description": {
+    "zh": "调整 PS4 欧版的灵珠库存和角色灵珠板。"
+  },
+  "authors": [
+    {
+      "name": "xcsave 编辑器团队"
+    }
+  ],
+  "language": "Go",
+  "platforms": [
+    "ps5"
+  ],
+  "titleIds": [
+    "CUSA29604"
+  ],
+  "gameNames": {
+    "CUSA29604": "Neptunia × SENRAN KAGURA: Ninja Wars"
+  },
+  "capabilities": [
+    "edit",
+    "inspect"
+  ],
+  "workspaceMode": "required",
+  "ui": "editor",
+  "entry": {
+    "type": "native"
+  },
+  "hosts": [
+    "windows",
+    "darwin"
+  ],
+  "license": "MIT",
+  "assets": {}
+}

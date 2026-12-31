@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 2,
+  "id": "gta6-standard-editor",
+  "version": "1.1.2",
+  "minHostVersion": "1.0.67",
+  "name": {
+    "zh": "GTA VI 标准编辑器",
+    "en": "GTA VI Standard Editor"
+  },
+  "shortName": {
+    "zh": "GTA VI",
+    "en": "GTA VI"
+  },
+  "subtitle": {
+    "zh": "PS5 · 标准编辑器",
+    "en": "PS5 · Standard editor"
+  },
+  "description": {
+    "zh": "原 Go 引擎接入标准编辑器 v2。按分类分页读取统计、库存、短信与载具，支持批量动作、远程目录、车辆文件导入导出、撤销重做和保存后传回 PS5。保留每个文件的 JSAV / ASAV 原格式。",
+    "en": "Reads GTA VI story saves (JSAV / ASAV) from the PS5 workspace with the Go engine and edits money, character, condition, world, ammo, plates and items in the xcsave standard editor."
+  },
+  "authors": [
+    {
+      "name": "xcsave contributors"
+    }
+  ],
+  "language": "Go",
+  "license": "GPL-3.0-only WITH additional terms in NOTICE",
+  "platforms": [
+    "ps5"
+  ],
+  "titleIds": [
+    "PPSA01547",
+    "PPSA38500",
+    "PPSA29660"
+  ],
+  "gameNames": {
+    "PPSA01547": "Grand Theft Auto VI",
+    "PPSA38500": "Grand Theft Auto VI",
+    "PPSA29660": "Grand Theft Auto VI"
+  },
+  "ui": "editor",
+  "workspaceMode": "required",
+  "capabilities": [
+    "edit",
+    "inspect"
+  ],
+  "entry": {
+    "type": "native"
+  },
+  "assets": {
+    "cover": "assets/cover.png",
+    "icon": "assets/icon.png"
+  },
+  "hosts": [
+    "android",
+    "ios"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "schemaVersion":1,"apiVersion":2,"id":"paged-editor-demo","version":"1.0.0",
+  "minHostVersion":"0.1.20","name":"分页标准编辑器示例","language":"Python",
+  "authors":[{"name":"xcsave 示例维护者"}],"platforms":["pc"],"ui":"editor",
+  "workspaceMode":"none","capabilities":["edit","inspect"],
+  "entry":{"type":"external","command":"python","args":["server.py"],"url":"http://127.0.0.1:{port}/","openMode":"embedded"}
+}

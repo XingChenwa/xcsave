@@ -1,0 +1,81 @@
+{
+  "checkedAt": "2026-12-25 20:19:12 UTC",
+  "scope": "Native per-socket network selection and active PS5 discovery repair",
+  "codeFrozen": true,
+  "consoleNetworkSchema": {
+    "androidNetworkHandle": "decimal uint64 string",
+    "interfaceName": "optional network interface name",
+    "localAddresses": [
+      {
+        "address": "IPv4 or IPv6; zone is normalized away",
+        "prefixLength": "integer CIDR prefix"
+      }
+    ]
+  },
+  "semantics": {
+    "identicalProfile": "no-op, retain idle catalog",
+    "busyChangedProfile": "reject without changing the running operation",
+    "idleChangedProfile": "close old catalog and clear entries/preview; retain configure, backups and edited files",
+    "activeDiscovery": "native IPv4 source binding and directed broadcast; ephemeral UDP source to remote1006",
+    "pairAndReturn": "local11004/11005/11006; selected-PS5 announcement unchanged",
+    "androidBinding": "android_setsocknetwork via per-socket ListenConfig/Dialer.Control, libandroid API23+, no bindProcessToNetwork"
+  },
+  "diagnostics": {
+    "counters": [
+      "sendSuccess",
+      "sendFailed",
+      "received",
+      "parsed",
+      "rejected"
+    ],
+    "maxErrors": 24,
+    "maxErrorBytes": 384,
+    "maxPacketSamples": 8,
+    "maxPayloadBytes": 512,
+    "allSendFailuresReturnError": true,
+    "nativeMissingIPv4ReturnsError": true
+  },
+  "results": [
+    {
+      "command": "go test xcsavebeta/ps5 -v -count=1 -timeout=90s",
+      "mainTests": 29,
+      "subtests": 6,
+      "exitCode": 0,
+      "elapsedGoSeconds": 3.819,
+      "log": "mobile-native/tests/ps5mock/test-output/network-ps5.log"
+    },
+    {
+      "command": "go test ./... -v -count=1 -timeout=35s",
+      "cwd": "mobile-native/consolecore",
+      "mainTests": 9,
+      "subtests": 7,
+      "exitCode": 0,
+      "elapsedGoSeconds": 1.098,
+      "log": "mobile-native/tests/ps5mock/test-output/network-core.log"
+    },
+    {
+      "command": "go test ./... -v -count=1 -timeout=75s",
+      "cwd": "mobile-native/tests/ps5mock",
+      "mainTests": 6,
+      "examples": 1,
+      "exitCode": 0,
+      "elapsedGoSeconds": 4.587,
+      "log": "mobile-native/tests/ps5mock/test-output/network-flow.log"
+    }
+  ],
+  "allTestsSkipped": 0,
+  "assertions": [
+    "actual no-target directed broadcast through public console.network with native source IP and ephemeral UDP port",
+    "native-profile pairing, catalog, download, native editor save, preview, announcement and complete PS5 return",
+    "per-fd control for explicit UDP/TCP listen/dial leaves independent HTTP outside that control",
+    "missing interfaces/address, all-send errno failure, raw packet rejection and bounded diagnostics",
+    "same-network catalog retained; busy network change rejected; idle change invalidates catalog while backups persist"
+  ],
+  "notClaimed": [
+    "Android device NDK network routing execution",
+    "physical PS5 interoperability",
+    "iOS/Mac runtime or framework build"
+  ],
+  "productionProcessingTasksSent": 0,
+  "algorithmChange": "none; only socket construction in DT dial wrapper changed"
+}

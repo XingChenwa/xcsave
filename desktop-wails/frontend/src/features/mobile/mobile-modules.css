@@ -1,0 +1,68 @@
+.m-modules[hidden],.m-module-editor[hidden] {display:none;}
+.m-module-note {display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:18px;background:var(--m-soft);color:var(--m-accent);margin-bottom:20px;}
+.m-module-note svg {flex-shrink:0;margin-top:3px;}
+.m-module-note p {margin:0;font-weight:650;font-size:14px;}
+.m-module-note span {display:block;color:var(--m-muted);font-size:12px;font-weight:400;margin-top:5px;}
+.m-module-list {display:grid;gap:14px;}
+.m-module-card {border:1px solid var(--m-line);border-radius:19px;padding:16px;background:var(--m-card);min-width:0;}
+.m-module-card-heading {display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;padding:0;color:var(--m-text);}
+.m-module-card-heading > span:nth-child(2) {flex:1;min-width:0;}
+.m-module-card-heading strong {display:block;font-size:15px;overflow-wrap:anywhere;}
+.m-module-card-heading small {display:block;color:var(--m-muted);margin-top:4px;font-size:11px;}
+.m-module-card > p {font-size:12px;line-height:1.7;color:var(--m-muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;}
+.m-module-card-actions {display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.m-module-card-actions > small {flex:1;color:var(--m-muted);font-size:11px;min-width:40px;}
+.m-module-card-actions :is(.m-primary,.m-secondary) {width:auto;min-height:44px;margin:0;padding:9px 14px;font-size:13px;}
+.m-module-title-filter {display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px;margin:10px 0;border:0;border-radius:12px;background:var(--m-soft);color:var(--m-accent);}
+.m-module-transfer {border:1px solid var(--m-line);background:var(--m-card);padding:16px;border-radius:16px;display:grid;gap:8px;margin:12px 0;}
+.m-module-transfer progress {width:100%;accent-color:var(--m-accent);}
+.m-module-sessions {display:grid;gap:8px;margin-bottom:16px;}
+.m-module-sessions > button {border:1px solid var(--m-line);border-radius:14px;background:var(--m-card);color:var(--m-accent);display:flex;align-items:center;gap:10px;padding:14px;text-align:left;min-width:0;}
+.m-module-sessions > button > span {flex:1;min-width:0;overflow-wrap:anywhere;font-size:13px;}
+.m-module-backup {display:flex;align-items:center;gap:12px;width:100%;min-width:0;min-height:66px;background:var(--m-card);border:1px solid var(--m-line);color:var(--m-text);border-radius:14px;text-align:left;padding:12px;margin:10px 0;}
+.m-module-backup > span {flex:1;min-width:0;overflow-wrap:anywhere;}
+.m-module-backup strong,.m-module-backup small {display:block;}
+.m-module-backup small {font-size:11px;color:var(--m-muted);margin-top:5px;}
+.m-module-permissions {font-size:12px;margin:12px 0;color:var(--m-muted);overflow-wrap:anywhere;}
+.m-module-permissions summary {padding:10px 0;min-height:44px;cursor:pointer;}
+.m-module-editor {position:fixed;inset:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) calc(66px + env(safe-area-inset-bottom,0px)) env(safe-area-inset-left,0px);z-index:40;background:var(--m-card);min-width:0;}
+html:is([data-platform="ios"],[data-platform="android"]) .m-bottom-nav {grid-template-columns:repeat(5,minmax(0,1fr));}
+html:is([data-platform="ios"],[data-platform="android"]) {
+    --panel:var(--m-card);--panel-2:var(--m-bg);--bg:var(--m-bg);--text:var(--m-text);--text-dim:var(--m-muted);--text-faint:var(--m-muted);--border:var(--m-line);--accent:var(--m-accent);--accent-text:var(--m-accent);--accent-soft:var(--m-soft);
+}
+html:is([data-platform="ios"],[data-platform="android"]) :is(.module-workspace,.module-browser-window) :is(button,input,select,.xc-select-trigger) {min-height:44px;}
+html:is([data-platform="ios"],[data-platform="android"]) :is(.module-workspace,.module-browser-window) :is(input,textarea,select) {font-size:16px;}
+html:is([data-platform="ios"],[data-platform="android"]) .module-ui-toolbar {gap:8px;padding:8px 12px;flex-wrap:wrap;}
+html:is([data-platform="ios"],[data-platform="android"]) .module-ui-toolbar > div:first-child {flex:1;gap:8px;}
+html:is([data-platform="ios"],[data-platform="android"]) .module-ui-toolbar small {display:none;}
+html:is([data-platform="ios"],[data-platform="android"]) .module-ui-toolbar h1 {white-space:normal;font-size:13px;overflow-wrap:anywhere;}
+html:is([data-platform="ios"],[data-platform="android"]) .module-ui-actions {gap:6px;}
+html:is([data-platform="ios"],[data-platform="android"]) .module-ui-actions button {font-size:12px;padding:8px;}
+html:is([data-platform="ios"],[data-platform="android"]) .module-browser-overlay {padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);}
+html:is([data-platform="ios"],[data-platform="android"]) .module-browser-window {width:100%;height:100%;border-radius:0;border:0;}
+html:is([data-platform="ios"],[data-platform="android"]) .mobile-editor-panels {display:flex;flex:none;gap:8px;padding:6px 12px;border-bottom:1px solid var(--border);}
+html:is([data-platform="ios"],[data-platform="android"]) .mobile-editor-panels button {flex:1;font-size:12px;}
+html:is([data-platform="ios"],[data-platform="android"]) .mobile-editor-panels button[aria-expanded="true"] {background:var(--accent-soft);color:var(--accent);}
+html:is([data-platform="ios"],[data-platform="android"]) :is(.standard-editor .editor-layout,.paged-editor-body) {display:flex;flex-direction:column;min-height:0;min-width:0;flex:1;overflow:hidden;}
+html:is([data-platform="ios"],[data-platform="android"]) :is(.standard-editor .editor-main,.paged-editor-content) {min-height:0;min-width:0;flex:1;padding:12px;}
+html:is([data-platform="ios"],[data-platform="android"]) :is(.standard-editor .sidebar,.paged-editor-sidebar,.standard-side,.paged-editor-inspector) {display:none;}
+html:is([data-platform="ios"],[data-platform="android"]) :is(.standard-editor,.paged-standard-editor)[data-mobile-panel="categories"] :is(.sidebar,.paged-editor-sidebar) {display:flex;flex-direction:column;flex:none;width:100%;max-height:36%;min-height:120px;overflow:auto;padding:12px;border-right:0;border-bottom:1px solid var(--border);}
+html:is([data-platform="ios"],[data-platform="android"]) :is(.standard-editor,.paged-standard-editor)[data-mobile-panel="history"] :is(.standard-side,.paged-editor-inspector) {display:block;flex:none;max-height:40%;overflow:auto;padding:14px;border-left:0;border-top:1px solid var(--border);}
+html:is([data-platform="ios"],[data-platform="android"]) .paged-editor-sidebar > :is(label,small) {display:none;}
+html:is([data-platform="ios"],[data-platform="android"]) .paged-editor-sidebar nav {min-height:70px;}
+html:is([data-platform="ios"],[data-platform="android"]) :is(.standard-bar,.paged-editor-toolbar) {padding:8px 12px;gap:6px;flex-wrap:wrap;}
+html:is([data-platform="ios"],[data-platform="android"]) .standard-bar strong {max-width:100%;width:100%;}
+html:is([data-platform="ios"],[data-platform="android"]) .standard-bar .form-input {max-width:100%;flex:1;}
+html:is([data-platform="ios"],[data-platform="android"]) .standard-bar button {font-size:12px;padding:6px 9px;}
+html:is([data-platform="ios"],[data-platform="android"]) .standard-scroll {padding:10px 0;}
+html:is([data-platform="ios"],[data-platform="android"]) :is(.standard-editor .view-header,.standard-editor .view-header-inner) {padding:4px 0;}
+html:is([data-platform="ios"],[data-platform="android"]) .module-native-form {padding:16px;}
+html:is([data-platform="ios"],[data-platform="android"]) .module-native-fields {grid-template-columns:minmax(0,1fr);gap:14px;}
+html:is([data-platform="ios"],[data-platform="android"]) .module-form-actions {flex-wrap:wrap;gap:8px;}
+html:is([data-platform="ios"],[data-platform="android"]) :is(.paged-editor-search,.editor-paging) {flex-wrap:wrap;}
+html:is([data-platform="ios"],[data-platform="android"]) .editor-command-overlay {padding:12px;}
+html:is([data-platform="ios"],[data-platform="android"]) .editor-command-panel {width:100%;max-height:90dvh;min-width:0;}
+html:is([data-platform="ios"],[data-platform="android"]) .desktop-prompt {width:calc(100% - 24px);min-width:0;max-width:520px;max-height:85dvh;overflow:auto;}
+html:is([data-platform="ios"],[data-platform="android"]) .desktop-prompt-key {display:none;}
+html:is([data-platform="ios"],[data-platform="android"]) .desktop-prompt footer {flex-wrap:wrap;}
+@media(min-width:700px) {.m-module-list {grid-template-columns:repeat(2,minmax(0,1fr));}}

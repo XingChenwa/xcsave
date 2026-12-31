@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Name=xcsave
+Comment=xcsave · PS5 存档编辑器（桌面端）
+# The Exec line includes %u to pass the URL to the application
+Exec=/usr/local/bin/xcsave %u
+Terminal=false
+Type=Application
+Icon=xcsave
+Categories=Utility;
+StartupWMClass=xcsave
+
+ 

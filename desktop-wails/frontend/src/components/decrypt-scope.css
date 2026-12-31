@@ -1,0 +1,179 @@
+.decrypt-preference {
+    display: grid;
+    gap: 10px;
+    margin: 18px 0;
+    padding: 16px 0;
+    border-block: 1px solid var(--border);
+    font-size: 13px;
+}
+.decrypt-preference .decrypt-options {
+    width: min(100%, 480px);
+}
+.decrypt-preference p,
+.decrypt-hint,
+.decrypt-error {
+    color: var(--text-dim);
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+}
+.decrypt-hint {
+    margin: 10px 0;
+}
+.decrypt-error {
+    margin-top: 10px;
+    color: var(--danger, #da3633);
+}
+.decrypt-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    background: var(--panel-3);
+    border-radius: 12px;
+}
+.decrypt-options button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 2px;
+    border: 0;
+    border-radius: 9px;
+    color: var(--text-dim);
+    background: transparent;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+.decrypt-options button:hover {
+    color: var(--text);
+}
+.decrypt-options button[aria-pressed='true'] {
+    background: var(--panel);
+    color: var(--accent-text);
+    box-shadow: 0 1px 5px #0001;
+}
+.decrypt-dialog .transfer-user-list {
+    grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+    max-height: 140px;
+    overflow: auto;
+    padding: 3px;
+}
+.decrypt-search {
+    width: 100%;
+    background: var(--panel-2);
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+.decrypt-rows {
+    max-height: clamp(130px, 24vh, 300px);
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+.decrypt-row {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 12px;
+    padding: 10px 14px;
+    border: 0;
+    text-align: left;
+    color: var(--text);
+    background: transparent;
+    font: inherit;
+}
+.decrypt-row + .decrypt-row {
+    border-top: 1px solid var(--border);
+}
+button.decrypt-row {
+    cursor: pointer;
+}
+button.decrypt-row:hover {
+    background: var(--panel-2);
+}
+button.decrypt-row:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+.decrypt-row[aria-pressed='true'] {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+}
+.decrypt-dot {
+    flex: none;
+    display: block;
+    width: 15px;
+    height: 15px;
+    border: 1.5px solid var(--text-dim);
+    border-radius: 50%;
+}
+.decrypt-row[aria-pressed='true'] .decrypt-dot {
+    border: 5px solid var(--accent);
+}
+.decrypt-name {
+    display: grid;
+    min-width: 0;
+    gap: 3px;
+    font-size: 13px;
+}
+.decrypt-name > * {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.decrypt-size,
+.decrypt-name small {
+    color: var(--text-dim);
+    font-size: 12px;
+}
+.decrypt-size {
+    flex: none;
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+}
+.decrypt-dialog .pairing-dialog-actions {
+    position: sticky;
+    bottom: -24px;
+    align-items: center;
+    background: var(--panel);
+    padding: 12px 0 18px;
+    margin: 8px 0 -18px;
+}
+.decrypt-selection {
+    display: grid;
+    flex: 1 1 112px;
+    gap: 3px;
+    min-width: 0;
+    color: var(--accent-text);
+    font-size: 13px;
+}
+.decrypt-selection > * {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.decrypt-selection small {
+    color: var(--text-dim);
+    font-size: 11px;
+}
+@media (max-height: 770px) {
+    .decrypt-dialog .transfer-section {
+        margin-top: 12px;
+        padding-top: 10px;
+    }
+    .decrypt-dialog .pairing-console {
+        margin-top: 12px;
+        padding-block: 8px;
+    }
+}
+@media (max-width: 490px) {
+    .decrypt-options svg {
+        display: none;
+    }
+}

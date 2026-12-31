@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.XCSave.Base" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item><item name="android:colorAccent">#80DEC2</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item><item name="android:windowSoftInputMode">adjustResize</item>
+        <item name="android:windowBackground">#101A19</item>
+    </style>
+</resources>

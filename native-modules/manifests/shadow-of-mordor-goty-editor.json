@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 2,
+  "id": "shadow-of-mordor-goty-editor",
+  "version": "0.1.3",
+  "minHostVersion": "1.0.67",
+  "name": {
+    "zh": "中土世界：暗影魔多 年度版 存档编辑器",
+    "en": "Middle-earth: Shadow of Mordor GOTY Save Editor"
+  },
+  "description": {
+    "zh": "同步提升指定游戏槽中长剑、弓与匕首的符文槽数。"
+  },
+  "authors": [
+    {
+      "name": "xcsave 编辑器团队"
+    }
+  ],
+  "language": "Go",
+  "platforms": [
+    "ps5"
+  ],
+  "titleIds": [
+    "CUSA02152"
+  ],
+  "gameNames": {
+    "CUSA02152": "Middle-earth: Shadow of Mordor – Game of the Year Edition"
+  },
+  "capabilities": [
+    "edit",
+    "inspect"
+  ],
+  "workspaceMode": "required",
+  "ui": "editor",
+  "entry": {
+    "type": "native"
+  },
+  "hosts": [
+    "windows",
+    "darwin"
+  ],
+  "license": "MIT",
+  "assets": {}
+}

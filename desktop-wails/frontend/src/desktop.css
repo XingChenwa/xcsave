@@ -1,0 +1,482 @@
+/* Only content that users may need to copy behaves like selectable text. */
+body,
+button,
+img {
+    user-select: none;
+}
+img {
+    -webkit-user-drag: none;
+}
+input,
+textarea,
+code,
+pre,
+[contenteditable='true'],
+.backup-path,
+.raw-workspace-path,
+.save-copy,
+.save-dialog p,
+.share-error,
+.module-update-notes {
+    user-select: text;
+}
+.app-sidebar .side-main {
+    padding-top: 16px;
+}
+.app-sidebar .side-divider {
+    margin-block: 14px;
+}
+.app-sidebar .side-nav {
+    gap: 3px;
+}
+.app-sidebar .side-item {
+    height: 39px;
+    font-size: 14px;
+}
+.app-sidebar .xc-person:hover,
+.app-sidebar .xc-person.is-active {
+    color: var(--accent-text);
+}
+.app-sidebar .xc-person {
+    padding-top: 13px;
+    margin-top: 10px;
+}
+@media (max-height: 760px) {
+    .app-sidebar .side-item {
+        height: 34px;
+    }
+    .app-sidebar .side-section-label {
+        display: none;
+    }
+    .app-sidebar .side-main {
+        padding-top: 6px;
+    }
+    .app-sidebar .side-divider {
+        margin-block: 8px;
+    }
+    .app-sidebar .side-bottom {
+        padding-bottom: 9px;
+    }
+}
+.share-list,
+.account-center,
+.updates-center {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.share-tools,
+.share-row,
+.account-header,
+.save-dialog header,
+.save-dialog footer,
+.save-find {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.share-tools h2,
+.account-header h2,
+.save-dialog h2 {
+    margin: 0;
+    font-size: 20px;
+    letter-spacing: -0.4px;
+}
+.share-tools h2 {
+    margin-right: auto;
+}
+.share-list small,
+.save-dialog small,
+.account-header small {
+    font-size: 13px;
+    color: var(--text-dim);
+    font-weight: 400;
+    line-height: 1.6;
+}
+.share-tools h2 small {
+    margin-left: 6px;
+    font-variant-numeric: tabular-nums;
+}
+.save-find,
+.save-dialog :is(textarea, .xc-select, input) {
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: var(--panel);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    padding: 9px 12px;
+}
+.save-find {
+    color: var(--text-dim);
+    gap: 8px;
+    width: min(26vw, 330px);
+}
+.save-find input {
+    background: none;
+    border: none;
+    outline: none;
+    width: 100%;
+    color: var(--text);
+    padding: 0;
+    min-width: 0;
+}
+.save-find:focus-within {
+    border-color: var(--accent);
+}
+.account-header,
+.profile-actions,
+.share-rows {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--panel);
+    overflow: hidden;
+}
+.account-header {
+    padding: 23px;
+    gap: 16px;
+}
+.account-picture,
+.save-symbol {
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    width: 56px;
+    height: 56px;
+    flex: none;
+    color: var(--accent-text);
+    background: var(--accent-soft);
+    overflow: hidden;
+}
+.account-picture {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    overflow: hidden;
+    font-size: 24px;
+}
+.account-picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.updates-center {
+    max-width: 940px;
+    margin-inline: auto;
+}
+.updates-center .xc-mark {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+}
+.profile-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 10px;
+}
+.profile-actions button {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 17px 20px;
+    border: 0;
+    background: none;
+    color: var(--text);
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+}
+.profile-actions button + button {
+    border-left: 1px solid var(--border);
+}
+.profile-actions button:hover,
+.share-row:hover {
+    background: var(--panel-2);
+}
+.profile-actions svg {
+    color: var(--accent-text);
+}
+.profile-actions b {
+    margin-left: auto;
+    font-weight: 600;
+}
+.share-row {
+    padding: 18px 20px;
+}
+.share-row + .share-row {
+    border-top: 1px solid var(--border);
+}
+.save-copy {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.save-copy strong {
+    font-size: 16px;
+}
+.save-copy p,
+.save-dialog p {
+    color: var(--text-dim);
+    font-size: 14px;
+    margin: 5px 0;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+.save-copy .save-progress {
+    color: var(--text);
+    font-weight: 600;
+}
+.save-copy code,
+.save-dialog code {
+    font-size: 12px;
+    color: var(--text-dim);
+    overflow-wrap: anywhere;
+}
+.share-empty {
+    display: grid;
+    place-items: center;
+    gap: 10px;
+    color: var(--text-dim);
+    padding: 55px 15px;
+    font-size: 14px;
+}
+.share-empty svg {
+    color: var(--accent-text);
+    margin-bottom: 6px;
+}
+.share-empty strong {
+    font-size: 16px;
+    color: var(--text);
+}
+.save-dialog {
+    color: var(--text);
+    background: var(--panel);
+    width: min(580px, 90vw);
+    max-height: 90vh;
+    overflow: auto;
+    padding: 22px 24px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    margin: auto;
+}
+.save-dialog[open],
+.source-info,
+.save-dialog label {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.save-dialog[open] > * {
+    flex: none;
+}
+.save-dialog::backdrop {
+    background: rgba(7, 16, 32, 0.46);
+}
+.save-dialog header {
+    justify-content: space-between;
+}
+.save-dialog footer {
+    justify-content: flex-end;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+}
+.save-dialog footer small {
+    margin-right: auto;
+}
+.save-dialog label,
+.source-info {
+    font-size: 14px;
+    gap: 9px;
+    overflow-wrap: anywhere;
+}
+.save-dialog textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+.save-dialog .xc-select {
+    width: 100%;
+    text-overflow: ellipsis;
+}
+.save-drop,
+.source-info {
+    padding: 16px;
+    background: var(--panel-2);
+    border-radius: 11px;
+}
+.save-drop {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    border: 1.5px dashed var(--border-strong);
+    padding: 23px 14px;
+}
+.save-drop > svg {
+    color: var(--accent-text);
+}
+.save-drop > div {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+}
+.save-drop.file-drop-target-active,
+.save-drop.wails-drop-active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
+.save-library-pick {
+    display: flex;
+    gap: 10px;
+}
+.save-library-pick label {
+    flex: 1;
+    min-width: 0;
+}
+@media (max-height: 760px) {
+    .save-dialog[open] {
+        gap: 10px;
+        padding: 16px 20px;
+    }
+    .save-drop {
+        padding: 12px;
+        gap: 5px;
+    }
+    .save-dialog textarea {
+        height: 84px;
+    }
+}
+.share-error,
+.save-dialog .share-error {
+    color: var(--danger, #d03448);
+    font-size: 14px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.inbox-button,
+.share-row .save-symbol {
+    position: relative;
+}
+.inbox-button > span {
+    position: absolute;
+    top: -2px;
+    right: -5px;
+    padding: 1px 4px;
+    min-width: 16px;
+    line-height: 14px;
+    font-size: 10px;
+    color: #fff;
+    background: #d63c53;
+    border-radius: 15px;
+    font-weight: 600;
+}
+.inbox-actions,
+.social-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.inbox-actions small {
+    margin-right: auto;
+}
+.inbox-message {
+    overflow-wrap: anywhere;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+}
+.inbox-message strong {
+    font-size: 15px;
+}
+.save-cover {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+}
+.save-metadata {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1fr;
+    gap: 12px;
+}
+.save-metadata :is(label, input) {
+    min-width: 0;
+}
+.share-tools {
+    flex-wrap: wrap;
+}
+.social-actions {
+    margin: 8px 0 -3px;
+    gap: 12px;
+}
+.social-actions button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    padding: 5px 2px;
+    font-size: 13px;
+    color: var(--text-dim);
+    cursor: pointer;
+}
+.social-actions button:hover,
+.social-actions [aria-pressed='true'],
+.share-tools .btn[aria-pressed='true'] {
+    color: var(--accent-text);
+}
+.social-actions [aria-pressed='true'] svg {
+    fill: currentColor;
+}
+.save-copy .review-note {
+    color: var(--accent-text);
+    overflow-wrap: anywhere;
+}
+@media (max-width: 580px) {
+    .save-metadata {
+        grid-template-columns: 1fr;
+    }
+}
+
+.library-dialog .library-sources {
+    display: grid;
+    gap: 10px;
+}
+.library-sources .btn {
+    height: auto;
+    padding: 16px;
+    gap: 14px;
+    text-align: left;
+    justify-content: flex-start;
+    white-space: normal;
+}
+.library-sources svg {
+    color: var(--accent);
+    flex: none;
+}
+.library-sources span {
+    display: grid;
+    gap: 4px;
+}
+.library-dialog small {
+    font-weight: 400;
+    line-height: 1.6;
+}
+.library-dialog .source-info {
+    overflow-wrap: anywhere;
+}
+
+.upload-dialog .return-diagnostic {
+    width: 100%;
+    min-height: 80px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    border-radius: 8px;
+    color: var(--text);
+    user-select: text;
+    font: 12px/1.5 Consolas, monospace;
+    resize: vertical;
+}

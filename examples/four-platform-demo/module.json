@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 2,
+  "id": "four-platform-demo",
+  "version": "1.0.0",
+  "minHostVersion": "1.0.31",
+  "name": {"zh": "四端模块示例", "en": "Four-platform module example"},
+  "description": {"zh": "同一份 WASI 模块在 Windows、macOS、安卓与 iOS 运行。只保存示例数据。", "en": "One WASI module for Windows, macOS, Android and iOS. Stores demonstration data only."},
+  "authors": [{"name": "xcsave"}],
+  "platforms": ["pc"],
+  "hosts": ["windows", "darwin", "android", "ios"],
+  "workspaceMode": "none",
+  "ui": "form",
+  "entry": {"type": "wasm", "command": "module.wasm"}
+}

@@ -1,0 +1,74 @@
+{
+  "kind": "public-read-only-schema-observation",
+  "observedAt": "2026-12-25T18:03:36.355760+00:00",
+  "base": "https://api.xcsave.fun/v2",
+  "containsCredentials": false,
+  "containsSaveContents": false,
+  "requests": [
+    {
+      "path": "/auth/capabilities",
+      "status": 200,
+      "shape": "dict",
+      "capabilities": {
+        "emailCodeLogin": true,
+        "emailDeliveryReady": true,
+        "emailRegistration": true,
+        "maximumPasswordLength": 128,
+        "minimumPasswordLength": 12,
+        "nativeLogin": [
+          "password",
+          "email-code"
+        ],
+        "passwordLogin": true,
+        "passwordReset": true,
+        "websiteLogin": "oauth"
+      }
+    },
+    {
+      "path": "/saves",
+      "status": 200,
+      "shape": "list",
+      "count": 40,
+      "firstItemFields": {
+        "authorBadges": "list",
+        "authorId": "str",
+        "author": "str",
+        "cover": "str",
+        "id": "str",
+        "title": "str",
+        "titleId": "str",
+        "description": "str",
+        "created": "int",
+        "status": "str",
+        "size": "int",
+        "digest": "str",
+        "slots": "int",
+        "files": "list",
+        "progress": "str",
+        "progresses": "list"
+      }
+    },
+    {
+      "path": "/modules?runtime=native&os=android&arch=arm64",
+      "status": 200,
+      "shape": "dict",
+      "schemaVersion": 1,
+      "moduleCount": 0
+    },
+    {
+      "path": "/modules?runtime=native&os=ios&arch=arm64",
+      "status": 200,
+      "shape": "dict",
+      "schemaVersion": 1,
+      "moduleCount": 0
+    },
+    {
+      "path": "/auth/me",
+      "status": 401,
+      "shape": "dict",
+      "fields": [
+        "error"
+      ]
+    }
+  ]
+}

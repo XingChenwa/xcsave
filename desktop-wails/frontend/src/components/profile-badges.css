@@ -1,0 +1,80 @@
+.profile-badges {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    vertical-align: middle;
+}
+.account-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+}
+.account-id {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-faint);
+}
+.account-id b {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    color: var(--text-dim);
+    user-select: text;
+}
+.profile-badge {
+    --badge: #2f6fe0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 20px;
+    padding: 0 8px 0 4px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    color: color-mix(in srgb, var(--badge) 78%, var(--text));
+    background: color-mix(in srgb, var(--badge) 11%, var(--panel));
+}
+.profile-badge svg {
+    flex: none;
+}
+.profile-badge-seal {
+    fill: var(--badge);
+}
+.profile-badge-check {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.profile-badge.jade {
+    --badge: #0f9172;
+}
+.profile-badge.violet {
+    --badge: #8052d0;
+}
+.profile-badge.amber {
+    --badge: #c98a12;
+}
+[data-theme='dark'] .profile-badge {
+    --badge: #5b9bff;
+    color: color-mix(in srgb, var(--badge) 72%, #fff);
+    background: color-mix(in srgb, var(--badge) 18%, var(--panel));
+}
+[data-theme='dark'] .profile-badge.jade {
+    --badge: #3fc6a3;
+}
+[data-theme='dark'] .profile-badge.violet {
+    --badge: #a886f0;
+}
+[data-theme='dark'] .profile-badge.amber {
+    --badge: #e3ae4a;
+}
+[data-theme='dark'] .profile-badge-check {
+    stroke: #10131a;
+}

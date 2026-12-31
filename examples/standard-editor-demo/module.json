@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 2,
+  "id": "standard-editor-demo",
+  "version": "1.0.0",
+  "minHostVersion": "0.1.0",
+  "name": "标准编辑器示例",
+  "description": "两个模拟存档槽，演示分类、字段、快捷操作和批量保存。只写入模块数据目录。",
+  "authors": [{"name": "xcsave 示例维护者"}],
+  "language": "Python",
+  "platforms": ["pc", "ps5"],
+  "ui": "editor",
+  "capabilities": ["edit", "inspect"],
+  "workspaceMode": "none",
+  "entry": {
+    "type": "external",
+    "command": "python",
+    "args": ["server.py"],
+    "url": "http://127.0.0.1:{port}/",
+    "openMode": "embedded"
+  }
+}

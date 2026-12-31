@@ -1,0 +1,9 @@
+Native Go adaptation of the supplied xcsave editor. Original authors: xcsave editor team.
+The supplied aggregate package includes GPL-3.0-only. This native adaptation retains GPL-3.0-only; corresponding Go sources are included in assets/source.zip. No interpreter is included.
+format_sonic.py SHA-256: fcc646eb4d2a204cf8b3d855e4d5019ccc046e9965dd59bcdd5a4bc6f28b1861
+format_shadow.py SHA-256: 2920b4ea1e123ac76249df4a1795608faadbc938ab8c3e3c0abb5d9a37c78a08
+catalog.py SHA-256: 32d091188988d42c863773b9b29a090777ac62ff2a56401cda259129487849d6
+
+This module was prepared for private delivery in the xcsave editor project.
+The workspace integration is adapted from the project's local Astro module.
+No third-party save samples, code, or game assets are included in the package.

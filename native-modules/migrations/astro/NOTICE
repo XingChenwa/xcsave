@@ -1,0 +1,6 @@
+Native Go adaptation of the supplied xcsave ASTRO BOT editor.
+Original module authors: xcsave editor team. Original aggregate distribution includes GPL-3.0-only; the native adaptation retains GPL-3.0-only and includes corresponding Go sources in assets/source.zip. No Python or WASM runtime is included.
+format_ast.py SHA-256: e61cf07adf7563837c9455e20de10758ab69163bfaca23876ebe6728bc827b75
+game.py SHA-256: b30caaaaa7b9554942b0bcae87f2025967e7302af94b6ab3c400243ad88841a4
+progress_catalog.json SHA-256: f4f305ca0cc96b683a4f8e1e286415f4a4330d75e03101cb5fe7f0a0bfb7c9e6
+Nonzero-offset section text parsing was corrected; User2/User3 and Common now retain their actual values.

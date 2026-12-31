@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- AGP replaces the first runner from defaultConfig; retain it explicitly. -->
+    <instrumentation
+        android:name="android.test.InstrumentationTestRunner"
+        android:targetPackage="fun.xcsave" />
+    <instrumentation
+        android:name="fun.xcsave.mobile.ConsoleDiscoveryInstrumentation"
+        android:targetPackage="fun.xcsave"
+        android:functionalTest="true"
+        android:label="xcsave isolated console discovery runtime checks" />
+</manifest>

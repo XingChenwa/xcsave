@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 2,
+  "id": "sackboy-big-adventure-editor",
+  "version": "0.3.2",
+  "minHostVersion": "1.0.67",
+  "name": {
+    "zh": "麻布仔大冒险 存档编辑器（实验版）",
+    "en": "Sackboy: A Big Adventure Save Editor (Experimental)"
+  },
+  "description": {
+    "zh": "编辑铃铛、服装店和骑士试炼的锁定状态、离线奖杯动作及事件计数。已在本地副本验证，实机载入待测。"
+  },
+  "authors": [
+    {
+      "name": "xcsave 编辑器团队"
+    }
+  ],
+  "language": "Go",
+  "platforms": [
+    "ps5"
+  ],
+  "titleIds": [
+    "PPSA01288"
+  ],
+  "gameNames": {
+    "PPSA01288": "Sackboy: A Big Adventure"
+  },
+  "capabilities": [
+    "edit",
+    "inspect"
+  ],
+  "workspaceMode": "required",
+  "ui": "editor",
+  "entry": {
+    "type": "native"
+  },
+  "hosts": [
+    "windows",
+    "darwin"
+  ],
+  "license": "MIT",
+  "assets": {}
+}

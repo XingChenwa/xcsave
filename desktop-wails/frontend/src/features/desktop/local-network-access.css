@@ -1,0 +1,21 @@
+.local-network-access {min-width:0;grid-column:1 / -1;padding:22px;text-align:left}
+.devices-page > .local-network-access {margin-bottom:20px}
+.local-network-heading {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.local-network-heading > .icon {color:var(--accent);flex-shrink:0}
+.local-network-heading > div {flex:1;min-width:180px}
+.local-network-heading h2 {margin:0;font-size:16px;line-height:1.5;color:var(--text)}
+.local-network-heading p {margin:3px 0 0;font-size:12px;color:var(--text-dim)}
+.local-network-access .local-network-message {margin:16px 0 8px;line-height:1.7;font-size:13px;color:var(--text);overflow-wrap:anywhere}
+.local-network-access .local-network-scope {margin:0 0 16px;line-height:1.7;font-size:12px;color:var(--text-dim)}
+.local-network-diagnosis {margin:12px 0;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--accent-soft);font-size:12px;line-height:1.65}
+.local-network-diagnosis p {margin:5px 0 0;color:var(--text-dim)}
+.local-network-actions {display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.local-network-actions .btn {white-space:normal;min-height:36px}
+.local-network-badge {font-size:11px;padding:4px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.local-network-access .local-network-addresses {margin:12px 0 0;font-size:11px;color:var(--text-dim);overflow-wrap:anywhere}
+.local-network-access .local-network-error {margin:12px 0 0;color:var(--danger,#d74b55);font-size:12px;line-height:1.65;overflow-wrap:anywhere}
+.local-network-access.is-compact {margin:20px 0 0;padding:16px;width:100%;box-sizing:border-box}
+.local-network-access.is-compact .local-network-heading h2 {font-size:14px}
+.local-network-access.is-compact .local-network-heading p {display:none}
+.local-network-access.is-compact .local-network-scope {font-size:11px}
+@media(max-width:600px) {.local-network-access {padding:17px}.local-network-actions {align-items:stretch}.local-network-actions .btn {flex:1 1 auto}.local-network-heading > div {min-width:140px}}

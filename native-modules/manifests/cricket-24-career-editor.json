@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 2,
+  "id": "cricket-24-career-editor",
+  "version": "0.2.3",
+  "minHostVersion": "1.0.67",
+  "name": {
+    "zh": "Cricket 24 离线生涯字典",
+    "en": "Cricket 24 Offline Career Dictionary"
+  },
+  "description": {
+    "zh": "编辑离线生涯累计能力点、活动目标进度和门槛。"
+  },
+  "authors": [
+    {
+      "name": "xcsave 编辑器团队"
+    }
+  ],
+  "language": "Go",
+  "license": "GPL-3.0-only",
+  "platforms": [
+    "ps5"
+  ],
+  "titleIds": [
+    "CUSA43293"
+  ],
+  "gameNames": {
+    "CUSA43293": "Cricket 24"
+  },
+  "capabilities": [
+    "edit",
+    "inspect"
+  ],
+  "workspaceMode": "required",
+  "ui": "editor",
+  "entry": {
+    "type": "native"
+  },
+  "hosts": [
+    "windows",
+    "darwin"
+  ],
+  "assets": {}
+}

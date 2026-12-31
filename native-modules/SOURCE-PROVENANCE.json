@@ -1,0 +1,387 @@
+[
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/doc.go",
+    "target": "native-modules/gta6/doc.go",
+    "sourceSHA256": "9934e2560cd653fa4dbf86f9e89394422ab49d15d49827f8bb1b12cf20612538"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/char_names_zh.go",
+    "target": "native-modules/gta6/engine/char_names_zh.go",
+    "sourceSHA256": "04e6e8db3139801dc2ba52d811637b02b06f39a88b0a5f4293785defc1105adf"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/collect.go",
+    "target": "native-modules/gta6/engine/collect.go",
+    "sourceSHA256": "8829fe0aa7c01cb4186c6dbf411aa70459041d1af299f63f784034c4c9c999c8"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/data.go",
+    "target": "native-modules/gta6/engine/data.go",
+    "sourceSHA256": "f98711ed7cf475f9e1c81317ecbe66f1e451a90ec154b69164f108bedffeba36"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/document.go",
+    "target": "native-modules/gta6/engine/document.go",
+    "sourceSHA256": "28e67a9b1b37ceaaf43c5a813ffd471d187295590275551e741724b171cdf9be"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/engine.go",
+    "target": "native-modules/gta6/engine/engine.go",
+    "sourceSHA256": "b348eae22fd50121696987d7ab7164e80ff9213e302b9910096be93be3c71808"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/errors.go",
+    "target": "native-modules/gta6/engine/errors.go",
+    "sourceSHA256": "7169b277c189cfd37ce96b371ef9ea1d3abced28143ff0235cde519e51f4ac89"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/export.go",
+    "target": "native-modules/gta6/engine/export.go",
+    "sourceSHA256": "dd9b84f696be29f65a3752338cd92a66e3598c0fee3b0efcc3e40b1ffaa5ae96"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/inventory.go",
+    "target": "native-modules/gta6/engine/inventory.go",
+    "sourceSHA256": "8f5199ede951d2260ed26c55911a6b0255d62ebca16014c59f362f5086ec2974"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/localize.go",
+    "target": "native-modules/gta6/engine/localize.go",
+    "sourceSHA256": "8069a8bf0b2797a9bb9312d456766f51f90297df72fa31e1369e574c545bfa5a"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/metadata.go",
+    "target": "native-modules/gta6/engine/metadata.go",
+    "sourceSHA256": "a37d1bee5d1e917d5a13636fa76555c98e62ba89234e306292c2470dbcb5a60d"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/names.go",
+    "target": "native-modules/gta6/engine/names.go",
+    "sourceSHA256": "014341ed436f9b5e2506f2dfa880a97c20c5d93c68ca06dc1719fcec65ec8226"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/npc.go",
+    "target": "native-modules/gta6/engine/npc.go",
+    "sourceSHA256": "cc02ac4f5125d6c15b587827c3c1c075f09653f32ee80f9230bc860fd5c49692"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/port_advanced.go",
+    "target": "native-modules/gta6/engine/port_advanced.go",
+    "sourceSHA256": "23dcc68aebac6e729ccba819f8736d17f81816735de042527249199b123ac649"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/port_combat.go",
+    "target": "native-modules/gta6/engine/port_combat.go",
+    "sourceSHA256": "218e216adae25d6e28620f498b8b0eba9c4ebb85152a5b115417cb858119cb26"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/port_combat_data.go",
+    "target": "native-modules/gta6/engine/port_combat_data.go",
+    "sourceSHA256": "75a32e4d93d112c293c6097bb89839188d5913362cbb2e3bd8e45404f9b3fb54"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/port_dispatch.go",
+    "target": "native-modules/gta6/engine/port_dispatch.go",
+    "sourceSHA256": "5800c76e336aa77c861df16a08ee87ce03f14491f04f2ee78d5d3b61017b5fac"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/port_garage.go",
+    "target": "native-modules/gta6/engine/port_garage.go",
+    "sourceSHA256": "d61abbffc29e1b10338dac0441b7f9139cda0c4711e11c2f1a9e52a4ab0f37a1"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/port_garage_apply.go",
+    "target": "native-modules/gta6/engine/port_garage_apply.go",
+    "sourceSHA256": "b8fc5c3de59c0e43f675bce3ab1b470fb15bf08a1ea4daea92a33d7fffea3172"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/port_garage_data.go",
+    "target": "native-modules/gta6/engine/port_garage_data.go",
+    "sourceSHA256": "cd77c0cd1dcab7661cde4ffa5cc27a0f3e4f4960761ef642f7ca5547822f8c6e"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/port_garage_payload.go",
+    "target": "native-modules/gta6/engine/port_garage_payload.go",
+    "sourceSHA256": "3e3797ce98dd6040c381578ccf0ba044aaabf3cb13a50d60e582964d212cfe7e"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/port_garage_platewords.go",
+    "target": "native-modules/gta6/engine/port_garage_platewords.go",
+    "sourceSHA256": "83c7d0d4598025c8a379bca2a0bd965efffd8d6282134989921a712385c12158"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/port_garage_record.go",
+    "target": "native-modules/gta6/engine/port_garage_record.go",
+    "sourceSHA256": "b927a4357304d88051ac2bf9f1bd7f2171a25246a67ea5bef46f978abefff968"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/port_garage_state.go",
+    "target": "native-modules/gta6/engine/port_garage_state.go",
+    "sourceSHA256": "a520188e660e50a8a3fce5bf7ac67a232f2c3b02c293c1736acbd32c641457b5"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/port_garage_stats.go",
+    "target": "native-modules/gta6/engine/port_garage_stats.go",
+    "sourceSHA256": "700487c7ab88d9695f67243008934a8b39a11570449abca01aaf6f5baef2adc9"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/port_garage_view.go",
+    "target": "native-modules/gta6/engine/port_garage_view.go",
+    "sourceSHA256": "282a12968b69e7362f5e5b6b9be59aca7025d4e3f986fd1155e1c6e55cde9784"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/port_garage_world.go",
+    "target": "native-modules/gta6/engine/port_garage_world.go",
+    "sourceSHA256": "c39cfae1116c50822ccda11a9e25c769095ab5c4f6cc10e40b3d79cb08e1b066"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/port_misc.go",
+    "target": "native-modules/gta6/engine/port_misc.go",
+    "sourceSHA256": "f2ff8af984d96dc013cb4db0f7a9f6e50d94f6bd1892c6b5a4ba86e6064d1803"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/port_misc_progress.go",
+    "target": "native-modules/gta6/engine/port_misc_progress.go",
+    "sourceSHA256": "086691a2fd868678c8d73e2f15b36d68e5f1b679fcf233247a43b56bb17cdd14"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/port_updates.go",
+    "target": "native-modules/gta6/engine/port_updates.go",
+    "sourceSHA256": "1fc3fe1664ff1c5aa903864b9c399051433a9f6ecfec426788fd8575c686a4ff"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/port_updates_apply.go",
+    "target": "native-modules/gta6/engine/port_updates_apply.go",
+    "sourceSHA256": "8abe5bf93ed0048a9d4da14947a76883a48b06eb62fa74fa0ae9ae159fb322fb"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/port_updates_completion.go",
+    "target": "native-modules/gta6/engine/port_updates_completion.go",
+    "sourceSHA256": "31ce9777d1ab8758c71ba1eb4674f3146442f32c416ec0f69e313c6698a97d25"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/port_updates_garage.go",
+    "target": "native-modules/gta6/engine/port_updates_garage.go",
+    "sourceSHA256": "4740d58207e8dcbd1a8627d72cb81258f59d9d72b64e305c108eebbf853d3a0a"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/port_updates_order.go",
+    "target": "native-modules/gta6/engine/port_updates_order.go",
+    "sourceSHA256": "fb9d809d2a216b2e5b2c475c4380dfdbe2030731a12f9d1968c41f04921c7a4b"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/port_updates_vehicles.go",
+    "target": "native-modules/gta6/engine/port_updates_vehicles.go",
+    "sourceSHA256": "3189fc2de90276e8ff1e393eabfcc66de66e421c73e988f10e7898ab2ef4edda"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/portable_data.go",
+    "target": "native-modules/gta6/engine/portable_data.go",
+    "sourceSHA256": "35cf4e887eb6a1399b278a399d399ee8793fbe8ba06dc1af32b6b57de68a39bb"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/rewards.go",
+    "target": "native-modules/gta6/engine/rewards.go",
+    "sourceSHA256": "fa58f66a9359be0367c49eddb68238a9058978ec894f0047aed42d1a1e82bbed"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/rows.go",
+    "target": "native-modules/gta6/engine/rows.go",
+    "sourceSHA256": "a4e7941ed0993552033c9dc768025788176d9752ba0bbba26bbae168e9d6e552"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/session.go",
+    "target": "native-modules/gta6/engine/session.go",
+    "sourceSHA256": "83667171a489a29f125aeb553ee827bf9243ade9d00c4e7a331fd9daa5c37340"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/sfo.go",
+    "target": "native-modules/gta6/engine/sfo.go",
+    "sourceSHA256": "1525d63cbcf10c5208161b5e01863bcbf38fe050736ddb357233b389156483b6"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/stats.go",
+    "target": "native-modules/gta6/engine/stats.go",
+    "sourceSHA256": "d8fa2ccf23928ebd31310b54896cce0da22bbab4706c122e5ccbcd8a9edf3479"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/tree.go",
+    "target": "native-modules/gta6/engine/tree.go",
+    "sourceSHA256": "a6dbc86abe59b19ea34222b0d6c63291b0e81182b2dc2fba5562289658449d11"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/unlocks.go",
+    "target": "native-modules/gta6/engine/unlocks.go",
+    "sourceSHA256": "c785267ed6aba0b54b9b0833b263bc7568aa02431c32b876866e2ba1e15d8421"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/value.go",
+    "target": "native-modules/gta6/engine/value.go",
+    "sourceSHA256": "3d12a3b4a22cc89096519ea9cf55d3bbe463925b58e046638dfdbd7e2d2e4004"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/vehicle_export.go",
+    "target": "native-modules/gta6/engine/vehicle_export.go",
+    "sourceSHA256": "1a0e503d6ec5d6538c3b8f64305aab8f7061f18e9291b7a1b1729227d4b4d3ba"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/view_core.go",
+    "target": "native-modules/gta6/engine/view_core.go",
+    "sourceSHA256": "ac8d26905348010fe8fc110599347c8c2b0b1a61b50ed4c978016fea1446f135"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/view_items.go",
+    "target": "native-modules/gta6/engine/view_items.go",
+    "sourceSHA256": "9f5539b5c2016d0c5abc675a963d8ccd9e7ecd9a7c82d82b849acca9d69838ba"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/view_map.go",
+    "target": "native-modules/gta6/engine/view_map.go",
+    "sourceSHA256": "5abf0edc8049cb1a35be3e5c161b47919350f422f1c71d5448ebd3e3ad8936d5"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/view_money.go",
+    "target": "native-modules/gta6/engine/view_money.go",
+    "sourceSHA256": "4923b51fd8aeac91e9c3b420780604eeaa806499968fe446dcbb1cea4dfffc7b"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/view_stats.go",
+    "target": "native-modules/gta6/engine/view_stats.go",
+    "sourceSHA256": "3f3e34fca62b4c2ef67b764b9aa9106a3ce13b9a299440a48ec48d613d17ee3c"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/view_world.go",
+    "target": "native-modules/gta6/engine/view_world.go",
+    "sourceSHA256": "5428ed521db97f82a2e913e5b647c7abd902d3298daf5d2f9f31bf0679750b70"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/engine/views.go",
+    "target": "native-modules/gta6/engine/views.go",
+    "sourceSHA256": "8c625ad3cd2cd1a65c0a5dd3bc768afb8bff2ee0f5bff03b0a844576fec1bd5d"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/main.go",
+    "target": "native-modules/gta6/main.go",
+    "sourceSHA256": "229071b0fbac8d6baa26faecac82c703f192c41b9ee6c8e0bd20cbfbf8f8bac1"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/paged.go",
+    "target": "native-modules/gta6/paged.go",
+    "sourceSHA256": "e4de19ec21b5fe9f3428fdc9eddff501972fbccb1755d79463cdc5d28053cd77"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/protocol/editor_v2.go",
+    "target": "native-modules/gta6/protocol/editor_v2.go",
+    "sourceSHA256": "4bbf8d71046e0379ab7ee211215034268c732717e70bafb8c974765fed99a886"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/protocol/form.go",
+    "target": "native-modules/gta6/protocol/form.go",
+    "sourceSHA256": "81564a4fdba920ef0cf93132253a4fdf20f3a3b2bd4f52f1bd906258feb3a97f"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/ps5format/asav.go",
+    "target": "native-modules/gta6/ps5format/asav.go",
+    "sourceSHA256": "e206236a769f46ea931a3ffc02e8d242208f07464056143b78a16572e400aa8d"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/ps5format/exports.go",
+    "target": "native-modules/gta6/ps5format/exports.go",
+    "sourceSHA256": "0e99ecc80ee3edfc329d43506e479b74fa0af45fb9ba7e42e3005a48dd1774ba"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/ps5format/import.go",
+    "target": "native-modules/gta6/ps5format/import.go",
+    "sourceSHA256": "c8bf19cc74aaf378cd6bd71c31955d4b3e9612c79049523e48956e40d4d8a995"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/ps5format/uploadcrypto.go",
+    "target": "native-modules/gta6/ps5format/uploadcrypto.go",
+    "sourceSHA256": "d931a6d09bed343c854c1ca2ea189a7a37c1af880723942cf1fb41b8cffee8f4"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/ps5format/uploadverify.go",
+    "target": "native-modules/gta6/ps5format/uploadverify.go",
+    "sourceSHA256": "4884f98db8e0d856022903fef194ecc0c35c2f115a65873130d8a8dc276d642b"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/types.go",
+    "target": "native-modules/gta6/types.go",
+    "sourceSHA256": "7bf902c50559092c21bcb52328cc5731b8e15159707339773cc12df3b6995c1a"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/gta6-standard-editor/workspace.go",
+    "target": "native-modules/gta6/workspace.go",
+    "sourceSHA256": "c24f0729bd86ae880df5ba60d53ce908c291acf426a7dffbcde844306e31ad50"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/nioh3-save-editor/catalog.go",
+    "target": "native-modules/nioh3/catalog.go",
+    "sourceSHA256": "a0240b34da96eb3cb0d984d0d3c598d970dd962a939027f80e989f146cd794b3"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/nioh3-save-editor/csv.go",
+    "target": "native-modules/nioh3/csv.go",
+    "sourceSHA256": "62cdb7f7f5cff47376f329873976888a876b8d12fa316e743d40bece5ed0814e"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/nioh3-save-editor/editor.go",
+    "target": "native-modules/nioh3/editor.go",
+    "sourceSHA256": "575a397acc219db4cba97ec3c2e5e04524c77f9f92060fcde7192bbf6944487d"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/nioh3-save-editor/equipment.go",
+    "target": "native-modules/nioh3/equipment.go",
+    "sourceSHA256": "2541574472c1dade4d7ae8fc3cd5a0624fb3e9561ad08d4b84edf294a34cbc1a"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/nioh3-save-editor/inventory.go",
+    "target": "native-modules/nioh3/inventory.go",
+    "sourceSHA256": "5443abcfa7eb50c2bb592c5153432962c93031d83edf138543143f93f7a4821c"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/nioh3-save-editor/main.go",
+    "target": "native-modules/nioh3/main.go",
+    "sourceSHA256": "01a32cff590c2f79e467b3adf1a0f654b172b2bc24860b3ffd7ed735bdf12b33"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/nioh3-save-editor/pc.go",
+    "target": "native-modules/nioh3/pc.go",
+    "sourceSHA256": "90ab1a9b701132d64ad267511835cd78e5152718fdb1e42f37abc6c887b367e5"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/nioh3-save-editor/portable_byteops_other.go",
+    "target": "native-modules/nioh3/portable_byteops_other.go",
+    "sourceSHA256": "c9c272a3e030b79c11bc9b957229e92e95eafa935feaffbbb05c7d4079332740"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/nioh3-save-editor/portable_byteops_wasip1.go",
+    "target": "native-modules/nioh3/portable_byteops_wasip1.go",
+    "sourceSHA256": "9fa41e332791f70bf293f23fd6b9d06f3125d23f8be534cbd18229b2c05decc1"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/nioh3-save-editor/save.go",
+    "target": "native-modules/nioh3/save.go",
+    "sourceSHA256": "3db2b7dbb8e8e23211493236fcf171586d819c602e17df6e870c4810ccf4bf59"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/nioh3-save-editor/sfo.go",
+    "target": "native-modules/nioh3/sfo.go",
+    "sourceSHA256": "f5cd1dd49f9bb08c431207bfe8f17d4bfc91dbf8f745efe8d2165e154c851746"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/nioh3-save-editor/source.go",
+    "target": "native-modules/nioh3/source.go",
+    "sourceSHA256": "fd5bbb94c228b6357f7f44e23f66cefb7c053c1fd77a19dddd967a5d05b9307d"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/nioh3-save-editor/storage.go",
+    "target": "native-modules/nioh3/storage.go",
+    "sourceSHA256": "c133e535e51418ce79a2a330926ad2306723bcb244c6af015b35e271b3107ac4"
+  },
+  {
+    "source": "dist/portable-module-migration/go-build/nioh3-save-editor/workspace.go",
+    "target": "native-modules/nioh3/workspace.go",
+    "sourceSHA256": "bf40ec1a2a2c4e982e90300af47764f7b188e2301be37b25fe7499a87d0ec39c"
+  }
+]

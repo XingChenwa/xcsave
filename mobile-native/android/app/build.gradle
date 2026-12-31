@@ -1,0 +1,47 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace = 'fun.xcsave.mobile'
+    compileSdk = 36
+    buildFeatures { buildConfig = true }
+    defaultConfig {
+        def release = new groovy.json.JsonSlurper().parse(file('../../../desktop-wails/beta/channel.json'))
+        applicationId = 'fun.xcsave'
+        minSdk = 26
+        targetSdk = 36
+        versionCode = Integer.parseInt(release.build)
+        versionName = release.version
+        testInstrumentationRunner = 'android.test.InstrumentationTestRunner'
+    }
+    compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+    signingConfigs {
+        debug {
+            def legacyDebug = rootProject.file('../../dist/.android-mobile/debug.keystore')
+            if(legacyDebug.isFile()) {
+                storeFile = legacyDebug
+                storePassword = 'android'
+                keyAlias = 'AndroidDebugKey'
+                keyPassword = 'android'
+            }
+        }
+        release {
+            def supplied = System.getenv('ANDROID_KEYSTORE_FILE')
+            if(supplied) {
+                storeFile = file(supplied)
+                storePassword = System.getenv('ANDROID_KEYSTORE_PASSWORD')
+                keyAlias = System.getenv('ANDROID_KEY_ALIAS')
+                keyPassword = System.getenv('ANDROID_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release { minifyEnabled = false; signingConfig = signingConfigs.release }
+        debug { debuggable = true }
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.aar'])
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20250517'
+}

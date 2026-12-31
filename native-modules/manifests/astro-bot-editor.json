@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 2,
+  "id": "astro-bot-editor",
+  "version": "1.0.3",
+  "minHostVersion": "1.0.67",
+  "name": {
+    "zh": "宇宙机器人 存档编辑器",
+    "en": "ASTRO BOT Save Editor"
+  },
+  "description": {
+    "zh": "编辑金币、机器人、拼图、服装、涂装和奖杯收集品的解锁记录。"
+  },
+  "authors": [
+    {
+      "name": "xcsave 编辑器团队"
+    }
+  ],
+  "language": "Go",
+  "platforms": [
+    "ps5"
+  ],
+  "titleIds": [
+    "PPSA21564",
+    "PPSA21567"
+  ],
+  "gameNames": {
+    "PPSA21564": "宇宙机器人",
+    "PPSA21567": "宇宙机器人"
+  },
+  "capabilities": [
+    "edit",
+    "inspect"
+  ],
+  "workspaceMode": "required",
+  "ui": "editor",
+  "entry": {
+    "type": "native"
+  },
+  "hosts": [
+    "windows",
+    "darwin"
+  ],
+  "license": "GPL-3.0-only",
+  "assets": {}
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 2,
+  "id": "sonic-generations-ps4-editor",
+  "version": "0.2.2",
+  "minHostVersion": "1.0.67",
+  "name": {
+    "zh": "索尼克×夏特 世代重启 · 存档字典",
+    "en": "Sonic X Shadow Generations Save Editor"
+  },
+  "description": {
+    "zh": "编辑 PS4 CUSA44422 两个战役的已通关评级，以及夏特白色空间金环和收藏品钥匙。"
+  },
+  "authors": [
+    {
+      "name": "xcsave 编辑器团队"
+    }
+  ],
+  "language": "Go",
+  "platforms": [
+    "ps5"
+  ],
+  "titleIds": [
+    "CUSA44422"
+  ],
+  "gameNames": {
+    "CUSA44422": "索尼克×夏特 世代重启"
+  },
+  "capabilities": [
+    "edit",
+    "inspect"
+  ],
+  "workspaceMode": "required",
+  "ui": "editor",
+  "entry": {
+    "type": "native"
+  },
+  "hosts": [
+    "windows",
+    "darwin"
+  ],
+  "license": "GPL-3.0-only",
+  "assets": {}
+}

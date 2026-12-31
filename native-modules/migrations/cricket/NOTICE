@@ -1,0 +1,3 @@
+Native Go adaptation of the supplied xcsave editor. Original authors: xcsave editor team.
+The supplied aggregate package includes GPL-3.0-only. This native adaptation retains GPL-3.0-only; corresponding Go sources are included in assets/source.zip. No interpreter is included.
+career.py SHA-256: f985565d9b7256a694c60c162fca3389701c47e83698a6fdf453dd3972c55dda

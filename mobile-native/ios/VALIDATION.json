@@ -1,0 +1,112 @@
+{
+  "checkedAt": "2026-12-26T12:41:15.759498+00:00",
+  "version": "1.0.79",
+  "build": "11530",
+  "sourceFrozen": true,
+  "validation": "Tree-sitter Swift syntax, independent OpenStep target graph, plist/XML, generated project consistency; Python profile preflight tests",
+  "swiftParser": "tree-sitter-swift 0.7.4",
+  "swiftParsedInputs": 26,
+  "syntaxErrors": [],
+  "projectChecks": {
+    "objects": 134,
+    "targets": [
+      "xcsave",
+      "XCSaveLiveActivity",
+      "XCSaveTests"
+    ],
+    "configurationsPerTarget": 4,
+    "sourcesPerTarget": {
+      "xcsave": 23,
+      "XCSaveLiveActivity": 2,
+      "XCSaveTests": 2
+    },
+    "schemes": {
+      "xcsave-native": "standard",
+      "xcsave-native-lan": "lan"
+    },
+    "standardRestrictedEntitlements": false,
+    "lanMulticastEntitlement": true,
+    "extensionEmbedded": true
+  },
+  "profilePreflightTests": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "syntheticProfilesOnly": true
+  },
+  "uiChanges": [
+    "progressive PS5 onboarding: search, select, pair, choose user/game, download",
+    "search needs no SaveNexus account",
+    "no-result retry, IP diagnosis and application settings",
+    "advanced diagnostics and legacy backups collapsed",
+    "explicit selection and invalidation of previous console catalog",
+    "download blocked until selected console catalog is loaded"
+  ],
+  "signingFix": {
+    "defaultScheme": "xcsave-native",
+    "defaultRestrictedEntitlements": false,
+    "fullLANScheme": "xcsave-native-lan",
+    "appleApprovalRequiredForFullLAN": true,
+    "profileApprovalOrDeviceInstallValidated": false
+  },
+  "macOSCompilationExecuted": true,
+  "swiftUITypeCompilation": "passed-Xcode-26.5-standard-and-full-LAN",
+  "xctestExecution": "passed-12-tests-0-failures",
+  "swiftPackageTests": "previous-11525-4-passed",
+  "iOSSimulatorExecution": "XCTest-iPhone17Pro-iOS26.5",
+  "deviceExecution": "not-run",
+  "signedIPA": "not-produced",
+  "androidChangesThisDelivery": false,
+  "macVerificationCommand": "python3 mobile-native/ios/scripts/verify-mac.py --build-engine --release --test-destination platform=iOS Simulator,id=<UUID>",
+  "previousMacValidation": {
+    "version": "1.0.74",
+    "build": "11525",
+    "xcode": "26.5 (17F42)",
+    "go": "1.27.5 darwin/amd64",
+    "deviceReleaseLANUnsignedBuild": "passed",
+    "standardDebugSimulatorXCTest": {
+      "passed": 11,
+      "failed": 0
+    },
+    "swiftPackageTests": {
+      "passed": 4,
+      "failed": 0
+    },
+    "appAndEmbeddedExtensionVersionAndMode": "passed",
+    "appliesToNewUI": false
+  },
+  "simulatorVisualValidation": false,
+  "currentMacValidation": {
+    "version": "1.0.79",
+    "build": "11530",
+    "results": {
+      "device-lan": {
+        "exitCode": 0
+      },
+      "simulator-tests": {
+        "exitCode": 0
+      }
+    },
+    "macOSCompilationExecuted": true,
+    "physicalPS5Validation": false,
+    "signedIPA": false,
+    "lanBundleInspection": {
+      "bundleVersionMatches": true,
+      "networkMode": "lan",
+      "liveActivityEmbedded": true,
+      "signed": false
+    },
+    "testSummary": [
+      "Executed 4 tests, with 0 failures (0 unexpected) in 0.052 (0.057) seconds",
+      "Executed 8 tests, with 0 failures (0 unexpected) in 2.017 (2.027) seconds",
+      "Executed 12 tests, with 0 failures (0 unexpected) in 2.070 (2.087) seconds",
+      "Executed 12 tests, with 0 failures (0 unexpected) in 2.070 (2.099) seconds",
+      "** TEST SUCCEEDED **"
+    ]
+  },
+  "discoveryValidation": {
+    "desktopProtocolRegression": "go test ./ps5 -run TestDiscover -count=1; passed 3.908s",
+    "livePS5DiscoveryTested": false,
+    "appleMulticastApprovalVerified": false
+  }
+}

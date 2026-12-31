@@ -1,0 +1,931 @@
+{
+  "sonic": {
+    "0": [
+      "碧绿丘陵 · 第 1 幕",
+      "Green Hill Act 1 绿丘 ghz100"
+    ],
+    "1": [
+      "碧绿丘陵 · 第 2 幕",
+      "Green Hill Act 2 绿丘 ghz200"
+    ],
+    "2": [
+      "化工厂 · 第 1 幕",
+      "Chemical Plant Act 1  cpz100"
+    ],
+    "3": [
+      "化工厂 · 第 2 幕",
+      "Chemical Plant Act 2  cpz200"
+    ],
+    "4": [
+      "天空圣地 · 第 1 幕",
+      "Sky Sanctuary Act 1 天空圣域 ssz100"
+    ],
+    "5": [
+      "天空圣地 · 第 2 幕",
+      "Sky Sanctuary Act 2 天空圣域 ssz200"
+    ],
+    "6": [
+      "高速公路 · 第 1 幕",
+      "Speed Highway Act 1  sph100"
+    ],
+    "7": [
+      "高速公路 · 第 2 幕",
+      "Speed Highway Act 2  sph200"
+    ],
+    "8": [
+      "逃亡都市 · 第 1 幕",
+      "City Escape Act 1 城市逃亡 cte100"
+    ],
+    "9": [
+      "逃亡都市 · 第 2 幕",
+      "City Escape Act 2 城市逃亡 cte200"
+    ],
+    "10": [
+      "海滨丘陵 · 第 1 幕",
+      "Seaside Hill Act 1 海滨山丘 ssh100"
+    ],
+    "11": [
+      "海滨丘陵 · 第 2 幕",
+      "Seaside Hill Act 2 海滨山丘 ssh200"
+    ],
+    "12": [
+      "危机之城 · 第 1 幕",
+      "Crisis City Act 1 危机都市 csc100"
+    ],
+    "13": [
+      "危机之城 · 第 2 幕",
+      "Crisis City Act 2 危机都市 csc200"
+    ],
+    "14": [
+      "卢弗特普朗 · 第 1 幕",
+      "Rooftop Run Act 1 屋顶狂奔 euc100"
+    ],
+    "15": [
+      "卢弗特普朗 · 第 2 幕",
+      "Rooftop Run Act 2 屋顶狂奔 euc200"
+    ],
+    "16": [
+      "派勒那威斯 · 第 1 幕",
+      "Planet Wisp Act 1 行星维斯 pla100"
+    ],
+    "17": [
+      "派勒那威斯 · 第 2 幕",
+      "Planet Wisp Act 2 行星维斯 pla200"
+    ],
+    "27": [
+      "碧绿丘陵 · 第 1 幕挑战 1 · 分身竞速",
+      "Green Hill Act 1 绿丘 ghz101 挑战记录 01 Challenge Act 1"
+    ],
+    "28": [
+      "碧绿丘陵 · 第 1 幕挑战 2 · 蜜蜂军团反击",
+      "Green Hill Act 1 绿丘 ghz102 挑战记录 02 Challenge Act 2"
+    ],
+    "29": [
+      "碧绿丘陵 · 第 1 幕挑战 3 · 纳克鲁斯：敌群",
+      "Green Hill Act 1 绿丘 ghz103 挑战记录 03 Challenge Act 3"
+    ],
+    "30": [
+      "碧绿丘陵 · 第 1 幕挑战 4 · 秋千马戏团",
+      "Green Hill Act 1 绿丘 ghz104 挑战记录 04 Challenge Act 4"
+    ],
+    "31": [
+      "碧绿丘陵 · 第 1 幕挑战 5 · 高速挑战",
+      "Green Hill Act 1 绿丘 ghz105 挑战记录 05 Challenge Act 5"
+    ],
+    "32": [
+      "碧绿丘陵 · 第 2 幕挑战 1 · 小心下方",
+      "Green Hill Act 2 绿丘 ghz201 挑战记录 06 Challenge Act 1"
+    ],
+    "33": [
+      "碧绿丘陵 · 第 2 幕挑战 2 · 塔尔斯：极速飞行",
+      "Green Hill Act 2 绿丘 ghz202 挑战记录 07 Challenge Act 2"
+    ],
+    "34": [
+      "碧绿丘陵 · 第 2 幕挑战 3 · 分身竞速",
+      "Green Hill Act 2 绿丘 ghz203 挑战记录 08 Challenge Act 3"
+    ],
+    "35": [
+      "碧绿丘陵 · 第 2 幕挑战 4 · 跳跃冲刺",
+      "Green Hill Act 2 绿丘 ghz204 挑战记录 09 Challenge Act 4"
+    ],
+    "36": [
+      "碧绿丘陵 · 第 2 幕挑战 5 · 300% 加速能量挑战",
+      "Green Hill Act 2 绿丘 ghz205 挑战记录 10 Challenge Act 5"
+    ],
+    "37": [
+      "化工厂 · 第 1 幕挑战 1 · 塔尔斯：毒云天空",
+      "Chemical Plant Act 1  cpz101 挑战记录 11 Challenge Act 1"
+    ],
+    "38": [
+      "化工厂 · 第 1 幕挑战 2 · 寻找正确开关",
+      "Chemical Plant Act 1  cpz102 挑战记录 12 Challenge Act 2"
+    ],
+    "39": [
+      "化工厂 · 第 1 幕挑战 3 · 水盾挑战",
+      "Chemical Plant Act 1  cpz103 挑战记录 13 Challenge Act 3"
+    ],
+    "40": [
+      "化工厂 · 第 1 幕挑战 4 · 分身竞速",
+      "Chemical Plant Act 1  cpz104 挑战记录 14 Challenge Act 4"
+    ],
+    "41": [
+      "化工厂 · 第 1 幕挑战 5 · 无敌挑战",
+      "Chemical Plant Act 1  cpz105 挑战记录 15 Challenge Act 5"
+    ],
+    "42": [
+      "化工厂 · 第 2 幕挑战 1 · 一枚金环挑战",
+      "Chemical Plant Act 2  cpz201 挑战记录 16 Challenge Act 1"
+    ],
+    "43": [
+      "化工厂 · 第 2 幕挑战 2 · 分身竞速",
+      "Chemical Plant Act 2  cpz202 挑战记录 17 Challenge Act 2"
+    ],
+    "44": [
+      "化工厂 · 第 2 幕挑战 3 · 艾咪：携手跳跃",
+      "Chemical Plant Act 2  cpz203 挑战记录 18 Challenge Act 3"
+    ],
+    "45": [
+      "化工厂 · 第 2 幕挑战 4 · 机械蟹擒拿",
+      "Chemical Plant Act 2  cpz204 挑战记录 19 Challenge Act 4"
+    ],
+    "46": [
+      "化工厂 · 第 2 幕挑战 5 · 水下金环装置",
+      "Chemical Plant Act 2  cpz205 挑战记录 20 Challenge Act 5"
+    ],
+    "47": [
+      "天空圣地 · 第 1 幕挑战 1 · 分身竞速",
+      "Sky Sanctuary Act 1 天空圣域 ssz101 挑战记录 21 Challenge Act 1"
+    ],
+    "48": [
+      "天空圣地 · 第 1 幕挑战 2 · 蛋头机器人冲刺",
+      "Sky Sanctuary Act 1 天空圣域 ssz102 挑战记录 22 Challenge Act 2"
+    ],
+    "49": [
+      "天空圣地 · 第 1 幕挑战 3 · 空中乐园",
+      "Sky Sanctuary Act 1 天空圣域 ssz103 挑战记录 23 Challenge Act 3"
+    ],
+    "50": [
+      "天空圣地 · 第 1 幕挑战 4 · 金环时间挑战",
+      "Sky Sanctuary Act 1 天空圣域 ssz104 挑战记录 24 Challenge Act 4"
+    ],
+    "51": [
+      "天空圣地 · 第 1 幕挑战 5 · 艾咪：上下翻转",
+      "Sky Sanctuary Act 1 天空圣域 ssz105 挑战记录 25 Challenge Act 5"
+    ],
+    "52": [
+      "天空圣地 · 第 2 幕挑战 1 · 纳克鲁斯：地下宝藏",
+      "Sky Sanctuary Act 2 天空圣域 ssz201 挑战记录 26 Challenge Act 1"
+    ],
+    "53": [
+      "天空圣地 · 第 2 幕挑战 2 · 200% 加速能量挑战",
+      "Sky Sanctuary Act 2 天空圣域 ssz202 挑战记录 27 Challenge Act 2"
+    ],
+    "54": [
+      "天空圣地 · 第 2 幕挑战 3 · 气球盛宴",
+      "Sky Sanctuary Act 2 天空圣域 ssz203 挑战记录 28 Challenge Act 3"
+    ],
+    "55": [
+      "天空圣地 · 第 2 幕挑战 4 · 分身竞速",
+      "Sky Sanctuary Act 2 天空圣域 ssz204 挑战记录 29 Challenge Act 4"
+    ],
+    "56": [
+      "天空圣地 · 第 2 幕挑战 5 · 高速大作战",
+      "Sky Sanctuary Act 2 天空圣域 ssz205 挑战记录 30 Challenge Act 5"
+    ],
+    "57": [
+      "高速公路 · 第 1 幕挑战 1 · 可利姆：寻找查欧",
+      "Speed Highway Act 1  sph101 挑战记录 31 Challenge Act 1"
+    ],
+    "58": [
+      "高速公路 · 第 1 幕挑战 2 · 火速追击",
+      "Speed Highway Act 1  sph102 挑战记录 32 Challenge Act 2"
+    ],
+    "59": [
+      "高速公路 · 第 1 幕挑战 3 · 高速挑战 2",
+      "Speed Highway Act 1  sph103 挑战记录 33 Challenge Act 3"
+    ],
+    "60": [
+      "高速公路 · 第 1 幕挑战 4 · 拒绝逮捕",
+      "Speed Highway Act 1  sph104 挑战记录 34 Challenge Act 4"
+    ],
+    "61": [
+      "高速公路 · 第 1 幕挑战 5 · 分身竞速",
+      "Speed Highway Act 1  sph105 挑战记录 35 Challenge Act 5"
+    ],
+    "62": [
+      "高速公路 · 第 2 幕挑战 1 · 极限漂移",
+      "Speed Highway Act 2  sph201 挑战记录 36 Challenge Act 1"
+    ],
+    "63": [
+      "高速公路 · 第 2 幕挑战 2 · 火速追击",
+      "Speed Highway Act 2  sph202 挑战记录 37 Challenge Act 2"
+    ],
+    "64": [
+      "高速公路 · 第 2 幕挑战 3 · 分身竞速",
+      "Speed Highway Act 2  sph203 挑战记录 38 Challenge Act 3"
+    ],
+    "65": [
+      "高速公路 · 第 2 幕挑战 4 · 钻头冲刺",
+      "Speed Highway Act 2  sph204 挑战记录 39 Challenge Act 4"
+    ],
+    "66": [
+      "高速公路 · 第 2 幕挑战 5 · 艾斯皮欧：隐身大师",
+      "Speed Highway Act 2  sph205 挑战记录 40 Challenge Act 5"
+    ],
+    "67": [
+      "逃亡都市 · 第 1 幕挑战 1 · 滑板高手",
+      "City Escape Act 1 城市逃亡 cte101 挑战记录 41 Challenge Act 1"
+    ],
+    "68": [
+      "逃亡都市 · 第 1 幕挑战 2 · 雷电盾挑战",
+      "City Escape Act 1 城市逃亡 cte102 挑战记录 42 Challenge Act 2"
+    ],
+    "69": [
+      "逃亡都市 · 第 1 幕挑战 3 · 露姬：投弹高手",
+      "City Escape Act 1 城市逃亡 cte103 挑战记录 43 Challenge Act 3"
+    ],
+    "70": [
+      "逃亡都市 · 第 1 幕挑战 4 · 分身竞速",
+      "City Escape Act 1 城市逃亡 cte104 挑战记录 44 Challenge Act 4"
+    ],
+    "71": [
+      "逃亡都市 · 第 1 幕挑战 5 · 弹簧仪式",
+      "City Escape Act 1 城市逃亡 cte105 挑战记录 45 Challenge Act 5"
+    ],
+    "72": [
+      "逃亡都市 · 第 2 幕挑战 1 · 可利姆：伸出援手",
+      "City Escape Act 2 城市逃亡 cte201 挑战记录 46 Challenge Act 1"
+    ],
+    "73": [
+      "逃亡都市 · 第 2 幕挑战 2 · 冲刺环 1-2-3",
+      "City Escape Act 2 城市逃亡 cte202 挑战记录 47 Challenge Act 2"
+    ],
+    "74": [
+      "逃亡都市 · 第 2 幕挑战 3 · 上下翻转",
+      "City Escape Act 2 城市逃亡 cte203 挑战记录 48 Challenge Act 3"
+    ],
+    "75": [
+      "逃亡都市 · 第 2 幕挑战 4 · 高速大作战 2",
+      "City Escape Act 2 城市逃亡 cte204 挑战记录 49 Challenge Act 4"
+    ],
+    "76": [
+      "逃亡都市 · 第 2 幕挑战 5 · 分身竞速",
+      "City Escape Act 2 城市逃亡 cte205 挑战记录 50 Challenge Act 5"
+    ],
+    "77": [
+      "海滨丘陵 · 第 1 幕挑战 1 · 营救动物",
+      "Seaside Hill Act 1 海滨山丘 ssh101 挑战记录 51 Challenge Act 1"
+    ],
+    "78": [
+      "海滨丘陵 · 第 1 幕挑战 2 · 分身竞速",
+      "Seaside Hill Act 1 海滨山丘 ssh102 挑战记录 52 Challenge Act 2"
+    ],
+    "79": [
+      "海滨丘陵 · 第 1 幕挑战 3 · 艾斯皮欧：忍者之道",
+      "Seaside Hill Act 1 海滨山丘 ssh103 挑战记录 53 Challenge Act 3"
+    ],
+    "80": [
+      "海滨丘陵 · 第 1 幕挑战 4 · 高速大作战",
+      "Seaside Hill Act 1 海滨山丘 ssh104 挑战记录 54 Challenge Act 4"
+    ],
+    "81": [
+      "海滨丘陵 · 第 1 幕挑战 5 · 水下挑战",
+      "Seaside Hill Act 1 海滨山丘 ssh105 挑战记录 55 Challenge Act 5"
+    ],
+    "82": [
+      "海滨丘陵 · 第 2 幕挑战 1 · 露姬：魅惑高手",
+      "Seaside Hill Act 2 海滨山丘 ssh201 挑战记录 56 Challenge Act 1"
+    ],
+    "83": [
+      "海滨丘陵 · 第 2 幕挑战 2 · 分身竞速",
+      "Seaside Hill Act 2 海滨山丘 ssh202 挑战记录 57 Challenge Act 2"
+    ],
+    "84": [
+      "海滨丘陵 · 第 2 幕挑战 3 · 特技岛",
+      "Seaside Hill Act 2 海滨山丘 ssh203 挑战记录 58 Challenge Act 3"
+    ],
+    "85": [
+      "海滨丘陵 · 第 2 幕挑战 4 · 冲浪与海滩",
+      "Seaside Hill Act 2 海滨山丘 ssh204 挑战记录 59 Challenge Act 4"
+    ],
+    "86": [
+      "海滨丘陵 · 第 2 幕挑战 5 · 深海惊魂",
+      "Seaside Hill Act 2 海滨山丘 ssh205 挑战记录 60 Challenge Act 5"
+    ],
+    "87": [
+      "危机之城 · 第 1 幕挑战 1 · 分身竞速",
+      "Crisis City Act 1 危机都市 csc101 挑战记录 61 Challenge Act 1"
+    ],
+    "88": [
+      "危机之城 · 第 1 幕挑战 2 · 终点牌接力",
+      "Crisis City Act 1 危机都市 csc102 挑战记录 62 Challenge Act 2"
+    ],
+    "89": [
+      "危机之城 · 第 1 幕挑战 3 · 贝库特：穿过风暴",
+      "Crisis City Act 1 危机都市 csc103 挑战记录 63 Challenge Act 3"
+    ],
+    "90": [
+      "危机之城 · 第 1 幕挑战 4 · 火焰盾挑战",
+      "Crisis City Act 1 危机都市 csc104 挑战记录 64 Challenge Act 4"
+    ],
+    "91": [
+      "危机之城 · 第 1 幕挑战 5 · 金环时间挑战 2",
+      "Crisis City Act 1 危机都市 csc105 挑战记录 65 Challenge Act 5"
+    ],
+    "92": [
+      "危机之城 · 第 2 幕挑战 1 · 强力踩踏挑战",
+      "Crisis City Act 2 危机都市 csc201 挑战记录 66 Challenge Act 1"
+    ],
+    "93": [
+      "危机之城 · 第 2 幕挑战 2 · 分身竞速",
+      "Crisis City Act 2 危机都市 csc202 挑战记录 67 Challenge Act 2"
+    ],
+    "94": [
+      "危机之城 · 第 2 幕挑战 3 · 开关互换",
+      "Crisis City Act 2 危机都市 csc203 挑战记录 68 Challenge Act 3"
+    ],
+    "95": [
+      "危机之城 · 第 2 幕挑战 4 · 布蕾兹：穿越火海",
+      "Crisis City Act 2 危机都市 csc204 挑战记录 69 Challenge Act 4"
+    ],
+    "96": [
+      "危机之城 · 第 2 幕挑战 5 · 四向大炮",
+      "Crisis City Act 2 危机都市 csc205 挑战记录 70 Challenge Act 5"
+    ],
+    "97": [
+      "卢弗特普朗 · 第 1 幕挑战 1 · 分身竞速",
+      "Rooftop Run Act 1 屋顶狂奔 euc101 挑战记录 71 Challenge Act 1"
+    ],
+    "98": [
+      "卢弗特普朗 · 第 1 幕挑战 2 · 高楼气球攀登",
+      "Rooftop Run Act 1 屋顶狂奔 euc102 挑战记录 72 Challenge Act 2"
+    ],
+    "99": [
+      "卢弗特普朗 · 第 1 幕挑战 3 · 冲刺环 1-2-3",
+      "Rooftop Run Act 1 屋顶狂奔 euc103 挑战记录 73 Challenge Act 3"
+    ],
+    "100": [
+      "卢弗特普朗 · 第 1 幕挑战 4 · 查米：别来烦我",
+      "Rooftop Run Act 1 屋顶狂奔 euc104 挑战记录 74 Challenge Act 4"
+    ],
+    "101": [
+      "卢弗特普朗 · 第 1 幕挑战 5 · 一枚金环挑战 2",
+      "Rooftop Run Act 1 屋顶狂奔 euc105 挑战记录 75 Challenge Act 5"
+    ],
+    "102": [
+      "卢弗特普朗 · 第 2 幕挑战 1 · 木桶金环奖励",
+      "Rooftop Run Act 2 屋顶狂奔 euc201 挑战记录 76 Challenge Act 1"
+    ],
+    "103": [
+      "卢弗特普朗 · 第 2 幕挑战 2 · 分身竞速",
+      "Rooftop Run Act 2 屋顶狂奔 euc202 挑战记录 77 Challenge Act 2"
+    ],
+    "104": [
+      "卢弗特普朗 · 第 2 幕挑战 3 · 屋顶滑轨",
+      "Rooftop Run Act 2 屋顶狂奔 euc203 挑战记录 78 Challenge Act 3"
+    ],
+    "105": [
+      "卢弗特普朗 · 第 2 幕挑战 4 · 无限加速",
+      "Rooftop Run Act 2 屋顶狂奔 euc204 挑战记录 79 Challenge Act 4"
+    ],
+    "106": [
+      "卢弗特普朗 · 第 2 幕挑战 5 · 贝库特：跟上节奏",
+      "Rooftop Run Act 2 屋顶狂奔 euc205 挑战记录 80 Challenge Act 5"
+    ],
+    "107": [
+      "派勒那威斯 · 第 1 幕挑战 1 · 合力出击",
+      "Planet Wisp Act 1 行星维斯 pla101 挑战记录 81 Challenge Act 1"
+    ],
+    "108": [
+      "派勒那威斯 · 第 1 幕挑战 2 · 分身竞速",
+      "Planet Wisp Act 1 行星维斯 pla102 挑战记录 82 Challenge Act 2"
+    ],
+    "109": [
+      "派勒那威斯 · 第 1 幕挑战 3 · 终点牌接力 2",
+      "Planet Wisp Act 1 行星维斯 pla103 挑战记录 83 Challenge Act 3"
+    ],
+    "110": [
+      "派勒那威斯 · 第 1 幕挑战 4 · 追赶布蕾兹",
+      "Planet Wisp Act 1 行星维斯 pla104 挑战记录 84 Challenge Act 4"
+    ],
+    "111": [
+      "派勒那威斯 · 第 1 幕挑战 5 · 营救动物 2",
+      "Planet Wisp Act 1 行星维斯 pla105 挑战记录 85 Challenge Act 5"
+    ],
+    "112": [
+      "派勒那威斯 · 第 2 幕挑战 1 · 分身竞速",
+      "Planet Wisp Act 2 行星维斯 pla201 挑战记录 86 Challenge Act 1"
+    ],
+    "113": [
+      "派勒那威斯 · 第 2 幕挑战 2 · 矿车挑战",
+      "Planet Wisp Act 2 行星维斯 pla202 挑战记录 87 Challenge Act 2"
+    ],
+    "114": [
+      "派勒那威斯 · 第 2 幕挑战 3 · 查米：飞向高空",
+      "Planet Wisp Act 2 行星维斯 pla203 挑战记录 88 Challenge Act 3"
+    ],
+    "115": [
+      "派勒那威斯 · 第 2 幕挑战 4 · 动作大师",
+      "Planet Wisp Act 2 行星维斯 pla204 挑战记录 89 Challenge Act 4"
+    ],
+    "116": [
+      "派勒那威斯 · 第 2 幕挑战 5 · 橙色火箭升空",
+      "Planet Wisp Act 2 行星维斯 pla205 挑战记录 90 Challenge Act 5"
+    ],
+    "20": [
+      "金属索尼克 · 普通",
+      "Metal Sonic bms"
+    ],
+    "21": [
+      "死亡之蛋机器人 · 普通",
+      "Death Egg Robot bde"
+    ],
+    "22": [
+      "夏特 · 普通",
+      "Shadow bsd"
+    ],
+    "23": [
+      "卡奥斯完全体 · 普通",
+      "Perfect Chaos bpc"
+    ],
+    "24": [
+      "希弗尔 · 普通",
+      "Silver bsl"
+    ],
+    "25": [
+      "蛋头龙骑士 · 普通",
+      "Egg Dragoon bne"
+    ],
+    "26": [
+      "时间吞噬者 · 普通",
+      "Time Eater blb"
+    ],
+    "117": [
+      "金属索尼克 · 困难",
+      "Metal Sonic bms001"
+    ],
+    "118": [
+      "死亡之蛋机器人 · 困难",
+      "Death Egg Robot bde001"
+    ],
+    "119": [
+      "夏特 · 困难",
+      "Shadow bsd001"
+    ],
+    "120": [
+      "卡奥斯完全体 · 困难",
+      "Perfect Chaos bpc001"
+    ],
+    "121": [
+      "希弗尔 · 困难",
+      "Silver bsl001"
+    ],
+    "122": [
+      "蛋头龙骑士 · 困难",
+      "Egg Dragoon bne001"
+    ],
+    "123": [
+      "时间吞噬者 · 困难",
+      "Time Eater blb001"
+    ]
+  },
+  "shadow": {
+    "2": [
+      "太空殖民地方舟 · 第 1 幕 · 末日之翼关闭",
+      "Space Colony ARK Act 1 w01a11 stages.1.bestRank"
+    ],
+    "3": [
+      "太空殖民地方舟 · 第 1 幕 · 末日之翼开启",
+      "Space Colony ARK Act 1 w01a11 stages.1.bestRankDwing"
+    ],
+    "4": [
+      "太空殖民地方舟 · 第 2 幕 · 末日之翼关闭",
+      "Space Colony ARK Act 2 w01a20 stages.2.bestRank"
+    ],
+    "5": [
+      "太空殖民地方舟 · 第 2 幕 · 末日之翼开启",
+      "Space Colony ARK Act 2 w01a20 stages.2.bestRankDwing"
+    ],
+    "6": [
+      "轨道峡谷 · 第 1 幕 · 末日之翼关闭",
+      "Rail Canyon Act 1 w02a10 stages.3.bestRank"
+    ],
+    "7": [
+      "轨道峡谷 · 第 1 幕 · 末日之翼开启",
+      "Rail Canyon Act 1 w02a10 stages.3.bestRankDwing"
+    ],
+    "8": [
+      "轨道峡谷 · 第 2 幕 · 末日之翼关闭",
+      "Rail Canyon Act 2 w02a20 stages.4.bestRank"
+    ],
+    "9": [
+      "轨道峡谷 · 第 2 幕 · 末日之翼开启",
+      "Rail Canyon Act 2 w02a20 stages.4.bestRankDwing"
+    ],
+    "10": [
+      "王国山谷 · 第 1 幕 · 末日之翼关闭",
+      "Kingdom Valley Act 1 w03a10 stages.5.bestRank"
+    ],
+    "11": [
+      "王国山谷 · 第 1 幕 · 末日之翼开启",
+      "Kingdom Valley Act 1 w03a10 stages.5.bestRankDwing"
+    ],
+    "12": [
+      "王国山谷 · 第 2 幕 · 末日之翼关闭",
+      "Kingdom Valley Act 2 w03a20 stages.6.bestRank"
+    ],
+    "13": [
+      "王国山谷 · 第 2 幕 · 末日之翼开启",
+      "Kingdom Valley Act 2 w03a20 stages.6.bestRankDwing"
+    ],
+    "14": [
+      "日落高地 · 第 1 幕 · 末日之翼关闭",
+      "Sunset Heights Act 1 w04a10 stages.7.bestRank"
+    ],
+    "15": [
+      "日落高地 · 第 1 幕 · 末日之翼开启",
+      "Sunset Heights Act 1 w04a10 stages.7.bestRankDwing"
+    ],
+    "16": [
+      "日落高地 · 第 2 幕 · 末日之翼关闭",
+      "Sunset Heights Act 2 w04a20 stages.8.bestRank"
+    ],
+    "17": [
+      "日落高地 · 第 2 幕 · 末日之翼开启",
+      "Sunset Heights Act 2 w04a20 stages.8.bestRankDwing"
+    ],
+    "18": [
+      "卡奥斯岛 · 第 1 幕 · 末日之翼关闭",
+      "Chaos Island Act 1 w05a10 stages.9.bestRank"
+    ],
+    "19": [
+      "卡奥斯岛 · 第 1 幕 · 末日之翼开启",
+      "Chaos Island Act 1 w05a10 stages.9.bestRankDwing"
+    ],
+    "20": [
+      "卡奥斯岛 · 第 2 幕 · 末日之翼关闭",
+      "Chaos Island Act 2 w05a20 stages.10.bestRank"
+    ],
+    "21": [
+      "卡奥斯岛 · 第 2 幕 · 末日之翼开启",
+      "Chaos Island Act 2 w05a20 stages.10.bestRankDwing"
+    ],
+    "22": [
+      "激情公路 · 第 1 幕 · 末日之翼关闭",
+      "Radical Highway Act 1 w06a10 stages.11.bestRank"
+    ],
+    "23": [
+      "激情公路 · 第 1 幕 · 末日之翼开启",
+      "Radical Highway Act 1 w06a10 stages.11.bestRankDwing"
+    ],
+    "24": [
+      "激情公路 · 第 2 幕 · 末日之翼关闭",
+      "Radical Highway Act 2 w06a20 stages.12.bestRank"
+    ],
+    "25": [
+      "激情公路 · 第 2 幕 · 末日之翼开启",
+      "Radical Highway Act 2 w06a20 stages.12.bestRankDwing"
+    ],
+    "26": [
+      "生化蜥蜴 · 末日之翼关闭",
+      "Biolizard w11b10 stages.13.bestRank"
+    ],
+    "27": [
+      "生化蜥蜴 · 末日之翼开启",
+      "Biolizard w11b10 stages.13.bestRankDwing"
+    ],
+    "28": [
+      "金属领主 · 末日之翼关闭",
+      "Metal Overlord w12b10 stages.14.bestRank"
+    ],
+    "29": [
+      "金属领主 · 末日之翼开启",
+      "Metal Overlord w12b10 stages.14.bestRankDwing"
+    ],
+    "30": [
+      "梅菲勒斯 · 末日之翼关闭",
+      "Mephiles w13b10 stages.15.bestRank"
+    ],
+    "31": [
+      "梅菲勒斯 · 末日之翼开启",
+      "Mephiles w13b10 stages.15.bestRankDwing"
+    ],
+    "32": [
+      "新恶魔末日 · 末日之翼关闭",
+      "Devil Doom w14b10 stages.16.bestRank"
+    ],
+    "33": [
+      "新恶魔末日 · 末日之翼开启",
+      "Devil Doom w14b10 stages.16.bestRankDwing"
+    ],
+    "40": [
+      "普通挑战 · 记录 01 · 末日之翼关闭",
+      "Normal Challenge Act stages.20.bestRank"
+    ],
+    "41": [
+      "普通挑战 · 记录 01 · 末日之翼开启",
+      "Normal Challenge Act stages.20.bestRankDwing"
+    ],
+    "42": [
+      "普通挑战 · 记录 02 · 末日之翼关闭",
+      "Normal Challenge Act stages.21.bestRank"
+    ],
+    "43": [
+      "普通挑战 · 记录 02 · 末日之翼开启",
+      "Normal Challenge Act stages.21.bestRankDwing"
+    ],
+    "44": [
+      "普通挑战 · 记录 03 · 末日之翼关闭",
+      "Normal Challenge Act stages.22.bestRank"
+    ],
+    "45": [
+      "普通挑战 · 记录 03 · 末日之翼开启",
+      "Normal Challenge Act stages.22.bestRankDwing"
+    ],
+    "46": [
+      "普通挑战 · 记录 04 · 末日之翼关闭",
+      "Normal Challenge Act stages.23.bestRank"
+    ],
+    "47": [
+      "普通挑战 · 记录 04 · 末日之翼开启",
+      "Normal Challenge Act stages.23.bestRankDwing"
+    ],
+    "48": [
+      "普通挑战 · 记录 05 · 末日之翼关闭",
+      "Normal Challenge Act stages.24.bestRank"
+    ],
+    "49": [
+      "普通挑战 · 记录 05 · 末日之翼开启",
+      "Normal Challenge Act stages.24.bestRankDwing"
+    ],
+    "50": [
+      "普通挑战 · 记录 06 · 末日之翼关闭",
+      "Normal Challenge Act stages.25.bestRank"
+    ],
+    "51": [
+      "普通挑战 · 记录 06 · 末日之翼开启",
+      "Normal Challenge Act stages.25.bestRankDwing"
+    ],
+    "52": [
+      "普通挑战 · 记录 07 · 末日之翼关闭",
+      "Normal Challenge Act stages.26.bestRank"
+    ],
+    "53": [
+      "普通挑战 · 记录 07 · 末日之翼开启",
+      "Normal Challenge Act stages.26.bestRankDwing"
+    ],
+    "54": [
+      "普通挑战 · 记录 08 · 末日之翼关闭",
+      "Normal Challenge Act stages.27.bestRank"
+    ],
+    "55": [
+      "普通挑战 · 记录 08 · 末日之翼开启",
+      "Normal Challenge Act stages.27.bestRankDwing"
+    ],
+    "56": [
+      "普通挑战 · 记录 09 · 末日之翼关闭",
+      "Normal Challenge Act stages.28.bestRank"
+    ],
+    "57": [
+      "普通挑战 · 记录 09 · 末日之翼开启",
+      "Normal Challenge Act stages.28.bestRankDwing"
+    ],
+    "58": [
+      "普通挑战 · 记录 10 · 末日之翼关闭",
+      "Normal Challenge Act stages.29.bestRank"
+    ],
+    "59": [
+      "普通挑战 · 记录 10 · 末日之翼开启",
+      "Normal Challenge Act stages.29.bestRankDwing"
+    ],
+    "60": [
+      "普通挑战 · 记录 11 · 末日之翼关闭",
+      "Normal Challenge Act stages.30.bestRank"
+    ],
+    "61": [
+      "普通挑战 · 记录 11 · 末日之翼开启",
+      "Normal Challenge Act stages.30.bestRankDwing"
+    ],
+    "62": [
+      "普通挑战 · 记录 12 · 末日之翼关闭",
+      "Normal Challenge Act stages.31.bestRank"
+    ],
+    "63": [
+      "普通挑战 · 记录 12 · 末日之翼开启",
+      "Normal Challenge Act stages.31.bestRankDwing"
+    ],
+    "64": [
+      "普通挑战 · 记录 13 · 末日之翼关闭",
+      "Normal Challenge Act stages.32.bestRank"
+    ],
+    "65": [
+      "普通挑战 · 记录 13 · 末日之翼开启",
+      "Normal Challenge Act stages.32.bestRankDwing"
+    ],
+    "66": [
+      "普通挑战 · 记录 14 · 末日之翼关闭",
+      "Normal Challenge Act stages.33.bestRank"
+    ],
+    "67": [
+      "普通挑战 · 记录 14 · 末日之翼开启",
+      "Normal Challenge Act stages.33.bestRankDwing"
+    ],
+    "68": [
+      "普通挑战 · 记录 15 · 末日之翼关闭",
+      "Normal Challenge Act stages.34.bestRank"
+    ],
+    "69": [
+      "普通挑战 · 记录 15 · 末日之翼开启",
+      "Normal Challenge Act stages.34.bestRankDwing"
+    ],
+    "70": [
+      "普通挑战 · 记录 16 · 末日之翼关闭",
+      "Normal Challenge Act stages.35.bestRank"
+    ],
+    "71": [
+      "普通挑战 · 记录 16 · 末日之翼开启",
+      "Normal Challenge Act stages.35.bestRankDwing"
+    ],
+    "72": [
+      "普通挑战 · 记录 17 · 末日之翼关闭",
+      "Normal Challenge Act stages.36.bestRank"
+    ],
+    "73": [
+      "普通挑战 · 记录 17 · 末日之翼开启",
+      "Normal Challenge Act stages.36.bestRankDwing"
+    ],
+    "74": [
+      "普通挑战 · 记录 18 · 末日之翼关闭",
+      "Normal Challenge Act stages.37.bestRank"
+    ],
+    "75": [
+      "普通挑战 · 记录 18 · 末日之翼开启",
+      "Normal Challenge Act stages.37.bestRankDwing"
+    ],
+    "76": [
+      "普通挑战 · 记录 19 · 末日之翼关闭",
+      "Normal Challenge Act stages.38.bestRank"
+    ],
+    "77": [
+      "普通挑战 · 记录 19 · 末日之翼开启",
+      "Normal Challenge Act stages.38.bestRankDwing"
+    ],
+    "78": [
+      "普通挑战 · 记录 20 · 末日之翼关闭",
+      "Normal Challenge Act stages.39.bestRank"
+    ],
+    "79": [
+      "普通挑战 · 记录 20 · 末日之翼开启",
+      "Normal Challenge Act stages.39.bestRankDwing"
+    ],
+    "80": [
+      "困难挑战 · 记录 01 · 末日之翼关闭",
+      "Hard Challenge Act stages.40.bestRank"
+    ],
+    "81": [
+      "困难挑战 · 记录 01 · 末日之翼开启",
+      "Hard Challenge Act stages.40.bestRankDwing"
+    ],
+    "82": [
+      "困难挑战 · 记录 02 · 末日之翼关闭",
+      "Hard Challenge Act stages.41.bestRank"
+    ],
+    "83": [
+      "困难挑战 · 记录 02 · 末日之翼开启",
+      "Hard Challenge Act stages.41.bestRankDwing"
+    ],
+    "84": [
+      "困难挑战 · 记录 03 · 末日之翼关闭",
+      "Hard Challenge Act stages.42.bestRank"
+    ],
+    "85": [
+      "困难挑战 · 记录 03 · 末日之翼开启",
+      "Hard Challenge Act stages.42.bestRankDwing"
+    ],
+    "86": [
+      "困难挑战 · 记录 04 · 末日之翼关闭",
+      "Hard Challenge Act stages.43.bestRank"
+    ],
+    "87": [
+      "困难挑战 · 记录 04 · 末日之翼开启",
+      "Hard Challenge Act stages.43.bestRankDwing"
+    ],
+    "88": [
+      "困难挑战 · 记录 05 · 末日之翼关闭",
+      "Hard Challenge Act stages.44.bestRank"
+    ],
+    "89": [
+      "困难挑战 · 记录 05 · 末日之翼开启",
+      "Hard Challenge Act stages.44.bestRankDwing"
+    ],
+    "90": [
+      "困难挑战 · 记录 06 · 末日之翼关闭",
+      "Hard Challenge Act stages.45.bestRank"
+    ],
+    "91": [
+      "困难挑战 · 记录 06 · 末日之翼开启",
+      "Hard Challenge Act stages.45.bestRankDwing"
+    ],
+    "92": [
+      "困难挑战 · 记录 07 · 末日之翼关闭",
+      "Hard Challenge Act stages.46.bestRank"
+    ],
+    "93": [
+      "困难挑战 · 记录 07 · 末日之翼开启",
+      "Hard Challenge Act stages.46.bestRankDwing"
+    ],
+    "94": [
+      "困难挑战 · 记录 08 · 末日之翼关闭",
+      "Hard Challenge Act stages.47.bestRank"
+    ],
+    "95": [
+      "困难挑战 · 记录 08 · 末日之翼开启",
+      "Hard Challenge Act stages.47.bestRankDwing"
+    ],
+    "96": [
+      "困难挑战 · 记录 09 · 末日之翼关闭",
+      "Hard Challenge Act stages.48.bestRank"
+    ],
+    "97": [
+      "困难挑战 · 记录 09 · 末日之翼开启",
+      "Hard Challenge Act stages.48.bestRankDwing"
+    ],
+    "98": [
+      "困难挑战 · 记录 10 · 末日之翼关闭",
+      "Hard Challenge Act stages.49.bestRank"
+    ],
+    "99": [
+      "困难挑战 · 记录 10 · 末日之翼开启",
+      "Hard Challenge Act stages.49.bestRankDwing"
+    ]
+  },
+  "sonicTrophies": [
+    [
+      "rank",
+      "蓝色的彗星 · Big Bang",
+      "18 个主关 ACT 都取得 S。已通关评级可编辑。若奖杯仍待结算，在游戏中重打一个主关并取得 S。"
+    ],
+    [
+      "challenge",
+      "完成全部挑战 ACT",
+      "完成 9 个区域的 90 个挑战。还没通关的挑战请从白色空间的挑战门进入并结算。"
+    ],
+    [
+      "rings",
+      "获得所有红星环",
+      "每幕 5 枚，共 90 枚。进入仍有空位的关卡收集并完成该幕。"
+    ],
+    [
+      "chao",
+      "营救所有查欧",
+      "每幕营救 3 只，共 54 只。可在收藏室查看遗漏，返回对应关卡营救后结算。"
+    ],
+    [
+      "skills",
+      "获得所有技能",
+      "在白色空间向玩具查欧兑换技能，并完成各技能的关卡、挑战和红星环解锁条件。"
+    ],
+    [
+      "collection",
+      "完成《索尼克 世代》全部收藏",
+      "补齐红星环和查欧；完成挑战后敲收藏之钟、追上音符并在收藏室核对遗漏。"
+    ],
+    [
+      "finale",
+      "无伤的勋章 · Can't Touch This",
+      "在时间吞噬者战斗中保持无伤直到结算。"
+    ]
+  ],
+  "shadowTrophies": [
+    [
+      "rank",
+      "究极生命体 · Ultimate Life Form",
+      "12 个主关 ACT 都取得 S。可提升已通关评级；尚缺的记录请在游戏中完成并结算。"
+    ],
+    [
+      "boxes",
+      "完成收藏箱 · All Collection Boxes Collected!",
+      "可补充三色钥匙。回白色空间用对应颜色逐一开启共 96 个收藏箱，亲手开启最后一箱。"
+    ],
+    [
+      "rocket",
+      "火箭 圆满成功……？",
+      "找齐白色空间的 80 个机械零部件并交给小欧和小秋。模块显示当前携带数量。"
+    ],
+    [
+      "challenge",
+      "完成全部挑战 ACT",
+      "完成 20 个普通挑战。通关后进入末日区域，再从挑战列表完成剩余 10 个困难挑战。"
+    ],
+    [
+      "collection",
+      "完成《夏特 世代》全部收藏",
+      "逐项补齐收藏箱、挑战之钟、白色空间挑战、日志及零部件交付奖励。收藏室可以查看缺项。"
+    ],
+    [
+      "finale",
+      "无伤的荣誉 · Untouchable",
+      "在新恶魔末日战斗中保持无伤直到结算。"
+    ]
+  ]
+}

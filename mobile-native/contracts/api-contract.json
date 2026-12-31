@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "kind": "native-mobile-existing-api-contract",
+  "implementationSource": "existing repository handlers; no production credentials or user data",
+  "origins": {
+    "hub": "https://api.xcsave.fun/v2",
+    "saveNexus": "https://notgot.xyz",
+    "saveNexusCDN": "https://savecdnapi.q2.hk"
+  },
+  "authentication": {
+    "hub": "Authorization: Bearer <hubToken>",
+    "saveNexusAccount": "Authorization: Bearer <nexusToken>",
+    "saveNexusJobs": "X-Worker-Key: <nexusToken>",
+    "saveNexusCDN": "ticket in URL only; no account credentials, cookies or worker key",
+    "hubTokenPattern": "^[A-Za-z0-9_-]{43}$",
+    "hubUserIdType": "decimal string, not an integer",
+    "hubRefreshEndpoint": null,
+    "persistPasswords": false,
+    "persistSession": "Keychain on iOS, Android Keystore protected storage on Android"
+  },
+  "endpoints": [
+    {"service":"hub","method":"GET","path":"/auth/capabilities","auth":"none","response":"passwordLogin,emailCodeLogin,emailRegistration,passwordReset,emailDeliveryReady,minimumPasswordLength,maximumPasswordLength"},
+    {"service":"hub","method":"POST","path":"/auth/password/login","auth":"none","request":{"email":"string","password":"string"},"response":{"token":"43-character opaque string","user":"AccountUser","permissions":[]}},
+    {"service":"hub","method":"GET","path":"/auth/me","auth":"hub","response":{"user":"AccountUser","permissions":[]}},
+    {"service":"hub","method":"POST","path":"/auth/email/code","auth":"hub only for purpose delete","request":{"email":"string","purpose":"login|register|delete|password-reset"},"response":{"challengeId":"opaque string","expiresAt":"unix seconds","retryAfter":"seconds"}},
+    {"service":"hub","method":"POST","path":"/auth/email/verify","auth":"none","request":{"challengeId":"string","code":"six digits","purpose":"login|register","name":"string","acceptedTerms":"boolean"},"response":{"token":"opaque string","user":"AccountUser","permissions":[]}},
+    {"service":"hub","method":"POST","path":"/auth/password/register","auth":"none","request":{"challengeId":"register challenge","code":"six digits","name":"string","password":"12-128 Unicode characters","acceptedTerms":true},"response":{"token":"opaque string","user":"AccountUser","permissions":[]}},
+    {"service":"hub","method":"POST","path":"/auth/password/reset","auth":"none","request":{"challengeId":"password-reset challenge","code":"six digits","password":"12-128 Unicode characters"},"response":{"updated":true}},
+    {"service":"hub","method":"POST","path":"/auth/logout","auth":"hub","response":{"signedIn":false}},
+    {"service":"hub","method":"DELETE","path":"/auth/account","auth":"hub","request":{"challengeId":"delete challenge for current email","code":"six digits","confirm":true},"response":{"deleted":true}},
+    {"service":"hub","method":"GET","path":"/saves","auth":"optional; required for mine=1","query":{"mine":"optional 1"},"response":"bare SaveShare[] array; no pagination envelope or per-item detail endpoint"},
+    {"service":"hub","method":"GET","path":"/saves/{48-lowercase-hex-id}/download","auth":"hub","response":"ZIP byte stream; validate digest and size against list item before commit"},
+    {"service":"hub","method":"GET","path":"/saves/{48-lowercase-hex-id}/preview","auth":"none","response":"preview image, not save detail JSON"},
+    {"service":"hub","method":"GET","path":"/modules","auth":"none","query":{"runtime":"native","os":"android|ios","arch":"arm64"},"response":{"schemaVersion":1,"modules":[]},"note":"No mobile executable packages currently published; the two existing modules are compiled-in engines."},
+    {"service":"saveNexus","method":"POST","path":"/device/start","auth":"none","request":{"app":"xcsaveps5","device":"xcsave <version> · <platform> PS5 存档服务","remember":"boolean"},"response":{"user_code":"ABCDE-12345","device_code":"opaque string","expires_in":"seconds","interval":"seconds"}},
+    {"service":"saveNexus","method":"POST","path":"/device/token","auth":"none","request":{"device_code":"string"},"response":"state=pending|slow_down|approved|denied|expired; approved includes token,username,expires_in"},
+    {"service":"saveNexus","method":"GET","path":"/me","auth":"saveNexusAccount","response":{"user":"username string or object with username/login"}},
+    {"service":"saveNexus","method":"POST","path":"/renew","auth":"saveNexusAccount","request":{},"response":{"token":"replacement opaque token","expires_in":"seconds"}},
+    {"service":"saveNexus","method":"POST","path":"/logout","auth":"saveNexusAccount","request":{}},
+    {"service":"saveNexus","method":"POST","path":"/slot/api/v1/jobs/uploads/init","auth":"saveNexusJobs","request":{"total_size":"full multipart byte length","sha256":"full multipart SHA-256 hex","content_type":"multipart/form-data; boundary=..."},"response":{"upload_id":"32 lowercase hex","chunk_size":"1..8388608"}},
+    {"service":"saveNexus","method":"POST","path":"/slot/api/v1/jobs/uploads/chunk/{zero-based-index}?upload_id={upload_id}","auth":"saveNexusJobs","request":"application/octet-stream chunk bytes; repeat only same identity/index on retry"},
+    {"service":"saveNexus","method":"POST","path":"/slot/api/v1/jobs/uploads/complete?upload_id={upload_id}","auth":"saveNexusJobs","request":"empty body","response":{"job_id":"opaque job ID"}},
+    {"service":"saveNexus","method":"GET","path":"/slot/api/v1/jobs/{job_id}","auth":"saveNexusJobs","response":"status=queued|processing|done|failed|error|cancelled; honor server retry hints"},
+    {"service":"saveNexus","method":"GET|HEAD","path":"/slot/api/v1/jobs/{job_id}/result","auth":"saveNexusJobs","response":"200 bytes; 202 means result not ready; full temporary file must finish before exposing it"},
+    {"service":"saveNexus","method":"POST","path":"/slot/begin","auth":"saveNexusJobs","request":{"device":"SHA-256(hostID)","account":"SHA-256(accountID)","batch":"SHA-256(hostID|accountID|sortedFilesJSON|editedPackHash)","files":"1..64 original images [{name,version:UTC yyyyMMdd-HHmmss,hash:SHA256,size}], total <=512 MiB"},"response":{"sid":"32 lowercase hex","artifact":"non-empty opaque value"},"note":"Required for PS5 modified-save return; do not invent console/account linkage for ordinary imported files"},
+    {"service":"saveNexus","method":"POST","path":"/slot/receipt","auth":"saveNexusJobs","request":{"sid":"reserved session ID","artifact":"reservation artifact"},"response":{"state":"sealed"},"note":"Only after the real console acknowledged a complete return"},
+    {"service":"saveNexus","method":"POST","path":"/slot/cancel","auth":"saveNexusJobs","request":{"sid":"reserved session ID","artifact":"reservation artifact"},"response":{"state":"released"},"note":"Explicit abandonment before console confirmation; pending state persists until acknowledged"},
+    {"service":"saveNexus","method":"POST","path":"/slot/api/v1/jobs/edge-ticket","auth":"saveNexusJobs","requestHeaders":{"X-SG-Path":"job path without /slot prefix","X-SG-Size":"chunk byte length; result uses 0","X-Moon-Session":"reservation sid only during real PS5 return"},"response":{"ticket":"64 lowercase hex","proof":"32 lowercase hex"}},
+    {"service":"saveNexusCDN","method":"POST","path":"/_sgx/u/{ticket}","auth":"ticket only","request":"chunk bytes","responseHeaders":{"X-SG-Proof":"must equal ticket proof","Cache-Control":"must contain no-store"}},
+    {"service":"saveNexusCDN","method":"GET","path":"/_sgx/r/{ticket}","auth":"ticket only","response":"result bytes; compare origin HEAD Content-Length/ETag; mismatch, partial or failed CDN response falls back only this GET"}
+  ],
+  "models": {
+    "AccountUser":{"id":"string","name":"string","email":"string","avatar":"optional HTTPS URL"},
+    "SaveShareRequired":{"id":"48 lowercase hex","title":"string","titleId":"PPSA12345 etc.","description":"string","created":"unix seconds","status":"approved etc.","size":"int64 bytes","digest":"SHA-256 lowercase hex","files":"string[]"},
+    "SaveShareOptional":["platform","slots","progress","progresses","authorId","author","cover","previewUrl","tags","gameVersion","region"],
+    "MobileDocument":{"id":"32 lowercase hex","name":"display name only, no path separators","size":"int64 bytes","createdAt":"unix seconds"}
+  },
+  "limits": {"localFileImportBytes":536870912,"saveNexusUploadBytes":1073741824,"saveNexusResultBytes":1073741824,"saveNexusChunkBytes":8388608,"saveNexusMaximumChunks":8192,"saveNexusParallelChunks":6},
+  "transportRules":["HTTPS only in production; debug mocks are explicit loopback origins only","No automatic cross-origin credential forwarding or credentialed redirects","401 clears only the affected service session; 5xx/network errors do not delete a valid session","Read large files as streams; never load 512 MiB files into UI memory","Never automatically retry job creation, upload init, upload completion, reservation or receipt mutations","Cancel in-flight native task and stop polling; do not report a cancelled task as successful","CDN has a fresh credential-free client and failures do not recreate jobs","No downloading executable game modules onto iOS/Android"],
+  "evidence":["desktop-wails/account.go","desktop-wails/account_email.go","desktop-wails/account_password.go","module-server/internal/hub/login.go","module-server/internal/hub/password_auth.go","module-server/internal/hub/email_auth.go","module-server/internal/hub/shares.go","modulehub/saveshare/archive.go","desktop-wails/moon.go","desktop-wails/moonjobs.go","desktop-wails/mooncdn.go","desktop-wails/moontransport.go","desktop-wails/mobile_documents.go","native-modules/registry.go"]
+}

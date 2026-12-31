@@ -1,0 +1,31 @@
+.content-artwork { display: inline-grid; place-items: center; flex-shrink: 0; overflow: hidden; background: var(--accent-soft); color: var(--accent-text); border-radius: 12px; }
+.content-artwork[data-kind="save"] { background: var(--panel-3); color: var(--text-dim); }
+.content-artwork[data-kind="console"] { background: var(--accent-soft); color: var(--accent-text); }
+.content-artwork.content-artwork > img { width: 100%; height: 100%; object-fit: cover; }
+.content-artwork > svg { width: 48%; height: 48%; max-width: 40px; max-height: 40px; }
+.content-artwork:where(:not([class*="logo"]):not(.wb-thumb):not(.backup-cover):not(.save-symbol):not(.save-detail-icon)) { width: 48px; height: 48px; }
+.save-initials {
+    position: relative;
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+    isolation: isolate;
+    color: white;
+    font-weight: 750;
+    font-size: 16px;
+    background: linear-gradient(120deg, #131c32, var(--tile, #327cb9));
+}
+.save-initials[data-tone="1"] { --tile: #825bba }
+.save-initials[data-tone="2"] { --tile: #ae663c }
+.save-initials[data-tone="3"] { --tile: #257b74 }
+.save-initials[data-tone="4"] { --tile: #b04a66 }
+.save-initials[data-tone="5"] { --tile: #4a5bd4 }
+.save-initials svg {
+    position: absolute;
+    right: -5px;
+    bottom: -6px;
+    transform: rotate(-20deg);
+    opacity: .13;
+    z-index: -1;
+}

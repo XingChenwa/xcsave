@@ -1,0 +1,4 @@
+Native Go adaptation of the xcsave Estival Versus module.
+Original game.py/workspace.py/server.py: Copyright (c) 2026 xcsave 编辑器团队, MIT.
+Shared workspace transport derives from the original Burst Re:Newal, Rocketbirds 2 and Mordor modules.
+Original parser source SHA-256: d841457daa070b2d31e6bad3d696d676ae7fe4d6d005a6c6b3b483e180462320

@@ -1,0 +1,20 @@
+build/bin
+node_modules
+frontend/dist
+*.syso
+.task/
+
+# Release executables and local-only probes do not belong in a public source tree.
+bin/
+build/installer/
+time_probe_test.go
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.keystore
+*.jks
+*.log

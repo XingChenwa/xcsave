@@ -1,0 +1,73 @@
+{
+  "scope": "ordinary Android app UID on isolated emulator NAT; physical phone/router/PS5 not tested",
+  "passed": true,
+  "androidSdk": 37,
+  "targetSdk": 36,
+  "abi": "x86_64",
+  "uid": 10235,
+  "fixtureTarget": "10.0.2.2",
+  "fixturePort": 1006,
+  "sourceClientVersion": "1.0.71 development build with repaired code; final delivery version changes separately",
+  "checks": [
+    {
+      "name": "native_network",
+      "outcome": "passed"
+    },
+    {
+      "name": "unicast_active_lease",
+      "outcome": "passed"
+    },
+    {
+      "name": "unicast_fixture",
+      "outcome": "passed"
+    },
+    {
+      "name": "broadcast_active_lease",
+      "outcome": "passed"
+    },
+    {
+      "name": "emulator_broadcast_attempt",
+      "outcome": "observed_only"
+    },
+    {
+      "name": "invalid_network_no_fallback",
+      "outcome": "passed"
+    },
+    {
+      "name": "privileged_udp_bind_probe",
+      "outcome": "observed_only"
+    }
+  ],
+  "unicast": {
+    "sent": 3,
+    "received": 6,
+    "parsed": 3,
+    "rejectedMalformed": 3,
+    "fixtureConsoles": 1
+  },
+  "locks": {
+    "heldBeforeDatagrams": true,
+    "releasedAfterCompletion": true
+  },
+  "invalidNetworkHandle": {
+    "actualErrno": 22,
+    "sends": 0,
+    "fallback": false
+  },
+  "privilegedUDPPort7Bind": {
+    "outcome": "observed EACCES on this kernel",
+    "simulatedError": false
+  },
+  "emulatorBroadcast": {
+    "sent": 3,
+    "received": 0,
+    "outcome": "observed-only NAT behavior; not physical LAN acceptance"
+  },
+  "reportSha256": "2e977617a52331d84a799203567bcb8325e0697a8f977f5a51bf6f7e072baeb9",
+  "testedInstalledAPKHashes": {
+    "main": "8a790e8cf1e6a5eb6707482d6690a4cdc43ab16a541fef8ba41101a9c71f8a96",
+    "instrumentation": "161f6aff4bcb3c5a78c4059e67f00ab8cc1680184b07f8d76d233cc2bb251e35"
+  },
+  "productionCloudTasks": 0,
+  "evidence": "dist/.android-discovery-emulator/validation.json and discovery-runtime-report.json"
+}

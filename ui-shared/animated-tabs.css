@@ -1,0 +1,24 @@
+.tab-motion-relative {position:relative}
+[data-tab-motion] {isolation:isolate}
+[data-tab-motion]::after {
+    content:'';position:absolute;left:0;top:0;box-sizing:border-box;
+    height:var(--tab-height,0px);width:var(--tab-width,0px);
+    transform:translate(var(--tab-x,0px),var(--tab-y,0px));
+    background:var(--accent-soft,var(--wash,#eaf0ff));
+    border:1px solid var(--border,var(--line,transparent));
+    border-radius:var(--tab-radius,8px);pointer-events:none;z-index:0;
+}
+[data-tab-motion='ready']::after {
+    transition:transform 240ms cubic-bezier(.22,1,.36,1),width 240ms cubic-bezier(.22,1,.36,1),height 240ms cubic-bezier(.22,1,.36,1);
+}
+[data-tab-motion] > :is(button,a,[role='tab']) {
+    position:relative;z-index:1;
+    transition:color 160ms ease,border-color 160ms ease;
+}
+[data-tab-motion] > :is(button,a,[role='tab']):is([aria-selected='true'],[aria-pressed='true'],[aria-current='page'],.is-active,.active) {
+    background:transparent!important;box-shadow:none!important;border-color:transparent!important;
+}
+[data-tab-motion] > :is(button,a,[role='tab']):is([aria-selected='true'],[aria-pressed='true'],[aria-current='page'],.is-active,.active)::after {display:none!important}
+@media(prefers-reduced-motion:reduce) {
+    [data-tab-motion]::after,[data-tab-motion] > :is(button,a,[role='tab']) {transition:none!important}
+}

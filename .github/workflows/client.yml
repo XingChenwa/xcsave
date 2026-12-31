@@ -1,0 +1,161 @@
+name: Client builds and releases
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: client-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: desktop-wails/go.mod
+          cache-dependency-path: desktop-wails/go.sum
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: desktop-wails/frontend/package-lock.json
+      - run: python scripts/github-audit-client.py
+      - run: node scripts/client-version.mjs --check
+      - run: node --test scripts/client-version.test.mjs
+      - run: npm --prefix desktop-wails/frontend ci
+      - run: npm --prefix desktop-wails/frontend test
+      - run: npm --prefix desktop-wails/frontend run build
+      - run: go test ./... -count=1
+        working-directory: modulehub
+      - run: go test ./... -count=1
+        working-directory: native-modules
+      - run: go test ./... -count=1
+        working-directory: desktop-wails
+      - run: go install github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0
+      - name: Install installer tools
+        run: |
+          choco install nsis --yes --no-progress
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build prepared version and verify executable
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-windows-installer.ps1 -Prepared
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: windows-installer
+          if-no-files-found: error
+          path: |
+            dist/*-windows-amd64-setup.exe
+            dist/*-windows-amd64-setup.exe.sha256
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+        with:
+          go-version-file: desktop-wails/go.mod
+          cache-dependency-path: desktop-wails/go.sum
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: desktop-wails/frontend/package-lock.json
+      - run: go install github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0
+      - run: npm --prefix desktop-wails/frontend ci
+      - run: npm --prefix desktop-wails/frontend run build
+      - run: python3 scripts/build-macos.py
+      - run: python3 scripts/build-macos.py --dmg
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: macos-universal
+          if-no-files-found: error
+          path: |
+            dist/*-macos-universal.zip
+            dist/*-macos-universal.zip.sha256
+            dist/*-macos-universal.dmg
+            dist/*-macos-universal.dmg.sha256
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+        with:
+          go-version-file: mobile-native/engine/go.mod
+          cache-dependency-path: mobile-native/engine/go.sum
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android SDK components
+        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ''platforms;android-36'' ''build-tools;36.0.0'' ''ndk;28.2.13676358'''
+      - run: chmod +x mobile-native/android/gradlew
+      - run: go test ./... -count=1
+        working-directory: mobile-native/engine
+      - run: go test ./... -count=1
+        working-directory: mobile-native/consolecore
+      - name: Build development APK (distribution signing stays private)
+        run: python3 scripts/build-native-mobile.py android --debug --sdk-root "$ANDROID_HOME" --ndk-root "$ANDROID_HOME/ndk/28.2.13676358"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: android-development
+          if-no-files-found: error
+          path: |
+            dist/*-android-arm64-debug.apk
+            dist/*-android-arm64-debug.apk.sha256
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+        with:
+          go-version-file: mobile-native/engine/go.mod
+          cache-dependency-path: mobile-native/engine/go.sum
+      - run: python3 scripts/build-native-mobile.py ios --target simulator
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ios-simulator
+          if-no-files-found: error
+          path: |
+            dist/*-ios-simulator-arm64.zip
+            dist/*-ios-simulator-arm64.zip.sha256
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+        with:
+          go-version-file: modulehub/go.mod
+          cache: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: windows-installer
+          path: dist
+          merge-multiple: true
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: macos-universal
+          path: dist
+          merge-multiple: true
+      - name: Verify, publish a complete release, and check update discovery
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 scripts/github-publish-release.py

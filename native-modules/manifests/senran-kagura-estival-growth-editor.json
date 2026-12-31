@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 2,
+  "id": "senran-kagura-estival-growth-editor",
+  "version": "0.1.2",
+  "minHostVersion": "1.0.67",
+  "name": {
+    "zh": "闪乱神乐 Estival Versus 角色成长编辑器（实验版）",
+    "en": "SENRAN KAGURA Estival Versus Growth Editor"
+  },
+  "description": {
+    "zh": "同步调整 PS4 美版和欧版角色记录的等级与经验。"
+  },
+  "authors": [
+    {
+      "name": "xcsave 编辑器团队"
+    }
+  ],
+  "language": "Go",
+  "platforms": [
+    "ps5"
+  ],
+  "titleIds": [
+    "CUSA03235",
+    "CUSA03464"
+  ],
+  "gameNames": {
+    "CUSA03235": "SENRAN KAGURA ESTIVAL VERSUS",
+    "CUSA03464": "SENRAN KAGURA ESTIVAL VERSUS"
+  },
+  "capabilities": [
+    "edit",
+    "inspect",
+    "verify"
+  ],
+  "workspaceMode": "required",
+  "ui": "editor",
+  "entry": {
+    "type": "native"
+  },
+  "hosts": [
+    "windows",
+    "darwin"
+  ],
+  "license": "MIT",
+  "assets": {}
+}

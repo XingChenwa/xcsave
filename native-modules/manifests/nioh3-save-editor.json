@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 2,
+  "id": "nioh3-save-editor",
+  "name": "仁王 3 存档编辑器",
+  "shortName": "仁王 3",
+  "version": "1.0.3",
+  "minHostVersion": "1.0.67",
+  "ui": "editor",
+  "workspaceMode": "required",
+  "authors": [
+    {
+      "name": "Nioh 3 Save Editor · 本地适配（原作 alfizari）",
+      "url": "https://github.com/alfizari/Nioh-3-Save-Editor"
+    }
+  ],
+  "language": "Go",
+  "license": "GPL-3.0-only AND Apache-2.0 AND MIT",
+  "description": "四端工作区版：编辑所选 PS5 工作副本中的仁王 3 角色，每批显示一个角色，可切换其他批次。原 Windows 本地 PC 模式继续使用原桌面包。",
+  "platforms": [
+    "ps5"
+  ],
+  "titleIds": [
+    "PPSA32786",
+    "PPSA32785",
+    "PPSA28217"
+  ],
+  "gameNames": {
+    "PPSA32786": "仁王 3",
+    "PPSA32785": "仁王 3",
+    "PPSA28217": "仁王 3"
+  },
+  "capabilities": [
+    "edit",
+    "inspect",
+    "verify"
+  ],
+  "assets": {
+    "cover": "assets/cover.png",
+    "icon": "assets/icon.png"
+  },
+  "permissions": [
+    "读取并核对所选工作区的仁王 3 角色及同槽元数据",
+    "仅保存用户确认的工作副本；原始备份由宿主保留",
+    "在模块私有数据目录导出物品清单"
+  ],
+  "entry": {
+    "type": "native"
+  },
+  "hosts": [
+    "android",
+    "ios"
+  ]
+}

@@ -1,0 +1,779 @@
+/* Desktop library: static commands and two independently scrolling panes. */
+.gl-library {
+    min-height: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: var(--text);
+    font-size: 14px;
+    container: collection / inline-size;
+}
+.gl-library button,
+.gl-store button,
+.gl-dialog button {
+    cursor: pointer;
+}
+.gl-library button:disabled,
+.gl-store button:disabled {
+    cursor: default;
+}
+.gl-library :is(button, input, select):focus-visible,
+.gl-dialog :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+.gl-toolbar,
+.gl-toolbar-end,
+.gl-heading,
+.gl-listhead,
+.gl-hero-top,
+.gl-meta,
+.gl-hero-actions,
+.gl-tabs,
+.gl-backup,
+.gl-tool,
+.gl-tool-buttons,
+.gl-hint,
+.gl-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.gl-toolbar {
+    padding: 13px 22px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+}
+.gl-toolbar-end {
+    margin-left: auto;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.gl-toolbar .btn,
+.gl-select {
+    height: 33px;
+    min-height: 0;
+    font-size: 13px;
+    border-radius: 8px;
+    padding: 0 11px;
+}
+.gl-segments {
+    display: inline-flex;
+    gap: 2px;
+    align-items: center;
+    background: var(--bg);
+    border-radius: 9px;
+    padding: 3px;
+}
+.gl-segments button,
+.gl-tabs button,
+.gl-link,
+.gl-hero-top button {
+    border: 0;
+    background: transparent;
+    font: inherit;
+    color: var(--text-dim);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+.gl-segments button {
+    padding: 0 11px;
+    height: 27px;
+    white-space: nowrap;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+}
+.gl-segments span {
+    font-variant-numeric: tabular-nums;
+    font-size: 11px;
+}
+.gl-segments button:hover,
+.gl-tabs button:hover {
+    color: var(--text);
+}
+.gl-segments button[aria-pressed='true'] {
+    color: var(--accent-text);
+    background: var(--panel);
+    box-shadow: 0 1px 4px #0c183415;
+    font-weight: 650;
+}
+.gl-select {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    max-width: 145px;
+    color: var(--text);
+    cursor: pointer;
+}
+.gl-body {
+    display: grid;
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: clamp(235px, 24cqw, 310px) minmax(0, 1fr);
+}
+.gl-body.is-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+}
+.gl-body.is-grid:has(.gl-empty) {
+    grid-template-rows: auto minmax(0, 1fr);
+}
+.gl-browser {
+    min-height: 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+}
+.is-grid .gl-browser {
+    background: transparent;
+    border: 0;
+}
+.gl-listhead {
+    padding: 18px 15px 10px;
+    justify-content: space-between;
+}
+.gl-listhead small,
+.gl-heading small,
+.gl-dialog p,
+.gl-none,
+.gl-welcome p,
+.gl-blurb,
+.gl-suggest small {
+    color: var(--text-dim);
+    font-size: 13px;
+}
+.gl-listhead small {
+    flex-shrink: 0;
+}
+.gl-search {
+    background: var(--bg);
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 10px;
+    min-width: 0;
+    min-height: 33px;
+    flex: 1;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    max-width: 340px;
+}
+.gl-search:focus-within {
+    border-color: var(--accent);
+}
+.gl-search input {
+    background: transparent;
+    color: var(--text);
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0 !important;
+    font: inherit;
+    font-size: 13px;
+}
+.gl-search input::placeholder {
+    color: var(--text-dim);
+}
+.gl-scroll,
+.gl-detail,
+.gl-empty,
+.gl-full {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    min-height: 0;
+    min-width: 0;
+}
+.gl-scroll {
+    padding: 0 9px 18px;
+}
+.gl-item {
+    background: none;
+    color: var(--text);
+    position: relative;
+    display: flex;
+    gap: 11px;
+    align-items: center;
+    text-align: left;
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    margin: 2px 0;
+}
+.gl-item:hover {
+    background: var(--bg);
+}
+.gl-item[aria-current] {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+}
+.gl-item[aria-current]::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 24%;
+    height: 52%;
+    width: 3px;
+    background: var(--accent);
+    border-radius: 3px;
+}
+.gl-copy {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+    overflow-wrap: anywhere;
+}
+.gl-copy strong {
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.4;
+}
+.gl-item strong,
+.gl-item small,
+.gl-copy .module-authors {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+.gl-copy small,
+.gl-copy p,
+.gl-copy .module-authors {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.45;
+    margin: 0;
+}
+.gl-copy em {
+    font-size: 11px;
+    border-radius: 5px;
+    color: var(--accent-text);
+    background: var(--accent-soft);
+    margin-left: 8px;
+    padding: 2px 6px;
+    font-style: normal;
+    font-weight: 500;
+}
+.gl-favorite,
+.gl-star[aria-pressed='true'] svg {
+    color: #f7b331;
+}
+.gl-favorite svg,
+.gl-star[aria-pressed='true'] svg {
+    fill: currentColor;
+}
+.gl-art {
+    position: relative;
+    display: block;
+    flex: none;
+    width: 76px;
+    aspect-ratio: 16 / 9;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 7px;
+    background: linear-gradient(125deg, hsl(var(--tone) 50% 22%), hsl(calc(var(--tone) + 38) 72% 65%));
+}
+.gl-art img,
+.gl-art svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.gl-art b {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    font-weight: 800;
+    color: white;
+    text-shadow: 0 2px 6px #03091963;
+}
+.is-grid .gl-scroll {
+    display: grid;
+    gap: 22px 18px;
+    grid-template-columns: repeat(auto-fill, minmax(188px, 1fr));
+    padding: 8px 26px 30px;
+}
+.is-grid .gl-listhead {
+    padding: 20px 26px 12px;
+}
+.is-grid .gl-search,
+.gl-full .gl-search,
+.gl-store .gl-search {
+    background: var(--panel);
+}
+.is-grid .gl-item {
+    min-width: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 0;
+}
+.is-grid .gl-art {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px #101c3212;
+}
+.is-grid .gl-art b {
+    font-size: 25px;
+    place-items: end start;
+    padding: 15px 17px;
+    text-shadow: 0 2px 8px #0006;
+}
+.is-grid .gl-favorite {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #111b30ae;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+}
+.is-grid .gl-item:hover {
+    color: var(--accent-text);
+}
+.is-grid:has(.gl-empty) .gl-scroll {
+    display: none;
+}
+.gl-detail {
+    padding: 21px clamp(18px, 2.2cqw, 34px) 36px;
+}
+.gl-hero {
+    isolation: isolate;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    flex-direction: column;
+    aspect-ratio: 16 / 9;
+    padding: 23px 26px;
+    color: white;
+    background: #111d35;
+    border-radius: 16px;
+    overflow: hidden;
+}
+.gl-art.is-banner {
+    z-index: -2;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: 0;
+}
+.gl-art.is-banner img {
+    object-position: center;
+}
+.gl-hero::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+        linear-gradient(90deg, #0b162a 14%, #0b162ae8 31%, #0b162a60 68%, #0b162a18),
+        linear-gradient(0deg, #040e207a, transparent 70%);
+}
+.gl-hero-top {
+    margin-bottom: auto;
+    width: 100%;
+    font-size: 12px;
+    color: #f0f4ff;
+}
+.gl-hero-top > span,
+.gl-hero-top button,
+.gl-hero-top .xc-select {
+    background: #ffffff21;
+    border-radius: 7px;
+    padding: 5px 9px;
+    font-weight: 600;
+    color: #fff;
+    border: 0;
+}
+.gl-hero-top code {
+    color: #f7faff;
+    background: #ffffff14;
+    font-size: 12px;
+    letter-spacing: 0.07em;
+}
+.gl-hero-top .xc-select {
+    max-width: 50%;
+    cursor: pointer;
+}
+.gl-hero-top .gl-star {
+    margin-left: auto;
+    padding: 8px;
+    background: #0d182b88;
+}
+.gl-hero-top button:hover {
+    background: #ffffff40;
+}
+.gl-hero h1 {
+    font-size: clamp(25px, 2.6cqw, 38px);
+    line-height: 1.23;
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+    margin: 14px 0 6px;
+    text-wrap: balance;
+    max-width: 90%;
+    text-shadow: 0 2px 12px #101a3636;
+}
+.gl-meta {
+    font-size: 13px;
+    color: #dae4fa;
+}
+.gl-hero-actions {
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+.gl-hero-actions .btn {
+    font-size: 13px;
+    min-height: 35px;
+    border-radius: 8px;
+}
+.gl-hero-actions .btn:not(.primary) {
+    background: #ffffff1c;
+    color: white;
+    border-color: #ffffff30;
+}
+.gl-hero-actions .btn:not(.primary):hover {
+    background: #ffffff35;
+}
+.gl-tabs {
+    border-bottom: 1px solid var(--border);
+    gap: 24px;
+    margin: 9px 0 21px;
+    flex-wrap: wrap;
+}
+.gl-tabs button {
+    font-size: 14px;
+    height: 44px;
+    padding: 0 2px;
+    position: relative;
+    font-weight: 500;
+}
+.gl-tabs button[aria-pressed='true'] {
+    color: var(--accent-text);
+    font-weight: 650;
+}
+.gl-tabs button[aria-pressed='true']::after {
+    content: '';
+    position: absolute;
+    background: var(--accent);
+    height: 3px;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    border-radius: 3px;
+}
+.gl-heading {
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 0 12px;
+}
+.gl-heading h2,
+.gl-heading h3 {
+    margin: 0;
+    color: var(--text);
+}
+.gl-heading h3 {
+    font-size: 16px;
+}
+.gl-link {
+    color: var(--accent-text);
+    font-size: 13px;
+    padding: 4px 0;
+}
+.gl-link:hover {
+    opacity: 0.75;
+}
+.gl-link[aria-pressed='true'] {
+    color: var(--text-dim);
+    cursor: default;
+}
+.gl-link:disabled {
+    opacity: 0.5;
+}
+.gl-tab-body > section + section,
+.gl-standalone {
+    margin-top: 22px;
+}
+.gl-blurb {
+    line-height: 1.75;
+    margin: 0 0 20px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+.gl-saves,
+.gl-tools,
+.gl-hint {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    overflow: hidden;
+}
+.gl-backup,
+.gl-tool {
+    padding: 14px 17px;
+    gap: 13px;
+}
+.gl-tool + .gl-tool,
+.gl-backup + .gl-backup {
+    border-top: 1px solid var(--border);
+}
+.gl-tool-icon {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    color: var(--accent-text);
+    background: var(--accent-soft);
+    overflow: hidden;
+}
+.gl-tool-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.gl-tool-buttons {
+    justify-content: flex-end;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.gl-tool-buttons .btn {
+    font-size: 13px;
+    min-height: 31px;
+    border-radius: 8px;
+}
+.gl-hint,
+.gl-offline,
+.gl-error {
+    font-size: 13px;
+    padding: 18px;
+    color: var(--text-dim);
+    line-height: 1.6;
+}
+.gl-hint > svg {
+    flex: none;
+}
+.gl-offline,
+.gl-error {
+    padding: 7px 20px;
+    font-size: 12px;
+}
+.gl-error,
+.gl-copy .gl-error {
+    color: var(--danger-text);
+    background: var(--danger-soft);
+}
+.gl-unpin {
+    color: var(--text-dim);
+    margin-top: 18px;
+    font-size: 12px;
+}
+.gl-none,
+.gl-welcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    padding: 36px 18px;
+}
+.gl-welcome {
+    padding: 48px 20px;
+    background: var(--panel);
+    border-radius: 15px;
+    border: 1px dashed var(--border);
+}
+.gl-welcome > svg {
+    color: var(--accent);
+}
+.gl-welcome h2,
+.gl-welcome h3,
+.gl-welcome p {
+    margin: 0;
+}
+.gl-welcome .btn {
+    margin-top: 12px;
+}
+.gl-empty,
+.gl-full {
+    padding: 22px 28px;
+}
+.gl-dialog {
+    width: min(440px, 94vw);
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--panel);
+    color: var(--text);
+    box-shadow: var(--shadow-lg);
+}
+.gl-dialog::backdrop {
+    background: var(--overlay);
+}
+.gl-dialog label {
+    display: grid;
+    gap: 6px;
+    margin-top: 15px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.gl-dialog form > .btn {
+    width: 100%;
+}
+.gl-suggest {
+    display: grid;
+    margin-top: 8px;
+}
+.gl-suggest button {
+    background: var(--bg);
+    text-align: left;
+    border: 0;
+    color: var(--text);
+    padding: 7px;
+}
+.gl-suggest button:hover {
+    background: var(--accent-soft);
+}
+.gl-store .gl-toolbar {
+    background: none;
+    border: none;
+    padding: 10px 0 20px;
+    justify-content: flex-start;
+}
+.gl-store .module-store-config {
+    order: 5;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--text-dim);
+}
+.gl-store .module-store-config summary {
+    cursor: pointer;
+}
+.gl-store .module-store-config label {
+    margin-top: 10px;
+}
+.gl-store .gl-standalone {
+    margin-top: 0;
+}
+@container collection (max-width:1035px) {
+    .gl-toolbar {
+        padding: 10px 14px;
+    }
+    .gl-main-tabs button {
+        padding-inline: 8px;
+    }
+    .gl-detail {
+        padding: 14px;
+    }
+    .gl-hero {
+        padding: 18px;
+    }
+}
+@container collection (max-width:820px) {
+    .gl-body {
+        grid-template-columns: 192px minmax(0, 1fr);
+    }
+    .gl-tool,
+    .gl-backup {
+        flex-wrap: wrap;
+        padding: 12px;
+    }
+    .gl-tool-buttons {
+        gap: 10px;
+    }
+    .gl-item {
+        padding: 8px;
+        gap: 7px;
+    }
+    .gl-item .gl-art {
+        width: 56px;
+    }
+    .gl-tool-icon {
+        display: none;
+    }
+    .gl-tabs {
+        gap: 14px;
+    }
+    .gl-copy strong {
+        font-size: 13px;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .gl-detail,
+    .gl-tab-body,
+    .gl-item,
+    .gl-dialog[open],
+    .gl-full,
+    .gl-empty,
+    .gl-tabs button[aria-pressed='true']::after {
+        animation: gl-arrive 0.21s cubic-bezier(0.21, 0.8, 0.32, 1) backwards;
+    }
+    .gl-item {
+        transition:
+            background-color 0.16s,
+            color 0.16s;
+    }
+    .gl-segments button,
+    .gl-hero-top button,
+    .gl-link {
+        transition:
+            background-color 0.16s,
+            color 0.16s,
+            box-shadow 0.18s,
+            opacity 0.16s;
+    }
+    .is-grid .gl-art :is(img, svg) {
+        transition: transform 0.35s;
+    }
+    .is-grid .gl-item:hover .gl-art :is(img, svg) {
+        transform: scale(1.055);
+    }
+    .gl-star[aria-pressed='true'] svg {
+        animation: gl-favorite 0.3s ease-out;
+    }
+    @keyframes gl-arrive {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+    @keyframes gl-favorite {
+        45% {
+            transform: rotate(12deg) scale(1.27);
+        }
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .gl-library *,
+    .gl-library *::after,
+    .standard-editor *,
+    .module-workspace {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 2,
+  "id": "berserk-save-editor",
+  "version": "0.2.3",
+  "minHostVersion": "1.0.67",
+  "name": {
+    "zh": "剑风传奇无双存档编辑器",
+    "en": "Berserk and the Band of the Hawk Save Editor"
+  },
+  "description": {
+    "zh": "基础字典版。培养角色，调整金币、素材、已有饰品和军马属性，配置八名角色的装备。"
+  },
+  "authors": [
+    {
+      "name": "xcsave 编辑器团队"
+    }
+  ],
+  "language": "Go",
+  "license": "MIT",
+  "platforms": [
+    "ps5"
+  ],
+  "titleIds": [
+    "CUSA07406"
+  ],
+  "gameNames": {
+    "CUSA07406": "剑风传奇无双"
+  },
+  "capabilities": [
+    "edit",
+    "inspect"
+  ],
+  "workspaceMode": "required",
+  "ui": "editor",
+  "entry": {
+    "type": "native"
+  },
+  "hosts": [
+    "windows",
+    "darwin"
+  ],
+  "assets": {}
+}

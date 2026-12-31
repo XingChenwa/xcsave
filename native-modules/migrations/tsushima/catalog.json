@@ -1,0 +1,561 @@
+{
+  "resources": {
+    "Supplies": {
+      "name": "补给",
+      "english": "Supplies",
+      "use": "用来购买消耗品及强化武器、铠甲的通用物资。",
+      "target": 10000,
+      "limit": 100000,
+      "trophy": "完美风暴 · 尽在指掌"
+    },
+    "Flowers": {
+      "name": "鲜花",
+      "english": "Flowers",
+      "use": "向染料商人购买外观，也能用于普通商人的装饰交易。",
+      "target": 100,
+      "limit": 500,
+      "trophy": "黑白大师 · 丰神俊朗 · Cooper家族扮演者"
+    },
+    "NGPFlowers": {
+      "name": "鬼之花",
+      "english": "Ghost Flowers",
+      "use": "新游戏+的商人交换物。请在新游戏+中使用。",
+      "target": 100,
+      "limit": 500,
+      "trophy": "盛大开幕（新游戏+）"
+    },
+    "IngredCoreBamboo": {
+      "name": "竹材",
+      "english": "Bamboo",
+      "use": "用于弓的基础升级。",
+      "target": 200,
+      "limit": 500,
+      "trophy": ""
+    },
+    "IngredCoreOre": {
+      "name": "铁",
+      "english": "Iron",
+      "use": "用于境井家传太刀和短刀的升级。",
+      "target": 200,
+      "limit": 500,
+      "trophy": "完美风暴"
+    },
+    "IngredUpgradeSteel": {
+      "name": "钢",
+      "english": "Steel",
+      "use": "用于境井家传太刀进阶升级。",
+      "target": 200,
+      "limit": 500,
+      "trophy": "完美风暴"
+    },
+    "IngredUpgradeGold": {
+      "name": "金",
+      "english": "Gold",
+      "use": "用于境井家传太刀高阶升级。",
+      "target": 50,
+      "limit": 500,
+      "trophy": "完美风暴"
+    },
+    "IngredCoreLinen": {
+      "name": "亚麻",
+      "english": "Linen",
+      "use": "用于铠甲的基础升级。",
+      "target": 200,
+      "limit": 500,
+      "trophy": "尽在指掌"
+    },
+    "IngredUpgradeLeather": {
+      "name": "皮革",
+      "english": "Leather",
+      "use": "用于铠甲的进阶升级。",
+      "target": 200,
+      "limit": 500,
+      "trophy": "尽在指掌"
+    },
+    "IngredUpgradeSilk": {
+      "name": "丝绸",
+      "english": "Silk",
+      "use": "用于铠甲的高阶升级。",
+      "target": 50,
+      "limit": 500,
+      "trophy": "尽在指掌"
+    },
+    "IngredUpgradeYew": {
+      "name": "紫杉木",
+      "english": "Yew Wood",
+      "use": "用于弓的进阶升级。",
+      "target": 200,
+      "limit": 500,
+      "trophy": ""
+    },
+    "IngredUpgradeWaxTree": {
+      "name": "蜡木",
+      "english": "Wax Wood",
+      "use": "用于弓的高阶升级。",
+      "target": 50,
+      "limit": 500,
+      "trophy": ""
+    },
+    "Hide": {
+      "name": "兽皮",
+      "english": "Predator Hides",
+      "use": "向猎人商人购买携带容量升级。",
+      "target": 100,
+      "limit": 500,
+      "trophy": ""
+    }
+  },
+  "ammo": {
+    "ArrowNormal": {
+      "name": "普通箭",
+      "english": "Arrow",
+      "base": 8,
+      "limit": 32
+    },
+    "ArrowFire": {
+      "name": "火箭",
+      "english": "Flaming Arrow",
+      "base": 4,
+      "limit": 16
+    },
+    "ArrowHeavy": {
+      "name": "重箭",
+      "english": "Heavy Arrow",
+      "base": 4,
+      "limit": 16
+    },
+    "ArrowExplosive": {
+      "name": "爆炸箭",
+      "english": "Explosive Arrow",
+      "base": 2,
+      "limit": 12
+    },
+    "DartHallucination": {
+      "name": "幻觉飞镖",
+      "english": "Hallucination Dart",
+      "base": 2,
+      "limit": 8
+    },
+    "DartInstantPoison": {
+      "name": "毒飞镖",
+      "english": "Poison Dart",
+      "base": 2,
+      "limit": 8
+    },
+    "AmmoNoisemaker": {
+      "name": "爆竹",
+      "english": "Firecracker",
+      "base": 2,
+      "limit": 8
+    },
+    "AmmoBell": {
+      "name": "风铃",
+      "english": "Wind Chime",
+      "base": 4,
+      "limit": 16
+    },
+    "AmmoFireBomb": {
+      "name": "黑火药弹",
+      "english": "Black Powder Bomb",
+      "base": 2,
+      "limit": 8
+    },
+    "AmmoThrowingDagger": {
+      "name": "苦无",
+      "english": "Kunai",
+      "base": 3,
+      "limit": 10
+    },
+    "AmmoSmokeBomb": {
+      "name": "烟雾弹",
+      "english": "Smoke Bomb",
+      "base": 1,
+      "limit": 8
+    },
+    "AmmoStickyBomb": {
+      "name": "黏性炸弹",
+      "english": "Sticky Bomb",
+      "base": 2,
+      "limit": 8
+    },
+    "AmmoFireBlade": {
+      "name": "燃烧油",
+      "english": "Incendiary Oil",
+      "base": 0,
+      "limit": 8
+    }
+  },
+  "hunts": {
+    "records": {
+      "trophy": "手不释卷",
+      "english": "Avid Reader",
+      "target": 19,
+      "next_step": "装备旅人装束，在地图的引路风目标中选文献，拾取第 20 份。"
+    },
+    "artifacts": {
+      "trophy": "知己知彼",
+      "english": "Know Your Enemy",
+      "target": 19,
+      "next_step": "用旅人装束追踪蒙古文物，或到未拿过文物的营地拾取第 20 件。"
+    },
+    "crickets": {
+      "trophy": "铁匠铺的挽歌",
+      "english": "Dirge of the Fallen Forge",
+      "target": 4,
+      "next_step": "在墓地拾取第 5 只鸣虫。第二幕「血债」后，到隆之墓选曲「风暴挽歌」，向左滑触摸板吹奏。"
+    }
+  },
+  "gear": [
+    [
+      "TravelerAttire",
+      "旅人装束",
+      "Traveler's Attire",
+      4,
+      ""
+    ],
+    [
+      "SamuraiClanArmor",
+      "武家铠甲",
+      "Samurai Clan Armor",
+      4,
+      ""
+    ],
+    [
+      "TadayoriArmor",
+      "忠赖的铠甲",
+      "Tadayori's Armor",
+      4,
+      ""
+    ],
+    [
+      "KenseiArmor",
+      "剑圣铠甲",
+      "Kensei's Armor",
+      4,
+      ""
+    ],
+    [
+      "GosakuArmor",
+      "吾作的铠甲",
+      "Gosaku's Armor",
+      4,
+      "Cooper家族扮演者"
+    ],
+    [
+      "SakaiClanArmor",
+      "境井家传铠甲",
+      "Sakai Clan Armor",
+      4,
+      "尽在指掌"
+    ],
+    [
+      "RoninAttire",
+      "浪人装束",
+      "Ronin Attire",
+      4,
+      ""
+    ],
+    [
+      "GhostArmor",
+      "战鬼铠甲",
+      "Ghost Armor",
+      4,
+      ""
+    ],
+    [
+      "SakaiKatana",
+      "境井家传太刀",
+      "Sakai Katana",
+      7,
+      "完美风暴"
+    ],
+    [
+      "SakaiTanto",
+      "境井家传短刀",
+      "Sakai Tanto",
+      3,
+      ""
+    ],
+    [
+      "HalfBow",
+      "半弓",
+      "Half Bow",
+      5,
+      ""
+    ],
+    [
+      "LongBow",
+      "长弓",
+      "Longbow",
+      5,
+      ""
+    ]
+  ],
+  "vanity": [
+    [
+      "PatchworkStrawHat",
+      "拼布斗笠",
+      "Patchwork Straw Hat"
+    ],
+    [
+      "FarmersStrawHat",
+      "农夫斗笠",
+      "Farmer's Straw Hat"
+    ],
+    [
+      "NorthernFarmersHat",
+      "北方农夫斗笠",
+      "Northern Farmer's Hat"
+    ],
+    [
+      "DeepNightStrawHat",
+      "深夜斗笠",
+      "Deep Night Straw Hat"
+    ],
+    [
+      "FierceWarriorHeadband",
+      "猛士头带",
+      "Fierce Warrior's Headband"
+    ],
+    [
+      "PureIntentHeadband",
+      "纯心头带",
+      "Pure Intent Headband"
+    ],
+    [
+      "HinodeHeadband",
+      "日出头带",
+      "Hinode Headband"
+    ],
+    [
+      "ToraHeadband",
+      "虎纹头带",
+      "Tora Headband"
+    ],
+    [
+      "SerpentStrikeHeadband",
+      "蛇击头带",
+      "Serpent Strike Headband"
+    ],
+    [
+      "KyotoTwilightHeadband",
+      "京都暮色头带",
+      "Kyoto Twilight Headband"
+    ],
+    [
+      "NightOceanHeadband",
+      "夜海头带",
+      "Night Ocean Headband"
+    ]
+  ],
+  "groups": [
+    [
+      "banners",
+      "战旗",
+      80,
+      8168,
+      537,
+      10355,
+      689
+    ],
+    [
+      "artifacts",
+      "蒙古文物",
+      50,
+      8170,
+      631,
+      10357,
+      783
+    ],
+    [
+      "records",
+      "文献",
+      40,
+      8172,
+      682,
+      10359,
+      834
+    ],
+    [
+      "crickets",
+      "鸣虫",
+      20,
+      8174,
+      722,
+      10361,
+      874
+    ]
+  ],
+  "gearGroups": [
+    103,
+    103,
+    103,
+    103,
+    103,
+    104,
+    104,
+    104,
+    104,
+    104,
+    105,
+    105,
+    105,
+    105,
+    105,
+    106,
+    106,
+    106,
+    106,
+    106,
+    107,
+    107,
+    107,
+    107,
+    107,
+    108,
+    108,
+    108,
+    108,
+    108,
+    109,
+    109,
+    109,
+    109,
+    109,
+    110,
+    110,
+    110,
+    110,
+    110,
+    111,
+    111,
+    112,
+    112,
+    113,
+    113,
+    114,
+    115,
+    116,
+    116,
+    116,
+    116,
+    116,
+    116,
+    116
+  ],
+  "gearIds": [
+    118,
+    119,
+    120,
+    121,
+    122,
+    118,
+    123,
+    118,
+    124,
+    125,
+    126,
+    127,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134
+  ],
+  "resourceOrder": [
+    "Supplies",
+    "Flowers",
+    "NGPFlowers",
+    "IngredCoreBamboo",
+    "IngredCoreOre",
+    "IngredUpgradeSteel",
+    "IngredUpgradeGold",
+    "IngredCoreLinen",
+    "IngredUpgradeLeather",
+    "IngredUpgradeSilk",
+    "IngredUpgradeYew",
+    "IngredUpgradeWaxTree",
+    "Hide"
+  ],
+  "ammoOrder": [
+    "ArrowNormal",
+    "ArrowFire",
+    "ArrowHeavy",
+    "ArrowExplosive",
+    "DartHallucination",
+    "DartInstantPoison",
+    "AmmoNoisemaker",
+    "AmmoBell",
+    "AmmoFireBomb",
+    "AmmoThrowingDagger",
+    "AmmoSmokeBomb",
+    "AmmoStickyBomb",
+    "AmmoFireBlade"
+  ],
+  "katana": {
+    "Supplies": 3250,
+    "IngredCoreOre": 320,
+    "IngredUpgradeSteel": 155,
+    "IngredUpgradeGold": 13
+  },
+  "sakaiArmor": {
+    "Supplies": 1500,
+    "IngredCoreLinen": 60,
+    "IngredUpgradeLeather": 30,
+    "IngredUpgradeSilk": 6
+  },
+  "trophySteps": [
+    [
+      "katana",
+      "完美风暴",
+      "The Perfect Storm",
+      "如太刀仍可升级，到锻造商把境井家传太刀升到最高阶。",
+      "准备太刀材料"
+    ],
+    [
+      "dyes",
+      "黑白大师",
+      "Monochrome Masters",
+      "到严原流浪者山口一带的白色染料商人、丰玉川又村旁的黑色染料商人各买一种染料。",
+      "补充鲜花"
+    ],
+    [
+      "standoff",
+      "尽在指掌",
+      "All in the Wrist",
+      "习得两项对峙连击技能，装备最高阶境井家传铠甲，在同一次对峙中击败 5 个敌人。",
+      "准备境井铠甲材料"
+    ],
+    [
+      "vanity",
+      "丰神俊朗",
+      "Slay",
+      "收集 30 个装饰用具。PS4 可逐条整理已识别的具名头带和斗笠。",
+      ""
+    ],
+    [
+      "cooper",
+      "Cooper家族扮演者",
+      "Cooper Clan Cosplayer",
+      "装备城岳寺屋顶的曲镰头带、上县荣誉之柱的狡诈狸猫刀具、礼物台的盗贼面罩，以及染成海洋守卫色的吾作铠甲。",
+      ""
+    ],
+    [
+      "photo",
+      "片刻永恒",
+      "A Moment in Time",
+      "打开照片模式并修改任意一个场景设置。",
+      ""
+    ],
+    [
+      "world",
+      "岛屿活动与区域解放",
+      "Body, Mind, and Spirit",
+      "完成温泉、俳句、稻荷神社、竹场及神道神社。主支线与营地解放请在游戏的地图和日志中推进。",
+      ""
+    ]
+  ]
+}

@@ -1,0 +1,4 @@
+"NSLocalNetworkUsageDescription" = "xcsave 通过局域网查找主机，传输你选择的存档。";
+"NSDocumentsFolderUsageDescription" = "xcsave 在文稿目录中保存和读取存档备份。";
+"NSDownloadsFolderUsageDescription" = "xcsave 需要读取你在下载目录中选择的存档和模块。";
+"NSRemovableVolumesUsageDescription" = "xcsave 需要读写你在外接磁盘中选择的存档。";

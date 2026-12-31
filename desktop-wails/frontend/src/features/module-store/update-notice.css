@@ -1,0 +1,176 @@
+.release-notice {
+    color: var(--text);
+    font-size: 14px;
+    text-align: left;
+    line-height: 1.5;
+    --wails-draggable: no-drag;
+}
+.update-hint {
+    position: fixed;
+    z-index: 1250;
+    bottom: 22px;
+    right: 22px;
+    box-sizing: border-box;
+    width: min(370px, 92vw);
+    padding: 19px 20px 17px;
+    border: 1px solid var(--border-strong, var(--border));
+    border-radius: 17px;
+    background: var(--panel);
+    box-shadow:
+        0 12px 42px #0b193329,
+        0 2px 7px #0b19330a;
+}
+.release-notice header,
+.release-notice footer,
+.release-kicker,
+.release-tools,
+.release-line,
+.release-progress,
+.release-block {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.release-notice header {
+    gap: 13px;
+}
+.release-notice img {
+    flex: none;
+    border-radius: 13px;
+    object-fit: contain;
+}
+.release-kicker {
+    color: var(--text-dim);
+    font-size: 13px;
+    font-weight: 600;
+    gap: 8px;
+}
+.release-kicker span {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 18px;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    border-radius: 5px;
+    padding: 0 6px;
+}
+.release-notice h2 {
+    margin: 2px 0 0;
+    font-size: 18px;
+    font-weight: 670;
+    line-height: 1.35;
+}
+.release-line {
+    margin: 17px 0 12px;
+    padding: 10px 13px;
+    background: var(--panel-2);
+    border-radius: 10px;
+    color: var(--text-dim);
+    font-weight: 550;
+    font-variant-numeric: tabular-nums;
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+}
+.release-line strong {
+    color: var(--accent-text);
+    font-weight: 700;
+}
+.release-size {
+    font-size: 12px;
+    margin-left: auto;
+    font-weight: 450;
+}
+.release-notes {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.72;
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.update-hint .release-notes {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.release-notice footer {
+    margin-top: 17px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.release-notice footer .btn {
+    padding: 8px 15px;
+    font-size: 13px;
+    min-height: 36px;
+    gap: 7px;
+}
+dialog.required-update:focus {
+    outline: none;
+}
+dialog.required-update {
+    width: 474px;
+    padding: 26px 28px;
+}
+.required-update h2 {
+    font-size: 21px;
+}
+.required-update .release-line {
+    margin-top: 22px;
+}
+.required-update .release-notes {
+    font-size: 14px;
+    max-height: 22vh;
+    overflow: auto;
+}
+.release-block {
+    margin-top: 20px;
+    padding: 13px 14px;
+    color: var(--accent-text);
+    border-radius: 12px;
+    background: var(--accent-soft);
+    align-items: flex-start;
+    font-size: 13px;
+}
+.release-block svg {
+    margin-top: 1px;
+    flex-shrink: 0;
+}
+.release-block p {
+    margin: 3px 0 0;
+    color: var(--text-dim);
+    line-height: 1.6;
+}
+.release-tools,
+.release-progress {
+    flex-wrap: wrap;
+    margin-top: 16px;
+    font-size: 13px;
+}
+.release-progress {
+    justify-content: space-between;
+}
+.release-progress progress {
+    width: 100%;
+    accent-color: var(--accent);
+}
+.required-update footer {
+    margin-top: 24px;
+}
+.required-update footer .btn.ghost {
+    padding-inline: 4px;
+    margin-right: auto;
+    color: var(--text-dim);
+}
+@keyframes notify-rise {
+    from {
+        transform: translateY(10px);
+        opacity: 0;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion='off']) .release-notice {
+        animation: notify-rise 0.22s ease-out;
+    }
+}

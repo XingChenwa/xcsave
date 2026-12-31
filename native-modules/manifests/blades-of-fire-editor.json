@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 2,
+  "id": "blades-of-fire-editor",
+  "version": "0.3.2",
+  "minHostVersion": "1.0.67",
+  "name": {
+    "zh": "烈焰之刃 存档编辑器（实验版）",
+    "en": "Blades of Fire Save Editor (Experimental)"
+  },
+  "description": {
+    "zh": "编辑阿兰生命、成长宝石和锻造库存。已在本地副本验证，实机载入待测。"
+  },
+  "authors": [
+    {
+      "name": "xcsave 编辑器团队"
+    }
+  ],
+  "language": "Go",
+  "platforms": [
+    "ps5"
+  ],
+  "titleIds": [
+    "PPSA26312"
+  ],
+  "gameNames": {
+    "PPSA26312": "Blades of Fire"
+  },
+  "capabilities": [
+    "edit",
+    "inspect"
+  ],
+  "workspaceMode": "required",
+  "ui": "editor",
+  "entry": {
+    "type": "native"
+  },
+  "hosts": [
+    "windows",
+    "darwin"
+  ],
+  "license": "MIT",
+  "assets": {}
+}

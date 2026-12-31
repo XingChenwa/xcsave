@@ -1,0 +1,4 @@
+xcsave GTA VI standard editor
+
+Application code license: GNU General Public License v3.0 (see LICENSE).
+Client dependencies and their licenses are listed in the root NOTICE.

@@ -1,0 +1,234 @@
+{
+  "numeric": {
+    "OutOfBounds": [
+      "扔出场外",
+      "Out of bounds",
+      30,
+      "只",
+      "在 Blowing Off Steam 的列车段击晕、捡起并扔下小怪。"
+    ],
+    "PopNLobber": [
+      "远程击倒",
+      "Pop 'n' Lobber",
+      30,
+      "只",
+      "在 A Cut Above the Rest 用旋转工具远程击倒小怪。"
+    ],
+    "Multitasking": [
+      "同时击倒多个小怪",
+      "Multitasking",
+      10,
+      "次",
+      "在 A Cut Above the Rest 用一次旋转工具投掷同时击倒多只小怪。"
+    ],
+    "Bounder": [
+      "踩倒小怪",
+      "Bounder",
+      30,
+      "只",
+      "跳踩小怪直到达标。"
+    ],
+    "Stunner": [
+      "击晕小怪",
+      "Stunner",
+      30,
+      "只",
+      "在 Blowing Off Steam 的列车段用翻滚击晕小怪。"
+    ],
+    "SlideAway": [
+      "滑行得分",
+      "Slide Away",
+      3000,
+      "分",
+      "在滑道上收取计分泡泡直到达标。"
+    ],
+    "BubbleTrouble": [
+      "收齐限时分数泡泡链",
+      "Bubble Binger",
+      30,
+      "组",
+      "在计时结束前收齐整组泡泡。"
+    ],
+    "BuddyBeater": [
+      "本地双人最高分",
+      "Buddy Beater",
+      20,
+      "次",
+      "本地双人通关，确保目标玩家的分数高于队友。"
+    ],
+    "Capitalist": [
+      "本地双人最多铃铛",
+      "Capitalist",
+      20,
+      "次",
+      "本地双人通关，确保目标玩家取得最多铃铛。"
+    ],
+    "Naturalist": [
+      "Gerald 秘密遭遇",
+      "Naturalist",
+      9,
+      "处",
+      "进入剩余的秘密地点，完成 Gerald 的互动。"
+    ],
+    "PlayersPlayer": [
+      "拾取指定关卡道具",
+      "Player's Player",
+      8,
+      "个",
+      "在对应关卡捡起尚缺的鱼、画笔或遮阳伞。"
+    ],
+    "AmazingAce": [
+      "无死亡通关",
+      "Amazing Ace",
+      30,
+      "关",
+      "用尚未取得 Ace 的关卡补足无死亡通关数并结算。"
+    ],
+    "BestFriends": [
+      "本地双人无死亡通关",
+      "Best Friends",
+      10,
+      "关",
+      "本地双人完成尚缺的 Ace 关卡并结算。"
+    ],
+    "WalkInWardrobe": [
+      "服装部件",
+      "Walk-in Wardrobe",
+      300,
+      "件",
+      "取得尚缺的关卡服装奖励，或在 Zom Zom 商店购买。"
+    ],
+    "TotalMastery": [
+      "全目标关卡",
+      "Multi-Master",
+      10,
+      "关",
+      "补齐不同关卡的全部目标，取得金色徽章。"
+    ],
+    "GoldenBoy": [
+      "关卡金牌",
+      "Golden Boy",
+      50,
+      "关",
+      "在尚未拿金牌的关卡达到金牌分数并结算。"
+    ]
+  },
+  "events": {
+    "Daydream": [
+      "开场剧情推进",
+      "Daydream Believer"
+    ],
+    "IconOfStyle": [
+      "保存自定义服装",
+      "Icon of Style"
+    ],
+    "Thespian": [
+      "展示自定义表情",
+      "Thespian"
+    ],
+    "LetsTwistAgain": [
+      "双人一起跳舞",
+      "Let's twist again..."
+    ],
+    "MasterOfOne": [
+      "单关完成全部目标",
+      "Master of One"
+    ],
+    "GymnasticFantastic": [
+      "空中完成四种动作",
+      "Gymnastic Fantastic"
+    ],
+    "SlapAttack": [
+      "双人同时拍打",
+      "Slap Attack"
+    ],
+    "FunMultiplied": [
+      "完成合作专属关卡",
+      "Fun Multiplied"
+    ],
+    "Saviour": [
+      "检查点复活队友",
+      "Saviour"
+    ],
+    "SoreWinner": [
+      "用冠军奖杯打队友",
+      "Sore Winner"
+    ],
+    "LearnedSquire": [
+      "试炼入门候选事件",
+      ""
+    ],
+    "CouldntAvoidIt": [
+      "未配对事件 CouldntAvoidIt",
+      ""
+    ],
+    "BeastOfBurden": [
+      "抱住队友取得试炼金牌",
+      "Beast of burden"
+    ],
+    "Fashionista": [
+      "集齐一套服装",
+      "Fashionista!"
+    ],
+    "ReMixALot": [
+      "混音关金牌",
+      "Re-Mix-Master"
+    ],
+    "BeeArghBee": [
+      "持续拿住蜂巢",
+      "BEE! ARGH! BEE!"
+    ],
+    "Potential": [
+      "完成 Having a Blast",
+      "You've got potential, squire!"
+    ],
+    "MetamericMalady": [
+      "完成 Centipedal Force",
+      "Metameric Malady"
+    ],
+    "CutItOut": [
+      "不投旋转工具完成指定关卡",
+      "Cut it out!"
+    ],
+    "UpHigh": [
+      "与队友击掌",
+      "Up high!"
+    ],
+    "YouAgain": [
+      "未配对事件 YouAgain",
+      ""
+    ],
+    "BookOfDreams": [
+      "一个世界的完整贴纸集",
+      "Book of Dreams"
+    ],
+    "HesGone": [
+      "未配对事件 HesGone",
+      ""
+    ],
+    "BestFriendsForever": [
+      "与队友通过 Vexpiration Date",
+      "Best Friends Forever"
+    ],
+    "CrashOverride": [
+      "完成 Nervous System",
+      "Crash Override"
+    ],
+    "WonderplaneWorkout": [
+      "完成奇境终章",
+      "Wonderplane Workout"
+    ],
+    "StringItTogether": [
+      "终极编织骑士试炼金牌",
+      "String it Together"
+    ],
+    "IsHeGone": [
+      "未配对事件 IsHeGone",
+      ""
+    ],
+    "StopThief": [
+      "从队友手里夺取物品",
+      "Stop! Thief!"
+    ]
+  }
+}

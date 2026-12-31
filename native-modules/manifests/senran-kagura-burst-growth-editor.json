@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 2,
+  "id": "senran-kagura-burst-growth-editor",
+  "version": "0.1.3",
+  "minHostVersion": "1.0.67",
+  "name": {
+    "zh": "闪乱神乐 Burst Re:Newal 资源与成长编辑器（实验版）",
+    "en": "SENRAN KAGURA Burst Re:Newal Growth Editor"
+  },
+  "description": {
+    "zh": "调整 PS4 美版的游戏货币、成长秘药、等级经验和阴阳战斗熟练度。"
+  },
+  "authors": [
+    {
+      "name": "xcsave 编辑器团队"
+    }
+  ],
+  "language": "Go",
+  "platforms": [
+    "ps5"
+  ],
+  "titleIds": [
+    "CUSA11712"
+  ],
+  "gameNames": {
+    "CUSA11712": "SENRAN KAGURA Burst Re:Newal"
+  },
+  "capabilities": [
+    "edit",
+    "inspect"
+  ],
+  "workspaceMode": "required",
+  "ui": "editor",
+  "entry": {
+    "type": "native"
+  },
+  "hosts": [
+    "windows",
+    "darwin"
+  ],
+  "license": "MIT",
+  "assets": {}
+}

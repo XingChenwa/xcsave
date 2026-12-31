@@ -1,0 +1,16 @@
+[
+  {
+    "moduleId": "gta6-standard-editor",
+    "file": "gta6-standard-editor-synthetic-workspace.zip",
+    "source": "Existing synthetic module migration fixture, not a user save",
+    "sha256": "dab1b60f26d25de61a2805bee04eea1516bae30d1476abd51480f5e49048cdfb",
+    "bytes": 3579
+  },
+  {
+    "moduleId": "nioh3-save-editor",
+    "file": "nioh3-save-editor-synthetic-workspace.zip",
+    "source": "Existing synthetic module migration fixture, not a user save",
+    "sha256": "0e429e0785a77a472931ac80f5c8eb3aab36eb08cb5ebed83e0a6be58297beac",
+    "bytes": 9989
+  }
+]

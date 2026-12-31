@@ -1,0 +1,19 @@
+# 客户端 GitHub 交付
+
+本仓库仅交付完整客户端与客户端构建依赖。`module-server/`、服务端部署脚本、服务器 `.env`、数据库、用户会话、存档、构建缓存、历史安装包、个人 Xcode 配置和签名材料不进入仓库。
+
+架构和常用命令以根目录 README 为准。桌面界面通过 Wails 绑定调用 Go 宿主；共享协议库提供版本、下载、模块和标题数据；原生移动界面调用独立的 Go 本机库。业务 API 与软件更新独立：账号/商店仍连接原业务服务，版本及 Windows/macOS 安装包切换到 GitHub Releases。
+
+客户端每次交付递增补丁号和十进制构建号一次。GitHub 构建使用已准备好的版本，在 Windows runner 执行：
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-windows-installer.ps1 -Prepared
+```
+
+本机普通开发继续使用 `wails3 build`。未准备版本的本机 Windows 正式打包使用原命令（不带 `-Prepared`），由脚本自动升版。已经准备或构建失败重试时必须带 `-Prepared`，禁止重复升版和复用已发布包。
+
+发布仅上传匹配当前标签的 Windows 安装器、macOS Universal ZIP/DMG 及对应 SHA-256。上传草稿后验证 GitHub asset 的大小和 digest，全部符合后公开；已有 Release 不覆盖。随后调用实际 Go 更新查询检查上一版、本版行为。Actions artifacts 包含 Android 开发包和 iOS 模拟器包，不把它们当作正式移动端发行。
+
+原生 Android 正式签名和 iOS 真机发行仍需持有者签名。不要把私钥、证书、开发者账户或令牌写进源码；后续配置只能使用 GitHub 加密 Secrets / Environments。默认客户端更新匿名请求公开 Releases，不内置 GitHub 私有仓库凭据。
+
+旧客户端不具有 GitHub 更新代码。若要覆盖已经安装的用户，需在原业务更新接口上架本次迁移安装包；不改服务端也可让用户从 GitHub 手动安装一次。本轮不发布或上传服务端内容。

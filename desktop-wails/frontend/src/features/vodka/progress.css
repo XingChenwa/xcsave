@@ -1,0 +1,21 @@
+.vodka-progress{position:fixed;z-index:1200;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:min(460px,calc(100vw - 32px));max-height:55vh;overflow:auto;padding:17px 19px;border:1px solid var(--border-strong);border-radius:14px;background:var(--panel);color:var(--text);box-shadow:var(--shadow-lg,0 14px 48px #0002);text-align:left;}
+.vodka-progress header{display:flex;align-items:center;gap:9px;margin-bottom:11px;}
+.vodka-progress header>strong{flex:1;min-width:0;font-size:14px;}
+.vodka-progress header>span{display:inline-flex;color:var(--accent-text);}
+.vodka-progress [role=status] b,.vodka-progress [role=alert] b{font-size:13px;font-weight:600;}
+.vodka-progress p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.7;margin:8px 0 0!important;}
+.vodka-progress footer{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--text-dim);font-variant-numeric:tabular-nums;margin-top:9px;}
+.vodka-progress small{display:block;font-size:11px;color:var(--text-dim);line-height:1.6;margin-top:8px;}
+.vodka-progress-track{height:7px;border-radius:7px;overflow:hidden;background:var(--panel-3);margin-top:13px;}
+.vodka-progress-track>span{display:block;height:100%;background:var(--accent);border-radius:inherit;transition:width .2s ease;}
+.vodka-progress-track.is-indeterminate>span{width:35%;animation:operation-sweep 1.5s ease-in-out infinite alternate;}
+.vodka-progress[data-status=done] header>span{color:var(--ok-text);}
+.vodka-progress[data-status=error] header>span,.vodka-progress .vodka-progress-error{color:var(--danger-text);}
+.vodka-progress>button{margin-top:12px;}
+.vodka-progress.is-inline{position:static;width:auto;max-height:none;box-shadow:none;border-radius:14px;}
+.vodka-progress[data-status=cancel] header>span{color:var(--text-dim);}
+.vodka-progress-spin{animation:vodka-progress-turn 1.2s linear infinite;}
+@keyframes vodka-progress-turn{to{transform:rotate(360deg)}}
+@media(max-width:600px){.vodka-progress{right:16px;padding:15px;bottom:calc(16px + env(safe-area-inset-bottom,0px));}}
+@media(prefers-reduced-motion:reduce){.vodka-progress-spin,.vodka-progress-track.is-indeterminate>span{animation:none}.vodka-progress-track>span{transition:none}}
+:root[data-motion=off] .vodka-progress-spin,:root[data-motion=reduced] .vodka-progress-spin,:root[data-motion=off] .vodka-progress-track>span,:root[data-motion=reduced] .vodka-progress-track>span{animation:none;transition:none;}

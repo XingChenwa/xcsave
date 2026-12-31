@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 2,
+  "id": "native-form-demo",
+  "version": "1.0.0",
+  "minHostVersion": "0.1.0",
+  "name": "内置表单示例",
+  "description": "Python 后端提供字段和保存接口，xcsave 绘制表单。示例只保存演示配置，不修改游戏存档。",
+  "authors": [{"name": "xcsave 示例维护者"}],
+  "language": "Python",
+  "platforms": ["ps5", "pc"],
+  "ui": "form",
+  "entry": {
+    "type": "external",
+    "command": "python",
+    "args": ["server.py"],
+    "url": "http://127.0.0.1:{port}/",
+    "openMode": "embedded"
+  }
+}
