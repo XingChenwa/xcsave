@@ -1,0 +1,35 @@
+package modulehub
+
+import (
+    "fmt"
+    "net/http"
+    "os"
+    "strings"
+)
+
+// CI runners share anonymous API quotas. This test-only transport uses the
+// runner's short-lived credential for repository metadata, never in a client build.
+func init() {
+    token := os.Getenv("GH_TOKEN")
+    if os.Getenv("GITHUB_ACTIONS") == "true" && os.Getenv("XCSAVE_VERIFY_GITHUB_RELEASE") != "" && token != "" {
+        http.DefaultTransport = releaseVerificationTransport{next: http.DefaultTransport, token: token}
+    }
+}
+
+type releaseVerificationTransport struct {
+    next http.RoundTripper
+    token string
+}
+
+func (t releaseVerificationTransport) RoundTrip(request *http.Request) (*http.Response, error) {
+    if request.URL.Scheme != "https" || request.URL.Host != "api.github.com" ||
+        request.Method != http.MethodGet || !strings.HasPrefix(request.URL.Path, "/repos/"+ClientReleaseRepository+"/releases") {
+        return t.next.RoundTrip(request)
+    }
+    if request.Header.Get("Authorization") != "" {
+        return nil, fmt.Errorf("production update request unexpectedly included authorization")
+    }
+    copy := request.Clone(request.Context())
+    copy.Header.Set("Authorization", "Bearer " + t.token)
+    return t.next.RoundTrip(copy)
+}

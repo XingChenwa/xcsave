@@ -12,16 +12,16 @@ def gh(*args, check=True):
     return subprocess.run(['gh', *args], check=check, capture_output=True, text=True)
 
 
-def draft_metadata(tag):
+def release_metadata(tag):
     info = json.loads(gh('release', 'view', tag, '--json', 'apiUrl,isDraft').stdout)
-    if not info['isDraft']:
-        raise SystemExit('Release is already published; refusing to replace it')
     return json.loads(gh('api', info['apiUrl']).stdout)
 
 
-def verify_assets(tag, expected, complete):
+def verify_assets(tag, expected, complete, require_draft=False):
     for attempt in range(10):
-        release = draft_metadata(tag)
+        release = release_metadata(tag)
+        if require_draft and not release["draft"]:
+            raise SystemExit("Release changed from draft; refusing to modify it")
         assets = {asset['name']: asset for asset in release['assets']}
         if set(assets) - set(expected):
             raise SystemExit('Draft contains unexpected files; refusing to modify it')
@@ -71,12 +71,16 @@ def main():
         notes_file = Path(os.environ.get('RUNNER_TEMP', '/tmp')) / 'xcsave-release-notes.md'
         notes_file.write_text(notes)
         gh('release', 'create', tag, '--verify-tag', '--draft', '--title', 'xcsave ' + config['version'], '--notes-file', str(notes_file))
-    existing = verify_assets(tag, expected, complete=False)
-    missing = [str(file) for file in files if file.name not in existing]
-    if missing:
-        gh('release', 'upload', tag, *missing)
-    verify_assets(tag, expected, complete=True)
-    gh('release', 'edit', tag, '--draft=false', '--latest')
+    if release_metadata(tag)['draft']:
+        existing = verify_assets(tag, expected, complete=False, require_draft=True)
+        missing = [str(file) for file in files if file.name not in existing]
+        if missing:
+            gh('release', 'upload', tag, *missing)
+        verify_assets(tag, expected, complete=True, require_draft=True)
+        gh('release', 'edit', tag, '--draft=false', '--latest')
+    else:
+        verify_assets(tag, expected, complete=True)
+        print('Published files already match; verifying without changing the release.')
     for attempt in range(6):
         latest = json.loads(gh('api', f'repos/{repo}/releases/latest').stdout)
         if latest['tag_name'] == tag:
@@ -84,8 +88,19 @@ def main():
         time.sleep(3)
     else:
         raise SystemExit('Latest release endpoint has not switched to the published version')
-    subprocess.run(['go', 'test', './...', '-run', '^TestLiveGitHubAppUpdate$', '-count=1', '-v'],
-                   cwd='modulehub', env={**os.environ, 'XCSAVE_VERIFY_GITHUB_RELEASE': config['version']}, check=True)
+    temporary_test = Path('modulehub/zz_github_release_verification_test.go')
+    inject_ci_transport = os.environ.get('GITHUB_ACTIONS') == 'true' and bool(os.environ.get('GH_TOKEN'))
+    if inject_ci_transport:
+        if temporary_test.exists():
+            raise SystemExit('Refusing to overwrite an existing verification helper')
+        temporary_test.write_text(Path(__file__).with_name('github-update-ci-test.txt').read_text())
+        print('CI metadata verification uses the runner credential; production requests remain anonymous.')
+    try:
+        subprocess.run(['go', 'test', './...', '-run', '^TestLiveGitHubAppUpdate$', '-count=1', '-v'],
+                       cwd='modulehub', env={**os.environ, 'XCSAVE_VERIFY_GITHUB_RELEASE': config['version']}, check=True)
+    finally:
+        if inject_ci_transport:
+            temporary_test.unlink()
     print('Published and verified: https://github.com/' + repo + '/releases/tag/' + tag)
 
 

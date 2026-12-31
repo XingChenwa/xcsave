@@ -21,3 +21,5 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-windows-
 ## 发布已验证构建
 
 也可以在 Actions 运行 `Publish verified client build`，填入已完成 Windows/macOS 构建的运行 ID。工作流核对主分支来源、构建提交与两项构建结果，再下载该运行的原始安装包，创建指向构建提交的版本标签并发布。这种方式复用已经测试和校验的包，不重复构建或覆盖旧包。
+
+CI 元数据验证使用 runner 的临时凭据避免共享出口的匿名 API 限额，凭据仅注入临时 Go 测试传输层，不进入客户端构建。客户端更新请求仍为匿名，发布后另从独立网络核对匿名更新发现。重复验证已公开的版本只检查原文件，不覆盖安装包或修改已发布内容。

@@ -4005,7 +4005,7 @@
   },
   {
     "path": "docs/GITHUB-CLIENT-RELEASES.zh-CN.md",
-    "sha256": "99649e1c779e63493cc1af79d9d063f06b6e37aa6c9fa863a0646b9dc57dbce2"
+    "sha256": "b84ea7e99e57245d394f4794b33a112c37c065c73907272f5d20ddbc32acbe19"
   },
   {
     "path": "docs/MOBILE-UI-AND-ACCOUNTS.zh-CN.md",
@@ -5909,7 +5909,11 @@
   },
   {
     "path": "scripts/github-publish-release.py",
-    "sha256": "842bd6ddde81955b8e0148727afde25f5cc07936f0154519ebcac3516cece748"
+    "sha256": "5dfd5ce1a796a4768f2162c08350874e0c0f99f57b43bede49fbbf852e18a472"
+  },
+  {
+    "path": "scripts/github-update-ci-test.txt",
+    "sha256": "40d2bead602e74695eba8835f5ee1de6d18fd47f200c447ea7d2cd3c2f429013"
   },
   {
     "path": "scripts/macos-dmg/go.mod",
