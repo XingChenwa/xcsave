@@ -36,6 +36,9 @@ jobs:
         working-directory: modulehub
       - run: go test ./... -count=1
         working-directory: native-modules
+      - name: Verify Windows path aliases and module integrity fixtures
+        run: go test . -run 'TestBundledModuleRejects|TestPCFindNestedProfilesAndFiles|TestPCMixedSearchAndCompanionGuards' -count=1
+        working-directory: desktop-wails
       - run: go test ./... -count=1
         working-directory: desktop-wails
       - run: go install github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0

@@ -1,10 +1,15 @@
 package main
 
 import (
+	"archive/zip"
+	"bytes"
+	"crypto/sha256"
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"testing"
+	"testing/fstest"
 
 	"xcsave/modulehub"
 )
@@ -44,12 +49,27 @@ func TestBundledIOSPublishedPackages(t *testing.T) {
 }
 
 func TestBundledModuleRejectsChangedMissingAndInjectedFiles(t *testing.T) {
-	source := os.DirFS("iosmodules")
-	index, err := readBundledModuleIndex(source)
-	if err != nil {
+	manifest := []byte(`{"schemaVersion":1,"apiVersion":2,"id":"synthetic-editor","version":"1.0.0","name":"Synthetic editor","authors":[{"name":"Test fixture"}],"platforms":["ps5"],"hosts":["windows","darwin","linux","ios","android"],"minHostVersion":"1.0.47","ui":"form","entry":{"type":"wasm","command":"main.wasm"}}`)
+	files := map[string][]byte{"module.json": manifest, "main.wasm": []byte("\x00asm\x01\x00\x00\x00")}
+	var buffer bytes.Buffer
+	archive := zip.NewWriter(&buffer)
+	entry := bundledModule{Manifest: manifest, Package: "packages/synthetic-editor.zip", Files: map[string]bundledModuleFile{}}
+	for name, data := range files {
+		w, err := archive.Create(name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err = w.Write(data); err != nil {
+			t.Fatal(err)
+		}
+		entry.Files[name] = bundledModuleFile{SHA256: fmt.Sprintf("%x", sha256.Sum256(data)), Size: int64(len(data))}
+	}
+	if err := archive.Close(); err != nil {
 		t.Fatal(err)
 	}
-	entry := index.Modules[0]
+	entry.Size = int64(buffer.Len())
+	entry.SHA256 = fmt.Sprintf("%x", sha256.Sum256(buffer.Bytes()))
+	source := fstest.MapFS{entry.Package: &fstest.MapFile{Data: buffer.Bytes()}}
 	root := t.TempDir()
 	pkg, err := prepareBundledModule(source, entry, root)
 	if err != nil {

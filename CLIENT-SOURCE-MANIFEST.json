@@ -9,7 +9,7 @@
   },
   {
     "path": ".github/workflows/client.yml",
-    "sha256": "017987e007f22798b20624c3a5bd8c20834818e561da6953e7c871b6095155ac"
+    "sha256": "3a7e85c4c6ec9d9cd8b7d9549b8d0424accffaf0badea42ad902060d5c52816b"
   },
   {
     "path": ".gitignore",
@@ -17,7 +17,7 @@
   },
   {
     "path": "AGENTS.md",
-    "sha256": "3fd2cdb2a6586a2c86213f23307eb15b4124153cc71ac11e0474eb3e7967b49e"
+    "sha256": "94bc59c9069aae40e2ae47f83a5e6cb6310c50209188fae0aca8550e5bc35d8b"
   },
   {
     "path": "LICENSE",
@@ -585,7 +585,7 @@
   },
   {
     "path": "desktop-wails/bundledmodules_test.go",
-    "sha256": "343eae7e04cb9f958e3633fd4e8ade6e1f2a18a32549fad47bc3c46d007a1dc1"
+    "sha256": "3b8a27ea4d58fee979ad5ce9dd1164d349e9b1c5d2b6215d8185fcb86b6d6d5f"
   },
   {
     "path": "desktop-wails/clientlog.go",
@@ -3405,7 +3405,7 @@
   },
   {
     "path": "desktop-wails/pcsearch.go",
-    "sha256": "a406d8423269c2c8e736db5dd893a2ee9886b6bb0d1321fcf3a301ca6899cd7f"
+    "sha256": "52de2c2add8dba75f5760894a76d3fbc647026560c5815541ae6abc9e0039654"
   },
   {
     "path": "desktop-wails/pcshare.go",
@@ -3645,7 +3645,7 @@
   },
   {
     "path": "desktop-wails/ps5storage.go",
-    "sha256": "2362eaf569c40699007a1c73c599ec3ca2c23aa0bf29b10d0caaf4f856611d47"
+    "sha256": "9f491dbdb1515165054fccf3121401abdce44341c7c2e4919fb38c46734a61a9"
   },
   {
     "path": "desktop-wails/ps5transfer.go",

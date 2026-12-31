@@ -96,8 +96,16 @@ func pcInside(root, path string) bool {
 	if root == "" {
 		return false
 	}
-	if runtime.GOOS == "darwin" {
-		// Err on the side of keeping backups separate on case-folding APFS.
+	if runtime.GOOS == "windows" {
+		if resolved, err := filepath.EvalSymlinks(root); err == nil {
+			root = resolved
+		}
+		if resolved, err := filepath.EvalSymlinks(path); err == nil {
+			path = resolved
+		}
+	}
+	if runtime.GOOS == "darwin" || runtime.GOOS == "windows" {
+		// Keep backups separate on filesystems with case-folding or path aliases.
 		root, path = strings.ToLower(root), strings.ToLower(path)
 	}
 	rel, err := filepath.Rel(root, path)

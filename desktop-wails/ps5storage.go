@@ -119,6 +119,13 @@ func equalPS5Path(left, right string) bool {
 	left = filepath.Clean(left)
 	right = filepath.Clean(right)
 	if os.PathSeparator == '\\' {
+		// Windows may spell the same existing directory with an 8.3 alias.
+		if resolved, err := filepath.EvalSymlinks(left); err == nil {
+			left = resolved
+		}
+		if resolved, err := filepath.EvalSymlinks(right); err == nil {
+			right = resolved
+		}
 		return strings.EqualFold(left, right)
 	}
 	return left == right
