@@ -7,7 +7,7 @@ The host launches this backend with:
   XCSAVE_WORKSPACE_ID / XCSAVE_WORKSPACE_PATH / XCSAVE_WORKSPACE_PACK (when a Raw workspace matches)
 and embeds http://127.0.0.1:{port}/ in its own WebView.
 
-This file is only a template/demo: a real module (e.g. Save Garage's editor)
+This file is only a template/demo: a real module (e.g. a story editor)
 keeps its own backend/UI and calls the same Host Bridge endpoints for
 workspaces and PS5 return. Game-specific parsing/editing stays in the module.
 """

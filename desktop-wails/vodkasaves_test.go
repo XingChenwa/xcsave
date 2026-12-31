@@ -48,7 +48,7 @@ func vodkaFixture(t *testing.T) (*Desktop, string, string) {
 	}
 	const mod = "gta6-story-editor"
 	writeTestExternalModule(t, os.Getenv("XCSAVE_MODULES_DIR"), mod, `{
-   "schemaVersion":1,"apiVersion":2,"id":"gta6-story-editor","version":"1.0.13","name":"Save Garage",
+   "schemaVersion":1,"apiVersion":2,"id":"gta6-story-editor","version":"1.0.13","name":"剧情编辑器",
    "platforms":["ps5"],"titleIds":["PPSA01547"],"ui":"web","workspaceMode":"required","minHostVersion":"1.0.47",
    "entry":{"type":"external","command":"cmd","args":[],"url":"http://127.0.0.1:{port}/","openMode":"embedded"}
  }`, nil)

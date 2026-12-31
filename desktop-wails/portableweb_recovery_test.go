@@ -95,9 +95,9 @@ func TestPortableWebGuestFailureKeepsBrowserAvailable(t *testing.T) {
 // Opt-in regression uses a private copy of a supplied workspace, only GET
 // requests, and verifies that every source byte survives the page reads.
 func TestPortableWebStoryPages(t *testing.T) {
-	dir, source := os.Getenv("XCSAVE_SAVE_GARAGE_WEB"), os.Getenv("XCSAVE_SAVE_GARAGE_WORKSPACE")
+	dir, source := os.Getenv("XCSAVE_STORY_EDITOR_WEB"), os.Getenv("XCSAVE_STORY_EDITOR_WORKSPACE")
 	if dir == "" || source == "" {
-		t.Skip("set XCSAVE_SAVE_GARAGE_WEB and XCSAVE_SAVE_GARAGE_WORKSPACE for the read-only story-page regression")
+		t.Skip("set XCSAVE_STORY_EDITOR_WEB and XCSAVE_STORY_EDITOR_WORKSPACE for the read-only story-page regression")
 	}
 	if err := noModuleLinks(source); err != nil {
 		t.Fatal(err)

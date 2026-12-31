@@ -19,7 +19,7 @@ func TestPortableWebIsolationAndAssets(t *testing.T) {
 	os.WriteFile(filepath.Join(dir, "ui/index.html"), []byte("<html>module</html>"), 0600)
 	os.WriteFile(filepath.Join(dir, "ui/styles.css"), []byte("body{display:grid}"), 0600)
 	os.WriteFile(filepath.Join(dir, "private.txt"), []byte("private"), 0600)
-	os.WriteFile(filepath.Join(dir, "web-assets.json"), []byte(`{"origin":"https://savegarage.dev","prefix":"/assets3d/","paths":["thumbs/test.webp"]}`), 0600)
+	os.WriteFile(filepath.Join(dir, "web-assets.json"), []byte(`{"origin":"https://assets.example.test","prefix":"/assets3d/","paths":["thumbs/test.webp"]}`), 0600)
 	p := &portableModule{}
 	pkg := externalModulePackage{Dir: dir, Manifest: externalModuleManifest{Entry: externalModuleEntry{WebRoot: "ui", WebAssets: "web-assets.json"}}}
 	base, err := p.startWeb(pkg, "session-secret", ModulePreferences{})
@@ -49,7 +49,7 @@ func TestPortableWebIsolationAndAssets(t *testing.T) {
 		if test.path == "styles.css" && !strings.HasPrefix(response.Header.Get("Content-Type"), "text/css") {
 			t.Fatal("incorrect CSS MIME")
 		}
-		if response.StatusCode == 302 && response.Header.Get("Location") != "https://savegarage.dev/assets3d/thumbs/test.webp" {
+		if response.StatusCode == 302 && response.Header.Get("Location") != "https://assets.example.test/assets3d/thumbs/test.webp" {
 			t.Fatal("unexpected image redirect")
 		}
 	}
@@ -82,7 +82,7 @@ func TestPortableWebIsolationAndAssets(t *testing.T) {
 		t.Fatal(e)
 	}
 	response.Body.Close()
-	if response.StatusCode != 404 || strings.Contains(response.Header.Get("Content-Security-Policy"), "savegarage.dev") {
+	if response.StatusCode != 404 || strings.Contains(response.Header.Get("Content-Security-Policy"), "assets.example.test") {
 		t.Fatal("offline setting ignored")
 	}
 	p.webClose()
@@ -92,10 +92,10 @@ func TestPortableWebIsolationAndAssets(t *testing.T) {
 	}
 }
 
-func TestPortableWebOriginalSaveGarage(t *testing.T) {
-	dir := os.Getenv("XCSAVE_SAVE_GARAGE_WEB")
+func TestPortableWebExternalStoryEditor(t *testing.T) {
+	dir := os.Getenv("XCSAVE_STORY_EDITOR_WEB")
 	if dir == "" {
-		t.Skip("set XCSAVE_SAVE_GARAGE_WEB to the prepared original browser module")
+		t.Skip("set XCSAVE_STORY_EDITOR_WEB to the prepared original browser module")
 	}
 	t.Setenv("XCSAVE_DATA_DIR", t.TempDir())
 	manifest, e := os.ReadFile(filepath.Join(dir, "module.json"))
@@ -134,7 +134,7 @@ func TestPortableWebOriginalSaveGarage(t *testing.T) {
 
 // Opt-in manual preview uses only an empty workspace, never a user's saves.
 func TestPortableWebBrowserPreview(t *testing.T) {
-	dir := os.Getenv("XCSAVE_SAVE_GARAGE_PREVIEW")
+	dir := os.Getenv("XCSAVE_STORY_EDITOR_PREVIEW")
 	if dir == "" {
 		t.Skip("manual preview")
 	}

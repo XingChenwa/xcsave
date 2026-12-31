@@ -4,7 +4,7 @@ xcsave 是 PlayStation / PC 游戏存档工作台。这里包含完整客户端�
 
 **下载与版本：** [GitHub Releases](https://github.com/XingChenwa/xcsave/releases) · **构建：** [GitHub Actions](https://github.com/XingChenwa/xcsave/actions) · **官网：** [xcsave.fun](https://xcsave.fun)
 
-本仓库不包含线上服务端实现、后台、数据库、用户存档、账号会话、开发日志、私有配置或签名密钥。`modulehub` 是客户端构建所需的共享协议库，不是线上服务端。登录、社区、模块商店和存档服务继续使用原有业务 API；客户端版本检查和桌面安装包由 GitHub Releases 提供。
+本仓库不包含线上服务端实现、后台、数据库、用户存档、账号会话、开发日志、私有配置或签名密钥。`modulehub` 是客户端构建所需的共享协议库，不是线上服务端。登录、社区、模块商店和存档服务继续使用原有业务 API；客户端版本检查和桌面安装包由 GitHub Releases 提供。业务模块、主题与社区存档下载要求 xcsave 登录，客户端只使用官方鉴权下载接口。
 
 | 目录 | 内容 |
 | --- | --- |

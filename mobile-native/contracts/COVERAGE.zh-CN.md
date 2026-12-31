@@ -22,7 +22,7 @@ Android 客户端为 Kotlin 原生视图，iOS 为 SwiftUI。账号、页面、H
 | PS5 下载→解包→工作副本 | 原件/头/摘要/metadata 保留；按真实目录建立副本；ModuleWorkspace 与 backupId 直连引擎 | 真实主机与服务文件互操作 |
 | 预览/处理/传回 | 原 SHA/目录/账号/同槽 SFO 检查；一次 token；既有 round-trip；完整 ServeUploadSource；模拟验证保存字节、伴随 SFO、最终头及完成时序 | 真实主机接收、实际服务处理、断线恢复 |
 | 预约/回执/取消 | SID 覆盖文件及 return derive；确认才 receipt；持久化故障独立重试不重传；未知预占显式 abandon；confirmed 禁止 release；取消全部并发原生请求、等旧 worker 清理 | 真机后台/崩溃、实际配额和服务账号切换 |
-| Save Garage Python 网页模块 | 保留桌面/网页模块；手机不下载解释器或网页代码，线上手机目录实际为空 | 手机未新增 Python 模块，不计入已迁移原生模块 |
+| 剧情编辑器 Python 网页模块 | 保留桌面/网页模块；手机不下载解释器或网页代码，线上手机目录实际为空 | 手机未新增 Python 模块，不计入已迁移原生模块 |
 
 ## 已实际执行的自动检查
 

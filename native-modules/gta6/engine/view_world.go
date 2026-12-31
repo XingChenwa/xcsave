@@ -108,7 +108,7 @@ func (ed *editor) viewPlayer() ([]map[string]any, []map[string]any, error) {
 	}))
 
 	// 外观换装：把适合当前角色体型的外观套用到当前角色，复用 npcwardrobe 的
-	// 同一套机制，让玩家模型页也能像 save-garage 一样点选即换装。
+	// 同一套机制，让玩家模型页也能像 标准编辑器 一样点选即换装。
 	charHash, charName, outfitChoices, err := ed.currentCharOutfits()
 	if err == nil && len(outfitChoices) > 0 {
 		firstOutfit := int64(0)

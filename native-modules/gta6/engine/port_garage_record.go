@@ -405,7 +405,7 @@ func garageVehicleFileDecode(input string) ([]map[string]any, error) {
 	if vehicles, isList := object["vehicles"].([]any); isList {
 		version, _ := asNumber(object["version"])
 		format, _ := object["format"].(string)
-		if version == 1 && (format == "xcsaveps5-vehicles" || format == "save-garage-vehicles") {
+		if version == 1 && strings.HasSuffix(format, "-vehicles") {
 			cars = vehicles
 		} else {
 			return nil, bad()

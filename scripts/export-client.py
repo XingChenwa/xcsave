@@ -29,7 +29,7 @@ def allowed(relative):
     if relative.name in {'.DS_Store', 'Thumbs.db', 'local.properties', 'Signing.local.xcconfig'}: return False
     if relative.name.startswith('.env'): return False
     if relative.name.startswith('.build-maven'): return False
-    if relative.name in {'time_probe_test.go','SAVE-GARAGE-INTEGRATION.zh-CN.md'}: return False
+    if relative.name in {'time_probe_test.go'}: return False
     if relative.suffix.lower() in SKIP_SUFFIXES: return False
     if relative.suffix.lower() == '.jar' and relative.name != 'gradle-wrapper.jar': return False
     # Keep platform build recipes; omit nested compiler output directories.
@@ -59,10 +59,14 @@ def main():
         if (ROOT / 'docs' / name).is_file(): selected.append(Path('docs') / name)
     for file in (ROOT / 'scripts/macos-dmg').rglob('*'):
         if file.is_file() and allowed(file.relative_to(ROOT)): selected.append(file.relative_to(ROOT))
-    for file in (ROOT / 'docs/game-modules').glob('*.md'):
-        if allowed(file.relative_to(ROOT)): selected.append(file.relative_to(ROOT))
-    for file in (ROOT / 'docs/game-modules').glob('*.json'):
-        selected.append(file.relative_to(ROOT))
+    guides = ('README.zh-CN.md', 'MODULE-INTEGRATION-GUIDE.zh-CN.md', 'FOUR-PLATFORMS.zh-CN.md',
+              'AI-MIGRATION.zh-CN.md', 'NATIVE-FORM.zh-CN.md', 'STANDARD-EDITOR.zh-CN.md',
+              'STANDARD-EDITOR-V2.zh-CN.md', 'EMBEDDED-WEB.zh-CN.md', 'HOST-BRIDGE.zh-CN.md',
+              'MODULE-PLATFORM-V2.zh-CN.md', 'PORTABLE-WEB.zh-CN.md', 'TEMPLATE.md',
+              'module.schema.json', 'builtin-module.schema.json')
+    for name in guides:
+        file = ROOT / 'docs/game-modules' / name
+        if file.is_file(): selected.append(file.relative_to(ROOT))
     for file in (ROOT / '.github').rglob('*'):
         if file.is_file(): selected.append(file.relative_to(ROOT))
     for file in (ROOT / 'scripts').glob('github-*'):

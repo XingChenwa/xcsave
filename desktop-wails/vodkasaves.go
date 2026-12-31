@@ -282,7 +282,7 @@ func (d *Desktop) PrepareVodkaSave(folder, provider, slot, module string) (resul
 		return "", err
 	}
 	if tool.ID != "gta6-story-editor" || tool.UI != "web" || tool.PCEditorTitle == "" {
-		return "", errors.New("请安装 Save Garage 内置浏览器模块 1.0.13 或更新版本")
+		return "", errors.New("请安装 剧情编辑器 内置浏览器模块 1.0.13 或更新版本")
 	}
 	folder, err = vodkaFolder(folder)
 	if err != nil {
@@ -334,7 +334,7 @@ func (d *Desktop) ChooseVodkaASAV(module string) (result string, operationErr er
 		return "", err
 	}
 	if tool.ID != "gta6-story-editor" || tool.UI != "web" || tool.PCEditorTitle == "" {
-		return "", errors.New("请安装 Save Garage 内置浏览器模块")
+		return "", errors.New("请安装 剧情编辑器 内置浏览器模块")
 	}
 	r, err := os.OpenRoot(filepath.Dir(path))
 	if err != nil {

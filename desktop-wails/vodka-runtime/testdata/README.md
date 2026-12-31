@@ -2,7 +2,7 @@
 
 `fixture.zip` contains only deliberately invented keys, small synthetic game payloads, and container files for automated tests. It is not a real player's save or a source of game keys. Production key identity validation stays enabled.
 
-The original folder fixture uses the existing upstream test layout. `synthetic-ps5.asav` was created from `edited.jsav`, the same invented keys and the fixture's v3 ASAV template using unchanged Save Garage 1.68.0 `platforms.make_asav(..., 'SARC0001', version=1, template=...)`. Upstream decode was required to return the identical JSAV. Tests check that the client can fit this v1 source into its v2 destination without changing its inner story.
+The original folder fixture uses the existing upstream test layout. `synthetic-ps5.asav` was created from `edited.jsav`, the same invented keys and the fixture's v3 ASAV template using unchanged 剧情编辑器 1.68.0 `platforms.make_asav(..., 'SARC0001', version=1, template=...)`. Upstream decode was required to return the identical JSAV. Tests check that the client can fit this v1 source into its v2 destination without changing its inner story.
 
 No user-uploaded archives or configuration files belong in this fixture or in production packages.
 

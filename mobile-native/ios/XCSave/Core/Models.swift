@@ -91,7 +91,7 @@ struct LocalModule: Identifiable {
     static let catalog = [
         LocalModule(id: "gta6-standard-editor", title: "GTA VI 标准编辑器", detail: "内置引擎 · 分类分页 · 修改记录", symbol: "car.side.fill", supported: EngineBridge.available),
         LocalModule(id: "nioh3-save-editor", title: "仁王 3 存档编辑器", detail: "内置引擎 · 原生表单 · 独立副本", symbol: "flame.fill", supported: EngineBridge.available),
-        LocalModule(id: "gta6-story-editor", title: "剧情存档编辑器", detail: "Save Garage Python 模块当前仅提供桌面端", symbol: "person.crop.square.fill", supported: false),
+        LocalModule(id: "gta6-story-editor", title: "剧情存档编辑器", detail: "剧情编辑器 Python 模块当前仅提供桌面端", symbol: "person.crop.square.fill", supported: false),
     ]
 }
 

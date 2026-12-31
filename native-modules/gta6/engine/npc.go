@@ -39,7 +39,7 @@ func (ed *editor) npcLooks() []npcLook {
 			Who:   toString(m["who"]),
 			About: strings.TrimSpace(toString(m["about"])),
 		}
-		// Each character's model is named "cs_<id>" (see save-garage's
+		// Each character's model is named "cs_<id>" (see 标准编辑器's
 		// npc/index.json); its bundled face thumbnail is keyed by the model
 		// name's joaat hash. Skip the "story_*" placeholders, which have no model.
 		if !strings.HasPrefix(look.ID, "story_") {

@@ -213,7 +213,7 @@ class MainActivity : Activity() {
                 }
             }
         }.onFailure { ui.card(body) { card -> ui.label(card,"模块引擎暂不可用",19,ui.foreground,true); ui.space(card,8); ui.label(card,it.message ?: "请安装包含原生引擎的正式包",14,ui.muted) } }
-        ui.label(body,"Save Garage 完整 Python 网页版暂不在手机运行。手机仅执行随安装包提供的模块。",12,ui.muted)
+        ui.label(body,"剧情编辑器 完整 Python 网页版暂不在手机运行。手机仅执行随安装包提供的模块。",12,ui.muted)
     }
     private fun chooseModule(doc: SaveDocument) {
         try {
