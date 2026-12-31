@@ -4005,7 +4005,7 @@
   },
   {
     "path": "docs/GITHUB-CLIENT-RELEASES.zh-CN.md",
-    "sha256": "b84ea7e99e57245d394f4794b33a112c37c065c73907272f5d20ddbc32acbe19"
+    "sha256": "3de3c0dff142d9c3e3e05dd805015c50140af40d4cbc9ce4ae84c9242d2eef9b"
   },
   {
     "path": "docs/MOBILE-UI-AND-ACCOUNTS.zh-CN.md",
@@ -5909,7 +5909,7 @@
   },
   {
     "path": "scripts/github-publish-release.py",
-    "sha256": "5dfd5ce1a796a4768f2162c08350874e0c0f99f57b43bede49fbbf852e18a472"
+    "sha256": "43717549bf98631afcedea77f1e7dbc31df8169bbdd00d0b6b0be03a1fba6b49"
   },
   {
     "path": "scripts/github-update-ci-test.txt",

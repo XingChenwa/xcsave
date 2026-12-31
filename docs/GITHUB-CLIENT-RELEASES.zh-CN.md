@@ -16,7 +16,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-windows-
 
 原生 Android 正式签名和 iOS 真机发行仍需持有者签名。不要把私钥、证书、开发者账户或令牌写进源码；后续配置只能使用 GitHub 加密 Secrets / Environments。默认客户端更新匿名请求公开 Releases，不内置 GitHub 私有仓库凭据。
 
-旧客户端不具有 GitHub 更新代码。若要覆盖已经安装的用户，需在原业务更新接口上架本次迁移安装包；不改服务端也可让用户从 GitHub 手动安装一次。本轮不发布或上传服务端内容。
+`1.0.90 / 11541` 的 Windows x64 与 macOS Universal 迁移安装包已上架原更新通道。旧桌面版可通过原有更新检查获取此版本，无需先从 GitHub 手动下载安装。原更新通道提供的包与 GitHub Releases 中的包大小和 SHA-256 完全一致；升级到此版本后，后续桌面更新通过 GitHub 获取。GitHub Releases 也保留手动下载入口。已验证旧版能发现更新，且 `1.0.90` 不重复提示。本次迁移版本未新增强制更新要求，历史版本已有的最低版本策略保持不变。
 
 ## 发布已验证构建
 

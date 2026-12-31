@@ -66,7 +66,7 @@ def main():
                  'Android development and iOS simulator builds are available as Actions artifacts. '
                  'Production mobile distribution requires the owner signing identity.\n\n'
                  'Windows packages are unsigned; macOS packages use ad-hoc signing and are not notarized.\n\n'
-                 'Clients using the previous update service should install this release once from GitHub. '
+                 'Desktop clients on the previous update service can upgrade through the migration release on that service. '
                  'Subsequent desktop update checks use this repository.\n')
         notes_file = Path(os.environ.get('RUNNER_TEMP', '/tmp')) / 'xcsave-release-notes.md'
         notes_file.write_text(notes)
