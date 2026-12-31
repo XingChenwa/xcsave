@@ -47,6 +47,11 @@ jobs:
         with:
           ref: ${{ steps.source.outputs.sha }}
           persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: release-tools
+          persist-credentials: false
       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
         with:
           go-version-file: modulehub/go.mod
@@ -80,4 +85,4 @@ jobs:
       - name: Publish packages and verify update discovery
         env:
           RELEASE_TAG: ${{ steps.source.outputs.tag }}
-        run: python3 scripts/github-publish-release.py
+        run: python3 release-tools/scripts/github-publish-release.py
