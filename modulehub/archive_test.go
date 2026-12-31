@@ -13,6 +13,7 @@ import (
 	"strings"
 	"sync/atomic"
 	"testing"
+	"time"
 )
 
 const manifestFixture = `{"schemaVersion":1,"apiVersion":2,"id":"test-editor","version":"1.0.0","name":"Test","authors":[{"name":"Test author"}],"platforms":["ps5"],"entry":{"type":"external","command":"bin/editor.exe"}}`
@@ -111,7 +112,8 @@ func TestSemverOrdering(t *testing.T) {
 
 func TestDownloadParallelRanges(t *testing.T) {
 	payload := bytes.Repeat([]byte("range-data-"), 60<<10)
-	var ranges atomic.Int32
+	var ranges, active, peak atomic.Int32
+	gate := make(chan struct{})
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		spec := strings.TrimPrefix(r.Header.Get("Range"), "bytes=")
 		var start, end int
@@ -120,6 +122,22 @@ func TestDownloadParallelRanges(t *testing.T) {
 			return
 		}
 		ranges.Add(1)
+		if !(start == 0 && end == 0) {
+			n := active.Add(1)
+			defer active.Add(-1)
+			for prior := peak.Load(); n > prior; prior = peak.Load() {
+				if peak.CompareAndSwap(prior, n) {
+					break
+				}
+			}
+			if n == MaxDownloadConnections {
+				close(gate)
+			}
+			select {
+			case <-gate:
+			case <-time.After(5 * time.Second):
+			}
+		}
 		w.Header().Set("Content-Range", fmt.Sprintf("bytes %d-%d/%d", start, end, len(payload)))
 		w.WriteHeader(http.StatusPartialContent)
 		_, _ = w.Write(payload[start : end+1])
@@ -134,8 +152,8 @@ func TestDownloadParallelRanges(t *testing.T) {
 	if e != nil || !bytes.Equal(got, payload) {
 		t.Fatalf("payload mismatch %v", e)
 	}
-	if ranges.Load() < 5 {
-		t.Fatalf("expected a probe plus four ranges, got %d", ranges.Load())
+	if ranges.Load() != 25 || peak.Load() != 24 {
+		t.Fatalf("expected probe plus 24 concurrent ranges, got requests=%d peak=%d", ranges.Load(), peak.Load())
 	}
 }
 

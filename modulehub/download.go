@@ -17,6 +17,9 @@ import (
 	"time"
 )
 
+// MaxDownloadConnections is the per-task limit for segmented HTTP downloads.
+const MaxDownloadConnections = 24
+
 var ErrSignInRequired = errors.New("登录已过期，请重新登录")
 
 type FetchOptions struct {
@@ -64,7 +67,7 @@ func Download(ctx context.Context, raw, destination string, options FetchOptions
 		return "", 0, e
 	}
 	dialer := &net.Dialer{Timeout: 15 * time.Second}
-	transport := &http.Transport{DisableCompression: true, TLSHandshakeTimeout: 15 * time.Second, ResponseHeaderTimeout: 30 * time.Second}
+	transport := &http.Transport{DisableCompression: true, MaxConnsPerHost: MaxDownloadConnections, MaxIdleConnsPerHost: MaxDownloadConnections, TLSHandshakeTimeout: 15 * time.Second, ResponseHeaderTimeout: 30 * time.Second}
 	transport.DialContext = func(ctx context.Context, network, address string) (net.Conn, error) {
 		host, port, e := net.SplitHostPort(address)
 		if e != nil {
@@ -250,7 +253,7 @@ func fetchRanges(ctx context.Context, client *http.Client, raw string, f *os.Fil
 	}
 	workers := 1
 	if total >= 512<<10 {
-		workers = 4
+		workers = MaxDownloadConnections
 	}
 	chunk := (total + int64(workers) - 1) / int64(workers)
 	ctx, cancel := context.WithCancel(ctx)

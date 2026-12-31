@@ -31,6 +31,7 @@ const (
 
 type PS5UploadStatus struct {
 	ModuleID                     string   `json:"moduleId,omitempty"`
+	ChangedSaveNames             []string `json:"changedSaveNames,omitempty"`
 	ChangedSlots                 []string `json:"changedSlots,omitempty"`
 	StartedAt                    int64    `json:"startedAt"`
 	PhaseStartedAt               int64    `json:"phaseStartedAt"`
@@ -94,6 +95,7 @@ func (m *ps5TransferManager) currentUploadStatus() PS5UploadStatus {
 	defer m.mu.Unlock()
 	status := m.uploadStatus
 	status.ChangedSlots = append([]string(nil), status.ChangedSlots...)
+	status.ChangedSaveNames = append([]string(nil), status.ChangedSaveNames...)
 	if status.State == "" {
 		status.State = transferStateIdle
 	}
@@ -195,23 +197,24 @@ func (m *ps5TransferManager) prepareUpload(packPath string) (PS5UploadPreview, e
 	state.Preview = preview
 	m.uploadPreview = state
 	m.uploadStatus = PS5UploadStatus{
-		ModuleID:      preview.ModuleID,
-		ChangedSlots:  append([]string(nil), preview.ChangedSlots...),
-		State:         transferStateUploadReady,
-		Message:       "已检查传回内容，等待确认",
-		Operation:     "upload",
-		Host:          preview.Host,
-		HostID:        preview.HostID,
-		Name:          preview.Name,
-		Firmware:      preview.Firmware,
-		Owner:         preview.Owner,
-		OwnerName:     preview.OwnerName,
-		ChangedImages: len(preview.ChangedImages),
-		TotalImages:   preview.TotalImages,
-		FilesTotal:    preview.TotalFiles,
-		BytesTotal:    preview.TotalBytes,
-		BackupPath:    preview.BackupPath,
-		LocalSavePath: preview.PackPath,
+		ModuleID:         preview.ModuleID,
+		ChangedSlots:     append([]string(nil), preview.ChangedSlots...),
+		ChangedSaveNames: uploadSaveNames(preview),
+		State:            transferStateUploadReady,
+		Message:          "已检查传回内容，等待确认",
+		Operation:        "upload",
+		Host:             preview.Host,
+		HostID:           preview.HostID,
+		Name:             preview.Name,
+		Firmware:         preview.Firmware,
+		Owner:            preview.Owner,
+		OwnerName:        preview.OwnerName,
+		ChangedImages:    len(preview.ChangedImages),
+		TotalImages:      preview.TotalImages,
+		FilesTotal:       preview.TotalFiles,
+		BytesTotal:       preview.TotalBytes,
+		BackupPath:       preview.BackupPath,
+		LocalSavePath:    preview.PackPath,
 	}
 	m.mu.Unlock()
 	return preview, nil
@@ -259,26 +262,27 @@ func (m *ps5TransferManager) startUpload(packPath, confirmationToken string, ver
 	staleSession, staleCancel := m.clearSessionLocked()
 	m.uploadRun = run
 	m.uploadStatus = PS5UploadStatus{
-		ModuleID:        state.Preview.ModuleID,
-		ChangedSlots:    append([]string(nil), state.Preview.ChangedSlots...),
-		StartedAt:       time.Now().UnixMilli(),
-		PhaseStartedAt:  time.Now().UnixMilli(),
-		VerifyRoundTrip: run.verifyRoundTrip,
-		State:           transferStateUploadPreparing,
-		Message:         "正在准备传回内容",
-		Operation:       "upload",
-		Host:            state.Preview.Host,
-		HostID:          state.Preview.HostID,
-		Name:            state.Preview.Name,
-		Firmware:        state.Preview.Firmware,
-		Owner:           state.Preview.Owner,
-		OwnerName:       state.Preview.OwnerName,
-		ChangedImages:   len(state.Preview.ChangedImages),
-		TotalImages:     state.Preview.TotalImages,
-		FilesTotal:      state.Preview.TotalFiles,
-		BytesTotal:      state.Preview.TotalBytes,
-		BackupPath:      state.Preview.BackupPath,
-		LocalSavePath:   state.Preview.PackPath,
+		ModuleID:         state.Preview.ModuleID,
+		ChangedSlots:     append([]string(nil), state.Preview.ChangedSlots...),
+		ChangedSaveNames: uploadSaveNames(state.Preview),
+		StartedAt:        time.Now().UnixMilli(),
+		PhaseStartedAt:   time.Now().UnixMilli(),
+		VerifyRoundTrip:  run.verifyRoundTrip,
+		State:            transferStateUploadPreparing,
+		Message:          "正在准备传回内容",
+		Operation:        "upload",
+		Host:             state.Preview.Host,
+		HostID:           state.Preview.HostID,
+		Name:             state.Preview.Name,
+		Firmware:         state.Preview.Firmware,
+		Owner:            state.Preview.Owner,
+		OwnerName:        state.Preview.OwnerName,
+		ChangedImages:    len(state.Preview.ChangedImages),
+		TotalImages:      state.Preview.TotalImages,
+		FilesTotal:       state.Preview.TotalFiles,
+		BytesTotal:       state.Preview.TotalBytes,
+		BackupPath:       state.Preview.BackupPath,
+		LocalSavePath:    state.Preview.PackPath,
 	}
 	m.mu.Unlock()
 	if staleSession != nil {
@@ -732,4 +736,19 @@ func (d *Desktop) PS5UploadStatus() PS5UploadStatus {
 
 func (d *Desktop) CancelPS5Upload() PS5UploadStatus {
 	return d.ps5transfer.cancelUpload()
+}
+
+// Names come from the linked encrypted containers, not decrypted member names.
+func uploadSaveNames(preview PS5UploadPreview) []string {
+	names := make([]string, 0, len(preview.ChangedImages))
+	for _, image := range preview.ChangedImages {
+		name := image.Name
+		if image.RemotePath != "" {
+			name = ps5UploadSafeLeaf(image.RemotePath)
+		}
+		if name != "" {
+			names = append(names, name)
+		}
+	}
+	return names
 }

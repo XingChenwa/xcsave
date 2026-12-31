@@ -35,6 +35,7 @@ type SaveSource struct {
 	Progresses    []string          `json:"progresses,omitempty"`
 	Files         []string          `json:"files"`
 	Size          int64             `json:"size"`
+	FileProgress  map[string]string `json:"fileProgress,omitempty"`
 	Encodings     map[string]string `json:"encodings,omitempty"`
 }
 type saveDrafts struct {
@@ -58,8 +59,23 @@ func (s *saveDrafts) set(slot saveshare.Slot) SaveSource {
 	s.slot = slot
 	var size int64
 	encodings := make(map[string]string)
+	fileProgress := make(map[string]string)
 	for name, data := range slot.Files {
 		size += int64(len(data))
+		progress := slot.Progress
+		if len(slot.Roots) > 0 {
+			progress = ""
+			for i, root := range slot.Roots {
+				if strings.HasPrefix(name, root+"/") && i < len(slot.Progresses) {
+					progress = slot.Progresses[i]
+					break
+				}
+			}
+		}
+		progress = saveshare.WithStoryPercent(slot.TitleID, progress, data)
+		if progress != "" {
+			fileProgress[name] = progress
+		}
 		if encoding := replacementEncoding(data); encoding != "" {
 			encodings[name] = encoding
 		}
@@ -68,7 +84,7 @@ func (s *saveDrafts) set(slot saveshare.Slot) SaveSource {
 	if len(progresses) == 0 && slot.Progress != "" {
 		progresses = []string{slot.Progress}
 	}
-	return SaveSource{ExcludedSlots: slot.Excluded, Platform: slot.Platform, Slots: slot.Count(), ID: s.key, Title: slot.Title, TitleID: slot.TitleID, Progress: slot.Progress, Progresses: progresses, Files: slot.Names(), Size: size, Encodings: encodings}
+	return SaveSource{ExcludedSlots: slot.Excluded, Platform: slot.Platform, Slots: slot.Count(), ID: s.key, Title: slot.Title, TitleID: slot.TitleID, Progress: slot.Progress, Progresses: progresses, Files: slot.Names(), Size: size, Encodings: encodings, FileProgress: fileProgress}
 }
 func (s *saveDrafts) get(key string) (saveshare.Slot, error) {
 	s.mu.Lock()
@@ -132,6 +148,9 @@ func (d *Desktop) InspectSaveSource(name string, allowRaw bool) (logResult SaveS
 			n := filepath.Base(name)
 			e = saveshare.Payload(n, b)
 			slot = saveshare.Slot{Files: map[string][]byte{n: b}}
+			if e == nil {
+				inspectRawSaveProgress(name, b, &slot)
+			}
 		} else {
 			return SaveSource{}, errors.New("请用含 param.sfo 的 ZIP 或文件夹提交，单文件仅可用于本地替换")
 		}

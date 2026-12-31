@@ -15,9 +15,9 @@
 		<key>CFBundlePackageType</key>
 		<string>APPL</string>
 		<key>CFBundleShortVersionString</key>
-		<string>1.0.90-dev</string>
+		<string>1.0.91-dev</string>
 		<key>CFBundleVersion</key>
-		<string>11541</string>
+		<string>11542</string>
 		<key>LSRequiresIPhoneOS</key>
 		<true/>
 		<key>UIFileSharingEnabled</key>

@@ -676,6 +676,7 @@ function normalizePS5UploadStatus(raw: Partial<PS5UploadStatus> | null | undefin
     return {
         moduleId: raw?.moduleId ?? '',
         changedSlots: raw?.changedSlots ?? [],
+        changedSaveNames: raw?.changedSaveNames ?? [],
         startedAt: raw?.startedAt ?? 0,
         phaseStartedAt: raw?.phaseStartedAt ?? 0,
         verifyRoundTrip: Boolean(raw?.verifyRoundTrip),

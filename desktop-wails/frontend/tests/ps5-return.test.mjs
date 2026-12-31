@@ -27,8 +27,9 @@ test('background and completed transfers keep slot instructions without a previe
         const {setFixture} = await server.ssrLoadModule(hook);
         for (const state of ['upload_waiting_console','upload_complete']) {
             setFixture({loading:false,starting:false,preview:null,localError:'',
-                status:{state,moduleId:'sample',changedSlots:['memory.dat'],name:'Living Room',changedImages:1}});
+                status:{state,moduleId:'sample',changedSlots:['memory.dat'],changedSaveNames:['Encrypted-Slot-01'],name:'Living Room',changedImages:1}});
             const html = renderToStaticMarkup(h(UploadDialog,{open:true,packPath:'workspace',onClose(){}}));
+            assert.match(html,/<strong>Encrypted-Slot-01<\/strong>/);
             assert.match(html,/memory.dat/);
             assert.match(html,/自动保存/);
             assert.match(html,/加载游戏/);
@@ -52,11 +53,29 @@ test('native status normalization preserves module and slots and supports older 
     try {
         const {backend}=await server.ssrLoadModule('/src/api.ts');
         const {setFixture}=await server.ssrLoadModule(bridge);
-        setFixture({state:'upload_complete',moduleId:'sample',changedSlots:['slot-a','slot-b']});
+        setFixture({state:'upload_complete',moduleId:'sample',changedSlots:['slot-a','slot-b'],changedSaveNames:['Encrypted-Slot-01']});
         const result=await backend.ps5UploadStatus();
         assert.equal(result.moduleId,'sample');
+        assert.deepEqual(result.changedSaveNames,['Encrypted-Slot-01']);
         assert.deepEqual(result.changedSlots,['slot-a','slot-b']);
         setFixture({state:'idle'});
         assert.deepEqual((await backend.ps5UploadStatus()).changedSlots,[]);
+        assert.deepEqual((await backend.ps5UploadStatus()).changedSaveNames,[]);
     }finally{await server.close();}
+});
+
+
+test('replacement preview shows the selected source progress rather than its package summary', async () => {
+    const server=await createServer({configFile:false,server:{middlewareMode:true,hmr:false},
+        optimizeDeps:{noDiscovery:true,entries:[]},appType:'custom',esbuild:{jsx:'automatic'}});
+    try {
+        const {SaveDialog}=await server.ssrLoadModule('/src/pages/SaveCommunity.tsx');
+        const source={id:'source',title:'Game',titleId:'PPSA99999',slots:2,size:100,
+            files:['slot-a/save.dat','slot-b/save.dat'],progress:'Combined summary',
+            fileProgress:{'slot-a/save.dat':'Chapter 2','slot-b/save.dat':'Chapter 9'}};
+        const html=renderToStaticMarkup(h(SaveDialog,{flow:{mode:'local',path:'workspace',intent:'replace',
+            selection:{source,file:'slot-b/save.dat',batch:false,folder:''}},backups:[],close(){},published(){},workspace(){}}));
+        assert.match(html,/<small>游戏进度 Chapter 9<\/small>/);
+        assert.match(html,/slot-b\/save.dat/);
+    } finally {await server.close();}
 });

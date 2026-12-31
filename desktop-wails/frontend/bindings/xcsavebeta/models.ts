@@ -573,6 +573,7 @@ export interface PS5UploadPreviewItem {
 
 export interface PS5UploadStatus {
     "moduleId"?: string;
+    "changedSaveNames"?: string[] | null;
     "changedSlots"?: string[] | null;
     "startedAt": number;
     "phaseStartedAt": number;
@@ -699,6 +700,7 @@ export interface SaveSource {
     "progresses"?: string[] | null;
     "files": string[] | null;
     "size": number;
+    "fileProgress"?: { [_ in string]?: string } | null;
     "encodings"?: { [_ in string]?: string } | null;
 }
 

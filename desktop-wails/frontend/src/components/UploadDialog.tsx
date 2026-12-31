@@ -111,6 +111,7 @@ export function UploadDialog({
     const preview = upload.preview;
     const module = moduleById(status?.moduleId || preview?.moduleId);
     const changedSlots = status?.changedSlots ?? preview?.changedSlots ?? [];
+    const encryptedNames = status?.changedSaveNames?.length ? status.changedSaveNames : (preview?.changedImages || []).map(image => fileLeaf(image.remotePath || image.name));
     const autosaveChanged = module ? changedSlots.some((slotName) => slotIsAutosave(module, slotName)) : false;
     const manualChanged = module ? changedSlots.some((slotName) => !slotIsAutosave(module, slotName)) : false;
     const onlyAutosaveChanged = autosaveChanged && !manualChanged;
@@ -182,9 +183,10 @@ export function UploadDialog({
                     </div>
                 )}
 
-                {changedSlots.length > 0 && (
+                {(encryptedNames.length > 0 || changedSlots.length > 0) && (
                     <Callout tone="info" title={uiText("本次传回的存档槽")} className="upload-warning">
-                        <strong>{changedSlots.map(changedSlotLabel).join('、')}</strong>
+                        <strong>{(encryptedNames.length ? encryptedNames : changedSlots.map(changedSlotLabel)).join('、')}</strong>
+                        {encryptedNames.length > 0 && changedSlots.length > 0 && <p>{uiText('内部文件：')}{changedSlots.map(changedSlotLabel).join('、')}</p>}
                         <p>{uiText("槽位是同一游戏的不同存档进度，彼此独立。传回后在游戏「加载游戏」中选择上面的槽位，修改不会自动同步到其他槽。")}</p>
                     </Callout>
                 )}
@@ -216,12 +218,10 @@ export function UploadDialog({
                                 {preview.changedImages.map((image) => (
                                     <div className="upload-changed-row" key={image.prefix}>
                                         <div>
-                                            <strong>{image.changedSlots?.length
-                                                ? image.changedSlots.map(changedSlotLabel).join('、')
-                                                : image.name}</strong>
+                                            <strong>{fileLeaf(image.remotePath || image.name)}</strong>
                                             <small>
                                                 {image.changedSlots && image.changedSlots.length > 0
-                                                    ? image.name
+                                                    ? image.changedSlots.map(changedSlotLabel).join('、')
                                                     : uiText("内容已修改")}
                                             </small>
                                         </div>

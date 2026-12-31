@@ -2398,5 +2398,7 @@
   "下一步怎么做": "What to do next",
   "核对目标用户、游戏 Title ID 和版本。": "Check the target user, game Title ID and version.",
   "用该用户进入游戏，生成与导入文件同类型的保存：自动保存对应自动槽，手动保存对应手动槽。": "Start the game with this user and create the same save type: autosave for an autosave slot, manual save for a manual slot.",
-  "退出游戏后重新读取槽位。仍无法匹配时，保留原始备份并记录完整错误，不要改文件名强行导入。": "Exit the game and read the slots again. If matching still fails, keep the original backup and record the complete error. Do not force an import by renaming files."
+  "退出游戏后重新读取槽位。仍无法匹配时，保留原始备份并记录完整错误，不要改文件名强行导入。": "Exit the game and read the slots again. If matching still fails, keep the original backup and record the complete error. Do not force an import by renaming files.",
+  "内部文件：": "Internal files: ",
+  "未提供游戏进度": "Game progress unavailable"
 }

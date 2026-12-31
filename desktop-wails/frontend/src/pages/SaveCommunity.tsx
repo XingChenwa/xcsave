@@ -939,13 +939,14 @@ export function SaveDialog({flow, backups, close, published, workspace, connectP
                                     {batch && slotFolder && (
                                         <label>
                                             {uiText("来源槽位")}<Select label={uiText("来源槽位")} value={slotFolder} disabled={confirm || !!busy} onChange={setSlotFolder}
-                                                options={slotNames.map(n => ({value: n, label: n}))}/>
+                                                options={slotNames.map(n => ({value: n, label: n, detail: source.fileProgress?.[(source.files || []).find(f => f.startsWith(n + '/')) || ''] || uiText('未提供游戏进度')}))}/>
                                         </label>
                                     )}
                                     {!batch && (
                                         <label>
                                             {uiText("来源文件")}<Select label={uiText("来源文件")} disabled={confirm || !!busy} value={file} onChange={setFile}
-                                                options={(source.files ?? []).map(n => ({value: n, label: n, meta: source.encodings?.[n]}))}/>
+                                                options={(source.files ?? []).map(n => ({value: n, label: n, detail: source.fileProgress?.[n] || uiText('未提供游戏进度'), meta: source.encodings?.[n]}))}/>
+                                            <small>{uiText('游戏进度')} {source.fileProgress?.[file] || uiText('未提供游戏进度')}</small>
                                         </label>
                                     )}
                                 </>

@@ -303,6 +303,7 @@ export type PS5UploadPreview = {
 };
 
 export type PS5UploadStatus = {
+    changedSaveNames?: string[];
     moduleId?: string;
     changedSlots?: string[];
     startedAt?: number;
