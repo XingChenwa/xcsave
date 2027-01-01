@@ -3289,7 +3289,7 @@
   },
   {
     "path": "desktop-wails/moduletransfer.go",
-    "sha256": "efa992a8effc721ccdebe4d4b22a2e40a6af4b376e7b3c74b83608949df4205a"
+    "sha256": "9fd3a675dabcd6927096f91a922df75343999a2c906896e0e5bb9e0b6557b1f6"
   },
   {
     "path": "desktop-wails/moduleui.go",

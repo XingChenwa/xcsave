@@ -282,8 +282,15 @@ func (d *Desktop) StartChannelDownload(version, channel string) (logResult Modul
 			extension = ".exe"
 		}
 		filename := filepath.Join(root, "xcsave-"+release.Version+"-"+jobID+extension)
-		m.update("downloading", "正在选择最快的更新下载线路")
-		hash, size, e := modulehub.DownloadClientUpdate(ctx, release, filename, m.progress)
+		m.update("downloading", "正在选择更新线路并下载安装包")
+		var hash string
+		var size int64
+		var e error
+		if d.storeOverride != "" {
+			hash, size, e = modulehub.Download(ctx, release.DownloadURL, filename, modulehub.FetchOptions{AllowHTTP: strings.HasPrefix(d.updateOrigin(), "http://"), Progress: m.progress})
+		} else {
+			hash, size, e = modulehub.DownloadClientUpdate(ctx, release, filename, m.progress)
+		}
 		if e != nil {
 			return e
 		}
