@@ -327,6 +327,10 @@ export const backend = {
         return normalizeGarlicStatus(await DesktopService.SelectSaveProvider(provider));
     },
     retryMoonReceipts: () => DesktopService.RetryMoonReceipts(),
+    downloadSaveServiceResult: DesktopService.DownloadSaveServiceResult,
+    openSaveServiceResults: DesktopService.OpenSaveServiceResults,
+    saveServiceStats: DesktopService.SaveServiceStats,
+    saveServiceJobs: DesktopService.SaveServiceJobs,
     async garlicStatus(): Promise<GarlicStatus> {
         return normalizeGarlicStatus(await DesktopService.GarlicStatus() as unknown as Partial<GarlicStatus> | null);
     },

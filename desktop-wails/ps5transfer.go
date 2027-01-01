@@ -798,6 +798,7 @@ func (m *ps5TransferManager) runDownload(ctx context.Context, run *ps5TransferRu
 			return
 		}
 		m.status.DecryptPhase = progress.Phase
+		m.status.Message = serviceProgressMessage(progress)
 		m.status.DecryptFiles = progress.FilesTotal
 		m.status.DecryptFilesDone = progress.FilesDone
 		m.status.DecryptBytes = progress.UploadedBytes

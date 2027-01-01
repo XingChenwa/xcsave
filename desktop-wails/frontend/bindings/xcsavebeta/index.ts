@@ -63,6 +63,8 @@ export type {
     RawWorkspaceManifest,
     RawWorkspaceSummary,
     RawWorkspaceTitle,
+    SaveServiceJob,
+    SaveServiceStats,
     SaveSource,
     SaveTarget,
     SaveVersion,

@@ -229,6 +229,10 @@ export function DiscoverPS5(target: string): $CancellablePromise<ps5$0.Console[]
     return $Call.ByID(3090569873, target);
 }
 
+export function DownloadSaveServiceResult(id: string): $CancellablePromise<string> {
+    return $Call.ByID(1194996385, id);
+}
+
 export function DownloadSharedSave(id: string, digest: string): $CancellablePromise<$models.SaveSource> {
     return $Call.ByID(1576926924, id, digest);
 }
@@ -608,6 +612,10 @@ export function OpenSave(): $CancellablePromise<$models.OpenResult> {
     return $Call.ByID(397933249);
 }
 
+export function OpenSaveServiceResults(): $CancellablePromise<void> {
+    return $Call.ByID(1418357582);
+}
+
 export function OpenSupportAuthor(): $CancellablePromise<void> {
     return $Call.ByID(827378612);
 }
@@ -867,6 +875,14 @@ export function SaveModuleReview(id: string, version: string, rating: number, bo
 
 export function SaveReaction(id: string, kind: string, value: boolean): $CancellablePromise<void> {
     return $Call.ByID(357121990, id, kind, value);
+}
+
+export function SaveServiceJobs(): $CancellablePromise<$models.SaveServiceJob[] | null> {
+    return $Call.ByID(3632742480);
+}
+
+export function SaveServiceStats(): $CancellablePromise<$models.SaveServiceStats> {
+    return $Call.ByID(2352652451);
 }
 
 export function SaveTargets(workspaceID: string): $CancellablePromise<$models.SaveTarget[] | null> {

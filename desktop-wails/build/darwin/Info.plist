@@ -19,9 +19,9 @@
 		<key>CFBundlePackageType</key>
 		<string>APPL</string>
 		<key>CFBundleShortVersionString</key>
-		<string>1.0.92</string>
+		<string>1.0.93</string>
 		<key>CFBundleVersion</key>
-		<string>11543</string>
+		<string>11544</string>
 		<key>CFBundleURLTypes</key>
 		<array>
 			<dict>

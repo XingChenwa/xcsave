@@ -1,12 +1,12 @@
 {
 	"fixed": {
-		"file_version": "1.0.92.11543",
-		"product_version": "1.0.92.11543"
+		"file_version": "1.0.93.11544",
+		"product_version": "1.0.93.11544"
 	},
 	"info": {
 		"0409": {
-			"FileVersion": "1.0.92",
-			"ProductVersion": "1.0.92",
+			"FileVersion": "1.0.93",
+			"ProductVersion": "1.0.93",
 			"CompanyName": "xiaohaweb.com",
 			"FileDescription": "xcsave · PS5 存档编辑器（桌面端）",
 			"LegalCopyright": "(c) 2026, xiaohaweb.com",

@@ -9,7 +9,7 @@
   "singleInstanceId": "fun.xcsave",
   "dataDirectory": "%APPDATA%\\fun.xcsave\\profile",
   "releaseDirectory": "dist",
-  "version": "1.0.92",
-  "build": "11543",
+  "version": "1.0.93",
+  "build": "11544",
   "versionScheme": "<major>.<minor>.<patch>"
 }

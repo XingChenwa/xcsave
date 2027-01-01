@@ -541,6 +541,7 @@ func (m *ps5TransferManager) runUpload(ctx context.Context, run *ps5TransferRun,
 			m.updateUpload(run, func(status *PS5UploadStatus) {
 				status.State = transferStateUploadEncrypting
 				status.EncryptionPhase = progress.Phase
+				status.Message = serviceProgressMessage(progress)
 				status.EncryptionUploadedBytes = progress.UploadedBytes
 				status.EncryptionUploadTotalBytes = progress.UploadTotalBytes
 				status.EncryptionDownloadedBytes = progress.DownloadedBytes
@@ -576,6 +577,7 @@ func (m *ps5TransferManager) runUpload(ctx context.Context, run *ps5TransferRun,
 			if err := m.runVerifyUploadImage(ctx, workspacePath, stagedPath, verifyResult, image.Leaf, adapter, func(p garlicFileJobProgress) {
 				m.updateUpload(run, func(s *PS5UploadStatus) {
 					s.EncryptionPhase = p.Phase
+					s.Message = serviceProgressMessage(p)
 					s.EncryptionUploadedBytes, s.EncryptionUploadTotalBytes = p.UploadedBytes, p.UploadTotalBytes
 					s.EncryptionDownloadedBytes, s.EncryptionDownloadTotalBytes = p.DownloadedBytes, p.DownloadTotalBytes
 				})

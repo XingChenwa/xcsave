@@ -3,6 +3,7 @@ import {useEffect, useState} from 'react';
 import {useGarlicSaves} from '../hooks/useGarlicSaves';
 import {backend} from '../api';
 import {Icon} from './Icon';
+import {SaveServiceMonitor} from './SaveServiceMonitor';
 import {DecryptPreference} from './DecryptScope';
 
 /**
@@ -64,6 +65,7 @@ export function SaveServiceCard({bridged, onConnected}: {bridged: boolean; onCon
             </div>
 
             <DecryptPreference/>
+            <SaveServiceMonitor enabled={bridged} provider={moon?'moon':'garlic'} signedIn={!!service.status?.signedIn}/>
             {moon && service.status?.signedIn && (
                 <p className="settings-service-description">{uiText("传回时先预占次数，主机确认后提交回执。")}</p>
             )}

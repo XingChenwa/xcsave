@@ -689,6 +689,27 @@ export interface RawWorkspaceTitle {
     "imageCount": number;
 }
 
+export interface SaveServiceJob {
+    "id": string;
+    "operation": string;
+    "status": string;
+    "queuePosition"?: number | null;
+    "queueTotal"?: number | null;
+    "error"?: string;
+}
+
+export interface SaveServiceStats {
+    "provider": string;
+    "queued"?: number | null;
+    "running"?: number | null;
+    "workersOnline"?: number | null;
+    "freeQueued"?: number | null;
+    "priorityQueued"?: number | null;
+    "savesPerMinute"?: number | null;
+    "saveSubmissionsPerMinute"?: number | null;
+    "weeklyJobs"?: number | null;
+}
+
 export interface SaveSource {
     "excludedSlots"?: number;
     "platform"?: string;

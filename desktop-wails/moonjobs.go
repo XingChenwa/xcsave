@@ -455,6 +455,9 @@ func (c *garlicClient) moonFiles(ctx context.Context, fields map[string]string, 
 	state := garlicFileJobProgress{FilesTotal: len(inputs)}
 	emit := func(p string) {
 		state.Phase = p
+		if p != "processing" {
+			state.Message = ""
+		}
 		if progress != nil {
 			progress(state)
 		}
@@ -467,7 +470,7 @@ func (c *garlicClient) moonFiles(ctx context.Context, fields map[string]string, 
 			return e
 		}
 		emit("processing")
-		if e = c.waitGarlicFileJob(ctx, c.fileHTTPClient(), id); e != nil {
+		if e = c.waitGarlicFileJob(ctx, c.fileHTTPClient(), id, func(job SaveServiceJob) { state.Message = serviceJobMessage(job); emit("processing") }); e != nil {
 			return e
 		}
 		file := path

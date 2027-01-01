@@ -37,6 +37,7 @@ type garlicJobFile struct {
 }
 
 type garlicFileJobProgress struct {
+	Message            string
 	Phase              string
 	FilesTotal         int
 	FilesDone          int
@@ -213,7 +214,9 @@ func (c *garlicClient) runGarlicFileJobLabeled(ctx context.Context, label string
 		UploadedBytes:    total,
 		UploadTotalBytes: total,
 	})
-	if err := c.waitGarlicFileJob(ctx, client, jobID); err != nil {
+	if err := c.waitGarlicFileJob(ctx, client, jobID, func(job SaveServiceJob) {
+		report(garlicFileJobProgress{Phase: "processing", Message: serviceJobMessage(job), FilesTotal: len(inputs), FilesDone: len(inputs), UploadedBytes: total, UploadTotalBytes: total})
+	}); err != nil {
 		return err
 	}
 	report(garlicFileJobProgress{
@@ -274,6 +277,13 @@ func (c *garlicClient) uploadGarlicChunks(ctx context.Context, client *http.Clie
 	}
 	defer file.Close()
 	chunkSize := garlicUploadChunkBytes
+	if supplied, ok := created["chunk_size"]; ok {
+		n, valid := supplied.(float64)
+		if !valid || n < 1 || n > 50<<20 || n != float64(int64(n)) {
+			return "", fmt.Errorf("存档服务返回了无效的分片大小")
+		}
+		chunkSize = int64(n)
+	}
 	for index, offset := 0, int64(0); offset < input.size; index, offset = index+1, offset+chunkSize {
 		remaining := input.size - offset
 		size := chunkSize
@@ -347,7 +357,7 @@ func (c *garlicClient) uploadGarlicChunks(ctx context.Context, client *http.Clie
 	return uploadID, nil
 }
 
-func (c *garlicClient) waitGarlicFileJob(ctx context.Context, client *http.Client, jobID string) error {
+func (c *garlicClient) waitGarlicFileJob(ctx context.Context, client *http.Client, jobID string, observers ...func(SaveServiceJob)) error {
 	delay := garlicJobInitialPoll
 	for {
 		if err := waitGarlicContext(ctx, delay); err != nil {
@@ -377,6 +387,9 @@ func (c *garlicClient) waitGarlicFileJob(ctx context.Context, client *http.Clien
 		state, err := garlicJSON(data)
 		if err != nil {
 			return err
+		}
+		for _, observe := range observers {
+			observe(parseServiceJob(state))
 		}
 		jobStatus, _ := state["status"].(string)
 		switch strings.ToLower(jobStatus) {
