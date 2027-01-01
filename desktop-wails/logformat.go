@@ -30,6 +30,16 @@ var logEnglishTerms = strings.NewReplacer(
 
 func englishLogText(raw string) string {
 	raw = strings.TrimSpace(raw)
+	switch raw {
+	case "单个存档槽":
+		return "scope=slot"
+	case "单个游戏":
+		return "scope=game"
+	case "全部存档":
+		return "scope=all"
+	case "所选范围":
+		return "scope=selected"
+	}
 	if v, ok := logTranslations[raw]; ok {
 		return v
 	}

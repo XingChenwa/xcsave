@@ -25,7 +25,7 @@ test('background and completed transfers keep slot instructions without a previe
     try {
         const {UploadDialog} = await server.ssrLoadModule('/src/components/UploadDialog.tsx');
         const {setFixture} = await server.ssrLoadModule(hook);
-        for (const state of ['upload_waiting_console','upload_complete']) {
+        for (const state of ['upload_waiting_console','upload_waiting_receipts','upload_complete']) {
             setFixture({loading:false,starting:false,preview:null,localError:'',
                 status:{state,moduleId:'sample',changedSlots:['memory.dat'],changedSaveNames:['Encrypted-Slot-01'],name:'Living Room',changedImages:1}});
             const html = renderToStaticMarkup(h(UploadDialog,{open:true,packPath:'workspace',onClose(){}}));
@@ -34,9 +34,11 @@ test('background and completed transfers keep slot instructions without a previe
             assert.match(html,/自动保存/);
             assert.match(html,/加载游戏/);
             assert.match(html,/Living Room/);
-            if (state === 'upload_complete') assert.match(html,/请加载自动保存槽查看/);
+            if (state === 'upload_complete') {assert.match(html,/请加载自动保存槽查看/);assert.match(html,/upload-success-hero/);} else assert.doesNotMatch(html,/upload-success-hero/);
             assert.doesNotMatch(html,/确认并开始传回/);
         }
+        setFixture({loading:false,preview:null,localError:'',status:{state:'upload_complete',message:'存档已成功传回 PS5（SaveNexus(CN) 回执待确认，请在存档服务中重试）'}});
+        assert.match(renderToStaticMarkup(h(UploadDialog,{open:true,packPath:'workspace',onClose(){}})),/回执待确认/);
         setFixture({loading:false,preview:null,localError:'',status:{state:'upload_complete',changedSlots:['custom-slot']}});
         assert.match(renderToStaticMarkup(h(UploadDialog,{open:true,packPath:'workspace',onClose(){}})),/custom-slot/);
     } finally {await server.close();}

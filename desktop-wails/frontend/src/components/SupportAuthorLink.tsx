@@ -34,7 +34,7 @@ function ProjectOpenSource({bridged = true}: {bridged?: boolean}) {
 }
 
 /** Shown only after the console confirms a successful return. */
-export function UploadSuccessSupport() {
+export function UploadSuccessSupport({compact=false}: {compact?:boolean}) {
     const [error, setError] = useState('');
     async function openSite(event: {preventDefault: () => void}) {
         event.preventDefault();
@@ -45,6 +45,11 @@ export function UploadSuccessSupport() {
             setError(cleanError(cause));
         }
     }
+    if(compact)return <aside className="upload-success-support is-compact" aria-label={uiText('支持这个项目')}>
+        <div><strong><Icon name="heart" size={16}/>{uiText('让下一次冒险，也一样顺利。')}</strong><small>{uiText('xcsave · 开源免费')}</small></div>
+        <nav><a href={supportWebsite} target="_blank" rel="noopener noreferrer" onClick={event=>void openSite(event)}>{uiText('支持项目')}<Icon name="external" size={12}/></a><a href={projectRepository} target="_blank" rel="noopener noreferrer" onClick={event=>{event.preventDefault();void backend.openHTTPS(projectRepository).catch(e=>setError(cleanError(e)));}}>GitHub<Icon name="external" size={12}/></a></nav>
+        {error&&<p className="upload-support-error" role="alert">{error}</p>}
+    </aside>;
     return <aside className="upload-success-support" aria-label={uiText("支持这个项目")}>
         <strong><Icon name="heart" size={17}/>{uiText("支持这个项目")}</strong>
         <p>{uiText("如果 xcsave 帮到了你，欢迎支持这个免费开源项目。你的支持会帮助我们持续更新内容与修改器。")}</p>

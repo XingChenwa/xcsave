@@ -82,3 +82,11 @@ func TestServiceFailureCategoryIncludesSanitizedReason(t *testing.T) {
 		t.Fatal("service export leaked private task ID")
 	}
 }
+
+func TestLogScopeValuesAreIndependentOfInterfaceTranslations(t *testing.T) {
+	for raw, want := range map[string]string{"单个存档槽": "scope=slot", "单个游戏": "scope=game", "全部存档": "scope=all"} {
+		if got := englishLogText(raw); got != want {
+			t.Fatalf("scope changed with UI translation: %q != %q", got, want)
+		}
+	}
+}

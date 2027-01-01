@@ -2161,7 +2161,7 @@
   },
   {
     "path": "desktop-wails/frontend/src/components/SupportAuthorLink.tsx",
-    "sha256": "60caf63c14836eb7152bb310d3866808a9e568a6b2041daf8fac510debc1f4d1"
+    "sha256": "93cd99f2cbf2b3e74e2607e553dc86c7879ea12326e91ebb3a93010739c68818"
   },
   {
     "path": "desktop-wails/frontend/src/components/Toast.tsx",
@@ -2173,7 +2173,7 @@
   },
   {
     "path": "desktop-wails/frontend/src/components/UploadDialog.tsx",
-    "sha256": "806947aa766442a99b285f572cd872923b33a78d33604660199d857d28548333"
+    "sha256": "6011f14eb245b0857330bb0f1fa2c38fb4bbbb5d879f0abd98f1f7867b16ee24"
   },
   {
     "path": "desktop-wails/frontend/src/components/ViewContent.tsx",
@@ -2264,6 +2264,10 @@
     "sha256": "b347704f7bf2bb79d46e87ee3eb5d0d9f9a92f49a568cb309f73db66d564bfac"
   },
   {
+    "path": "desktop-wails/frontend/src/components/upload-success.css",
+    "sha256": "3822b2763a82f31c4499b72069146f54b5fa949557661c930ad8972af84ed49c"
+  },
+  {
     "path": "desktop-wails/frontend/src/desktop-controls.css",
     "sha256": "4629d2924b44ca670408ecc8910f8e1445b9923e4be0aafb9b2ed64902c6a33b"
   },
@@ -2273,7 +2277,7 @@
   },
   {
     "path": "desktop-wails/frontend/src/en.json",
-    "sha256": "17a08279ab83da908f000ceec2ad66fdf3c9c302dbf383612d86ed44d84ebdf1"
+    "sha256": "afca061318f49de87ec7cca69a72d10fd8f436e3360d9c6085f234a8b2016b05"
   },
   {
     "path": "desktop-wails/frontend/src/features/desktop/AgreementGate.tsx",
@@ -2977,7 +2981,7 @@
   },
   {
     "path": "desktop-wails/frontend/tests/ps5-return.test.mjs",
-    "sha256": "dd545e442fcc1a969d2e35f61fe19dc0d9e72e44b01b69b62830c77192f0f15a"
+    "sha256": "6d9334a2b74d30ffd22df62a5df1bfc1fe2810d8b034db09e26756297cc92c50"
   },
   {
     "path": "desktop-wails/frontend/tests/ps5-workflow.test.mjs",
@@ -3193,11 +3197,11 @@
   },
   {
     "path": "desktop-wails/logfilter_test.go",
-    "sha256": "8fd1d53e685daaf84b2af42963ca778f983a76e03a6173528e227d4ccab954c0"
+    "sha256": "48ebe7c2dafa65c47277d7a3cb80b988a766185dfe8a6c4d4753712e3010930a"
   },
   {
     "path": "desktop-wails/logformat.go",
-    "sha256": "309c24156479cea4250fb9a4cb423b54c1e4d2592af7fd835e5dd712d083b2fd"
+    "sha256": "78797c5e99fb4ab3cbb71474037e1fad21f80630e52aa54797ee74b1baea533c"
   },
   {
     "path": "desktop-wails/loginreceiver.go",

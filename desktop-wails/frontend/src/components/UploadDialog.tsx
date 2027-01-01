@@ -1,3 +1,4 @@
+import './upload-success.css';
 import {uiText} from '../i18n';
 import {LocalNetworkAccess, isLANConnectionError} from '../features/desktop/LocalNetworkAccess';
 import {copyText} from '../lib/clipboard';
@@ -59,12 +60,14 @@ export function UploadDialog({
     const rawState = status?.state || '';
     const state = rawState === 'upload_ready' ? '' : rawState;
     const active = activeStates.has(rawState);
-    const title = upload.loading
+    const title = rawState==='upload_complete'?uiText('传回结果'):upload.loading
         ? uiText("检查传回内容")
         : (titles[rawState] || (upload.preview ? uiText("确认传回 PS5") : uiText("传回 PS5")));
     const displayError = upload.localError || status?.error || '';
     const diagnosticId = /（诊断编号 ([a-zA-Z0-9]{10})）/.exec(displayError)?.[1];
     const [copyMessage, setCopyMessage] = useState('');
+    const [successCopy,setSuccessCopy]=useState('');
+    useEffect(()=>{setSuccessCopy('');},[open,packPath]);
     const [manualReport, setManualReport] = useState('');
     useEffect(() => {
         setCopyMessage('');
@@ -148,14 +151,14 @@ export function UploadDialog({
     return (
         <div className="pairing-overlay" role="presentation">
             <section
-                className="pairing-dialog upload-dialog"
+                className={`pairing-dialog upload-dialog${rawState==='upload_complete'?' is-complete':''}`}
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="upload-dialog-title"
             >
                 <header className="pairing-dialog-head">
                     <span className="pairing-dialog-mark">
-                        <Icon name="upload" size={24}/>
+                        <Icon name={rawState==='upload_complete'?'check':'upload'} size={24}/>
                     </span>
                     <div className="pairing-dialog-title">
                         <h2 id="upload-dialog-title">{title}</h2>
@@ -167,7 +170,7 @@ export function UploadDialog({
                     )}
                 </header>
 
-                {(preview || status) && (
+                {rawState!=='upload_complete'&&(preview || status) && (
                     <div className="pairing-console">
                         <span className="pairing-console-icon" aria-hidden="true">
                             <Icon name="console" size={20}/>
@@ -183,7 +186,7 @@ export function UploadDialog({
                     </div>
                 )}
 
-                {(encryptedNames.length > 0 || changedSlots.length > 0) && (
+                {rawState!=='upload_complete'&&(encryptedNames.length > 0 || changedSlots.length > 0) && (
                     <Callout tone="info" title={uiText("本次传回的存档槽")} className="upload-warning">
                         <strong>{(encryptedNames.length ? encryptedNames : changedSlots.map(changedSlotLabel)).join('、')}</strong>
                         {encryptedNames.length > 0 && changedSlots.length > 0 && <p>{uiText('内部文件：')}{changedSlots.map(changedSlotLabel).join('、')}</p>}
@@ -372,30 +375,35 @@ export function UploadDialog({
                 )}
 
                 {rawState === 'upload_complete' && (
-                    <div className="pairing-result" role="status">
-                        <span className="pairing-result-icon is-success">
-                            <Icon name="check" size={28}/>
-                        </span>
-                        <h3>{uiText("存档已传回 PS5")}</h3>
-                        <p>{status?.message || uiText('PS5 已确认接收本次传回的存档。')}</p>
-                        <UploadSuccessSupport/>
-                        <p className="transfer-empty">
-                            {status?.changedImages ?? preview?.changedImages.length ?? 0} {uiText("个修改镜像已重新加密并传回；其余镜像按原样传回。")}</p>
-                        <Callout tone="info" title={uiText("请在游戏内验证存档")} className="upload-warning">
-                            {uiText("此状态表示传输流程已完成，尚未验证游戏能否读取。\n                            启动游戏后进入「加载游戏」，明确选择本次修改的槽位；不要只点「继续游戏」，它可能进入另一份存档。\n                            如果没有显示存档或无法读取，请先恢复原始备份，核对游戏版本、槽位类型和文件格式，再检查云存档同步情况。")}</Callout>
-                        {onlyAutosaveChanged && (
-                            <Callout tone="info" title={uiText("请加载自动保存槽查看")} className="upload-warning">
-                                {uiText("本次只修改了自动保存槽（")} {autosaveLabel}{uiText("）。若进入游戏后仍看到旧数值，请确认：\n                                传回前已在 PS5 删除旧存档，并且加载的是该自动保存槽，而不是其他存档槽。")}</Callout>
-                        )}
-                        {autosaveChanged && manualChanged && (
-                            <Callout tone="info" title={uiText("按槽位分别查看修改")} className="upload-warning">
-                                {uiText("本次同时修改了自动保存槽（")} {autosaveLabel}{uiText("）与手动存档槽（")} {manualLabel}{uiText("）；请在 PS5 上分别加载对应存档查看。")}</Callout>
-                        )}
-                        {backupPath && (
-                            <p className="upload-backup-path upload-result-path" title={backupPath}>
-                                {uiText("原始备份仍保留在本地：")} {backupPath}
-                            </p>
-                        )}
+                    <div className="upload-success" role="status">
+                        <div className="upload-success-hero">
+                            <div className="upload-success-emblem"><span/><Icon name="check" size={34}/></div>
+                            <span className="upload-success-eyebrow">{uiText('传输完成 · 主机已确认')}</span>
+                            <h3>{uiText('存档已传回 PS5')}</h3>
+                            <p>{uiText('下一次冒险，接着你的新进度。')}</p>
+                        </div>
+                        <section className="upload-success-receipt" aria-label={uiText('传回明细')}>
+                            <div className="upload-success-destination"><span className="upload-success-console-icon"><Icon name="console" size={23}/></span><div><strong>{consoleName}</strong><small>{status?.ownerName||preview?.ownerName||uiText('所选 PS5 用户')}</small></div><span className="upload-success-confirmed"><i/>{uiText('已确认接收')}</span></div>
+                            <div className="upload-success-saves"><div className="upload-success-section-label"><span>{uiText('本次修改的存档')}</span>{(encryptedNames.length||changedSlots.length)>0&&<span>{encryptedNames.length||changedSlots.length}</span>}</div>
+                                {(encryptedNames.length?encryptedNames:changedSlots.map(changedSlotLabel)).map((name,index)=><div className="upload-success-save" key={index+name}><Icon name="file" size={16}/><strong>{name}</strong><Icon name="check" size={15}/></div>)}
+                                {!encryptedNames.length&&!changedSlots.length&&<p>{uiText('PS5 已确认接收本次传回的存档。')}</p>}
+                            </div>
+                            {(!!status?.filesTotal||!!status?.bytesTotal||!!backupPath)&&<div className="upload-success-metrics">
+                                {!!status?.filesTotal&&<div><small>{uiText('传回文件')}</small><strong>{status.filesTotal}<span>{uiText('个')}</span></strong></div>}
+                                {!!status?.bytesTotal&&<div><small>{uiText('传输大小')}</small><strong>{prettySize(status.bytesTotal)}</strong></div>}
+                                {!!backupPath&&<div><small>{uiText('原始备份')}</small><strong className="upload-success-backup-state"><Icon name="shield" size={14}/>{uiText('已保留')}</strong></div>}
+                            </div>}
+                        </section>
+                        <div className="upload-success-next"><span><Icon name="gamepad" size={22}/></span><div><strong>{uiText('接下来，回到游戏')}</strong><p>{uiText('打开「加载游戏」，选择本次传回的存档槽。')}</p><small>{uiText('请在游戏内确认存档能够正常读取。')}</small></div></div>
+                        {onlyAutosaveChanged&&<p className="upload-success-slot-note"><Icon name="info" size={15}/><span><strong>{uiText('请加载自动保存槽查看')}</strong> · {autosaveLabel}</span></p>}
+                        {autosaveChanged&&manualChanged&&<p className="upload-success-slot-note"><Icon name="info" size={15}/><span>{uiText('按槽位分别查看修改')} · {autosaveLabel} · {manualLabel}</span></p>}
+                        {status?.message&&status.message!=='存档已成功传回 PS5'&&status.message!=='PS5 已确认接收本次传回的存档。'&&<p className="upload-success-followup"><Icon name="info" size={15}/>{status.message}</p>}
+                        {(changedSlots.length>0||!!backupPath)&&<details className="upload-success-details"><summary>{uiText('存档与备份详情')}<Icon name="chevron-down" size={14}/></summary>
+                            {changedSlots.length>0&&<p>{uiText('内部文件：')}{changedSlots.map(changedSlotLabel).join('、')}</p>}
+                            {backupPath&&<p>{uiText('原始备份仍保留在本地：')}<code>{backupPath}</code></p>}
+                            <p>{uiText('若存档未显示或无法读取，请保留原备份，核对游戏版本、槽位类型和文件格式，并检查云存档同步。')}</p>
+                        </details>}
+                        <UploadSuccessSupport compact/>
                     </div>
                 )}
 
@@ -470,10 +478,11 @@ export function UploadDialog({
                                 {uiText("关闭")}</button>
                         </>
                     )}
-                    {rawState === 'upload_complete' && (
-                        <button type="button" className="btn primary" onClick={onClose}>
-                            {uiText("完成")}</button>
-                    )}
+                    {rawState === 'upload_complete' && (<>
+                        {successCopy&&<span className="upload-success-copy-note" role="status">{successCopy}</span>}
+                        <button type="button" className="btn" onClick={()=>void copyText(['xcsave · '+uiText('存档已传回 PS5'),...encryptedNames,uiText('请在游戏内确认存档能够正常读取。')].join('\n')).then(()=>setSuccessCopy(uiText('传回摘要已复制'))).catch(e=>setSuccessCopy(cleanError(e)))}><Icon name="copy" size={15}/>{uiText('复制传回摘要')}</button>
+                        <button type="button" className="btn primary upload-success-done" onClick={onClose}>{uiText('完成')}<Icon name="check" size={16}/></button>
+                    </>)}
                 </div>
             </section>
         </div>
