@@ -272,7 +272,6 @@ func (d *Desktop) StartChannelDownload(version, channel string) (logResult Modul
 		return ModuleTransferStatus{}, fmt.Errorf("更新版本已变化，请重新检查")
 	}
 	release := *update.Release
-	base := d.updateOrigin()
 	return d.beginModuleTransfer("app", "", release, func(ctx context.Context, jobID string, m *moduleTransferManager) error {
 		root := filepath.Join(accountDataDir(), "updates")
 		if e := os.MkdirAll(root, 0700); e != nil {
@@ -283,7 +282,8 @@ func (d *Desktop) StartChannelDownload(version, channel string) (logResult Modul
 			extension = ".exe"
 		}
 		filename := filepath.Join(root, "xcsave-"+release.Version+"-"+jobID+extension)
-		hash, size, e := modulehub.Download(ctx, release.DownloadURL, filename, modulehub.FetchOptions{AllowHTTP: strings.HasPrefix(base, "http://"), Progress: m.progress})
+		m.update("downloading", "正在选择最快的更新下载线路")
+		hash, size, e := modulehub.DownloadClientUpdate(ctx, release, filename, m.progress)
 		if e != nil {
 			return e
 		}

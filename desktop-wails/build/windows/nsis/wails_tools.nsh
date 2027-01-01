@@ -14,7 +14,7 @@
     !define INFO_PRODUCTNAME "xcsave"
 !endif
 !ifndef INFO_PRODUCTVERSION
-    !define INFO_PRODUCTVERSION "1.0.91"
+    !define INFO_PRODUCTVERSION "1.0.92"
 !endif
 !ifndef INFO_COPYRIGHT
     !define INFO_COPYRIGHT "(c) 2026, xiaohaweb.com"

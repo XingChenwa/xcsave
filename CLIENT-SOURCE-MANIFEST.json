@@ -21,7 +21,7 @@
   },
   {
     "path": "AGENTS.md",
-    "sha256": "37cc6c9ff59af5ebd4f013445dc75239039730a2b44d2925b6a91dacbc660593"
+    "sha256": "a1ac7b77b3d72ba8feeb4a8576e873382ffde1596634c3bb9a84a1fd71b2d639"
   },
   {
     "path": "LICENSE",
@@ -157,7 +157,7 @@
   },
   {
     "path": "desktop-wails/beta/channel.json",
-    "sha256": "fa69091208eac7f91bd99a94b8803536f9bf67610b8a258456d53eae3c05e967"
+    "sha256": "d65d7a5f9c2f2bc62be74d8dd1580e5096cb943b22a3445d516fb28e80482a6e"
   },
   {
     "path": "desktop-wails/build/Taskfile.yml",
@@ -317,7 +317,7 @@
   },
   {
     "path": "desktop-wails/build/config.yml",
-    "sha256": "4ca1df09bd0c1b8595743485b941d9847ee6e752b8fa107815a3045da36d00e4"
+    "sha256": "c4b866a396b221f0198b1ab806d58487d37acb1a4c590128991561a28bb9465e"
   },
   {
     "path": "desktop-wails/build/darwin/Assets.car",
@@ -325,11 +325,11 @@
   },
   {
     "path": "desktop-wails/build/darwin/Info.dev.plist",
-    "sha256": "2d0d9f9e1ef76933a2b3e86fe2f7fefe276e9d06f1aa1a460bf0d29bf43ff625"
+    "sha256": "ad6c4d68aad5e833c55c4a7042d676c4af174b7fc88d16b48a8dacc853474aeb"
   },
   {
     "path": "desktop-wails/build/darwin/Info.plist",
-    "sha256": "2d0d9f9e1ef76933a2b3e86fe2f7fefe276e9d06f1aa1a460bf0d29bf43ff625"
+    "sha256": "ad6c4d68aad5e833c55c4a7042d676c4af174b7fc88d16b48a8dacc853474aeb"
   },
   {
     "path": "desktop-wails/build/darwin/Taskfile.yml",
@@ -369,11 +369,11 @@
   },
   {
     "path": "desktop-wails/build/ios/Info.dev.plist",
-    "sha256": "8908a5aabd39e1b5af6b725f6a7f9840d2e51508001435107cef053fbdc6faba"
+    "sha256": "f0731ef2057fa1b73f77551ca1ebd5c201d274db04f74553a1f47dd500623e12"
   },
   {
     "path": "desktop-wails/build/ios/Info.plist",
-    "sha256": "ef38c30d3b3eb406a5c9df0b58036183df10453c85cac291e79023edfde32934"
+    "sha256": "ae6fa9c8c28311248bdca4332a0a5d7ac881b31bf27bdd62066e53ad4c1887c6"
   },
   {
     "path": "desktop-wails/build/ios/LaunchScreen.storyboard",
@@ -521,7 +521,7 @@
   },
   {
     "path": "desktop-wails/build/linux/nfpm/nfpm.yaml",
-    "sha256": "19004d6607b63f1200c87667a55bba7560f3916a51b13cb33113a6938e0d80bb"
+    "sha256": "88fc08809f6e3e810c2650fd7afd5b55e179d875e958e6ff59ec14770616811d"
   },
   {
     "path": "desktop-wails/build/linux/nfpm/scripts/postinstall.sh",
@@ -549,15 +549,15 @@
   },
   {
     "path": "desktop-wails/build/windows/info.json",
-    "sha256": "fded4ccf21a054365c36a132f0933171b3bcee8df2be6e78388f06db5600e1ae"
+    "sha256": "c05bf75fc7efa268251deb3f21457efd807f453490a69f4faefc8aa9ea447299"
   },
   {
     "path": "desktop-wails/build/windows/msix/app_manifest.xml",
-    "sha256": "25e178d5dff8e1b92eb508f15d239dc4c7b09496ffdc930aa0241009f06252bd"
+    "sha256": "47c69cc17a3814089e513ad1f1fba8a19c6c0b55ab64246470f3dfeab6ce940f"
   },
   {
     "path": "desktop-wails/build/windows/msix/template.xml",
-    "sha256": "bd9daac7b55da0f214cb36913b55d1b44f60013f8709cf9e984a3f509a5c493a"
+    "sha256": "d5059f661fb07615fcd3c643b7bd4006c86efb4e84ee5582a6479321ea2cd5ac"
   },
   {
     "path": "desktop-wails/build/windows/nsis/header.bmp",
@@ -565,11 +565,11 @@
   },
   {
     "path": "desktop-wails/build/windows/nsis/project.nsi",
-    "sha256": "5ae642b915f5022a6cb8d62452af1a31fb92a8b147c37a88d1ea32b17ed55896"
+    "sha256": "e03bace015a1b508e42c3653f200f6530498b476d945e3b6851ad91f6a4be4bb"
   },
   {
     "path": "desktop-wails/build/windows/nsis/wails_tools.nsh",
-    "sha256": "ced66651f62daaa05c619966e0fc4f6219b4e956ecc854a6caed7f392900da32"
+    "sha256": "0fbcfaca2b75ea1f9823e930711b834d3662f7320d5c60ac5449865f420504ae"
   },
   {
     "path": "desktop-wails/build/windows/nsis/wizard.bmp",
@@ -577,7 +577,7 @@
   },
   {
     "path": "desktop-wails/build/windows/wails.exe.manifest",
-    "sha256": "ae14b0a858a45fb8e5191d619d6d43e3ff3a365a957d7b0af174176a40f56feb"
+    "sha256": "963bd51a6e21a1cd93d1d291e4d5d2a932bf5734112b734a5eebaceaa688d609"
   },
   {
     "path": "desktop-wails/bundledmodules.go",
@@ -3289,7 +3289,7 @@
   },
   {
     "path": "desktop-wails/moduletransfer.go",
-    "sha256": "c3b46d92a49bab3385f39dfc976314d29e5dd80bad847dc231df13f1296514c0"
+    "sha256": "efa992a8effc721ccdebe4d4b22a2e40a6af4b376e7b3c74b83608949df4205a"
   },
   {
     "path": "desktop-wails/moduleui.go",
@@ -3889,7 +3889,7 @@
   },
   {
     "path": "desktop-wails/version.go",
-    "sha256": "bb8a4dacf8f272338c754d00df0e02245c408488de2b5d348a4d44063ee9dbf7"
+    "sha256": "f2d5ef79c9d32e0cedad1aa984f9de6c21ecade72c9ca4970c0de028b9f1ab06"
   },
   {
     "path": "desktop-wails/vodka-runtime/payload.zip",
@@ -4886,6 +4886,14 @@
   {
     "path": "modulehub/archive_test.go",
     "sha256": "15477ac1dcb0ab663d4ef4094e68ce8d697083a9cd14d4a9a324612ad5b4c967"
+  },
+  {
+    "path": "modulehub/client_update_download.go",
+    "sha256": "c7e3e451a8b9e1def93b806fcc065e0bd62048c223b3b7ad8bb4d95bad72011c"
+  },
+  {
+    "path": "modulehub/client_update_download_test.go",
+    "sha256": "60d5003942a34b68f684d1eaa570e8e3dede3a0258ed4f5ad36a9b2693c6c3ea"
   },
   {
     "path": "modulehub/download.go",
