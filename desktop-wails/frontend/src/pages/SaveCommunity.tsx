@@ -456,7 +456,10 @@ export function SaveCommunity({
     );
 }
 
+export type ReplacementSummary = {sourceTitle:string;sourceFile:string;progress:string;targetFile:string;accountSuffix:string};
+
 type FlowProps = {
+    onReplacementReady?: (summary:ReplacementSummary)=>void;
  targetDir?: string;
  targetTitleId?: string;
     flow: SaveFlow;
@@ -476,7 +479,7 @@ function backupChoice(b: PS5Backup) {
     };
 }
 
-export function SaveDialog({flow, backups, close, published, workspace, connectPS5, onPC, targetDir, targetTitleId}: FlowProps) {
+export function SaveDialog({flow, backups, close, published, workspace, connectPS5, onPC, targetDir, targetTitleId, onReplacementReady}: FlowProps) {
     const publish = flow.mode === 'publish';
     const community = flow.mode === 'use';
     const pc = community && (flow.intent === 'pc' || flow.item.titleId === 'GTA6');
@@ -792,7 +795,7 @@ export function SaveDialog({flow, backups, close, published, workspace, connectP
                     <footer>
                         {!targetDir&&<button className="btn" onClick={close}>
                             {uiText("完成")}</button>}
-                        <button className="btn primary" onClick={() => workspace(dir)}>
+                        <button className="btn primary" onClick={() => {onReplacementReady?.({sourceTitle:source?.title||source?.titleId||'',sourceFile:batch?uiText('匹配的存档文件'):file,progress:source?.fileProgress?.[file]||source?.progress||'',targetFile:batch?uiText('匹配的存档文件'):dest?.file||'',accountSuffix:psnAccount.trim().slice(-4)});workspace(dir);}}>
                             {uiText(targetDir?"继续引导":"打开工作区")}</button>
                         {!targetDir&&<button className="btn primary" onClick={() => {modal.current?.close(); setReturnOpen(true);}}>
                             {uiText("传回目标 PS5")}</button>}
