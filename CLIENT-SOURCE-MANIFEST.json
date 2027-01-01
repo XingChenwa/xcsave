@@ -3021,7 +3021,7 @@
   },
   {
     "path": "desktop-wails/garlicdecrypt.go",
-    "sha256": "f6ca8fe2f80af551a0eaf936114dd8b1930056f72a9efd1db13b5f366682b4a8"
+    "sha256": "f7a754cfee6dccf663e7f4bf8f12acdc3c78be068c8e7b811b065b555ebb819c"
   },
   {
     "path": "desktop-wails/garlicdecrypt_test.go",
@@ -3337,7 +3337,7 @@
   },
   {
     "path": "desktop-wails/moonjobs.go",
-    "sha256": "ee6b744383396db58a9ed855097cc89e5dd9ab000fb39a2e9c6cc579e581ab48"
+    "sha256": "35cdb6d0d2cf336e6fb3c5f0e2a8a79bcf132d8cf81829e43443eba5b259a362"
   },
   {
     "path": "desktop-wails/moonsession.go",

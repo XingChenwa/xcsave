@@ -207,13 +207,13 @@ func (c *garlicClient) runGarlicFileJobLabeled(ctx context.Context, label string
 	if !garlicJobIDPattern.MatchString(jobID) {
 		return fmt.Errorf("存档服务返回了无效的任务信息")
 	}
-	submitted := parseServiceJob(created)
-	submitted.ID = jobID
-	submitted.Operation = fields["operation"]
-	if submitted.Status == "" {
-		submitted.Status = "submitted"
+	acceptedJob := parseServiceJob(created)
+	acceptedJob.ID = jobID
+	acceptedJob.Operation = fields["operation"]
+	if acceptedJob.Status == "" {
+		acceptedJob.Status = "submitted"
 	}
-	c.rememberServiceJob(submitted)
+	c.rememberServiceJob(acceptedJob)
 	report(garlicFileJobProgress{
 		Phase:            "processing",
 		FilesTotal:       len(inputs),
