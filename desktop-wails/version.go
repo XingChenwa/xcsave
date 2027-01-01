@@ -15,8 +15,8 @@ const (
 
 // Synced from beta/channel.json by scripts/client-version.mjs.
 var (
-	betaVersion = "1.0.94"
-	betaBuild   = "11545"
+	betaVersion = "1.0.95"
+	betaBuild   = "11546"
 	betaCommit  = "local"
 )
 

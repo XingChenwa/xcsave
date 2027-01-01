@@ -26,7 +26,7 @@ onMounted(() => props.model.mount({support: support.value!, avatar: avatar.value
         </button>
         <div class="side-main">
             <div class="side-section-label">{{ themeText('nav.workspace', language, uiText('工作区')) }}</div>
-            <RailGroup :model="model" :items="pcSavesEnabled ? ['workbench','library','saves','pc','community','devices'] : ['workbench','library','saves','community','devices']"
+            <RailGroup :model="model" :items="pcSavesEnabled ? ['workbench','library','saves','pc','community','guided-save','devices'] : ['workbench','library','saves','community','guided-save','devices']"
                        :aria-label="themeText('nav.workspace', language, uiText('工作区'))" />
             <div class="side-divider" aria-hidden="true" />
             <div class="side-section-label">{{ themeText('nav.resources', language, uiText('资源')) }}</div>

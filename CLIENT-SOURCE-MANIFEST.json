@@ -33,11 +33,11 @@
   },
   {
     "path": "README.md",
-    "sha256": "d6dbd5d98b8c52372d9101a822649c863a6dd355f76cf2e6db78b1e85f356d3d"
+    "sha256": "f7277fb690fea3602dc727f8acb2b3d2e10f49c6ad9af7a689bc8c6806444da4"
   },
   {
     "path": "README.zh-CN.md",
-    "sha256": "11affd56b8bacbf96d650d068bc69f1c0a45c44048e47216d56ee3d6a1cabf96"
+    "sha256": "7ff7431d052e5482a0d524a543b6395557630f2eb7042d28bb36704983508d87"
   },
   {
     "path": "desktop-wails/.gitignore",
@@ -165,7 +165,7 @@
   },
   {
     "path": "desktop-wails/beta/channel.json",
-    "sha256": "33eb8f19e71f4b45769d639ee3e475ac8e51229696bc9abb73bdb45a7f10dc35"
+    "sha256": "65d86468059b9ae4b0611d6bfba7686f9d3f2e8af3699034b7e0de7f4b2c21ae"
   },
   {
     "path": "desktop-wails/build/Taskfile.yml",
@@ -325,7 +325,7 @@
   },
   {
     "path": "desktop-wails/build/config.yml",
-    "sha256": "92736ed63784dbd12f10bafdebec02d662b3f17231d88da284896900d7d47d69"
+    "sha256": "f25a5f8162af7e030d0b3d5b71fffd1679f38c9e902a0e3b3255c33ab4e037aa"
   },
   {
     "path": "desktop-wails/build/darwin/Assets.car",
@@ -333,11 +333,11 @@
   },
   {
     "path": "desktop-wails/build/darwin/Info.dev.plist",
-    "sha256": "bac22cf35d0c8762c1157122f0b1754ae89d1dfed2e010fd3769dc3408530936"
+    "sha256": "cdb66bd84127143a63276a601e99f35e9dde371be74a613685e1cdbcfd159314"
   },
   {
     "path": "desktop-wails/build/darwin/Info.plist",
-    "sha256": "bac22cf35d0c8762c1157122f0b1754ae89d1dfed2e010fd3769dc3408530936"
+    "sha256": "cdb66bd84127143a63276a601e99f35e9dde371be74a613685e1cdbcfd159314"
   },
   {
     "path": "desktop-wails/build/darwin/Taskfile.yml",
@@ -377,11 +377,11 @@
   },
   {
     "path": "desktop-wails/build/ios/Info.dev.plist",
-    "sha256": "8da1ddf8594a90c194263821497010388bb2518f4937caedaca20bb10a748e32"
+    "sha256": "908f0dc71f1106722c59168924b8d4e3b8cd08d31eb1402e13ddcd37434e3cc4"
   },
   {
     "path": "desktop-wails/build/ios/Info.plist",
-    "sha256": "5f9d7eeabf4051db40e12e574b27c5ef67e676e05de9e1a09bc706d510dac483"
+    "sha256": "35ddd262160db6cd095d97ddf46ac82fc5f478546f19cb4d964deebec76faba0"
   },
   {
     "path": "desktop-wails/build/ios/LaunchScreen.storyboard",
@@ -529,7 +529,7 @@
   },
   {
     "path": "desktop-wails/build/linux/nfpm/nfpm.yaml",
-    "sha256": "2b8fbfbfeaf1f9fd72edc5cc38b0afd6ef5b564a9938ac352c40d7cf4afa9572"
+    "sha256": "9869b530bdfc32bba17ba7d8ab5a5565974a57eaf5c46a488fde738388e4d167"
   },
   {
     "path": "desktop-wails/build/linux/nfpm/scripts/postinstall.sh",
@@ -557,15 +557,15 @@
   },
   {
     "path": "desktop-wails/build/windows/info.json",
-    "sha256": "2955ace6c5d8ec113159470d8d8f57d24af82374afe9f88a51b43f5e883636dd"
+    "sha256": "efadd5ac52723f993996f2b8b781e7e60e7547708ca4d86e1c913bde3eea9bfd"
   },
   {
     "path": "desktop-wails/build/windows/msix/app_manifest.xml",
-    "sha256": "f34bc8ab6b1d3819c4ed427aadb2464a3f9508d6fe5fe593f687d8f69b9f2446"
+    "sha256": "5839027ed8d66e1600235a8a7cd19d3f198edc7267f140188b56493c7ee7a76b"
   },
   {
     "path": "desktop-wails/build/windows/msix/template.xml",
-    "sha256": "e2902551329b12c2a4ef4a24ef19317901b9df8bca85fdd0a0cf114ee5996f6a"
+    "sha256": "1a833cd18555fbcab879012e6fb8f4aab7b3d030b6617d38da3a92ef7d22eb01"
   },
   {
     "path": "desktop-wails/build/windows/nsis/header.bmp",
@@ -573,11 +573,11 @@
   },
   {
     "path": "desktop-wails/build/windows/nsis/project.nsi",
-    "sha256": "477978a57f8b12d81a050e025ca348fe30b92d1846237d73ae3f1b9820cf1028"
+    "sha256": "12402ec49f2a9b9c3390c5b04787bc710224e4940f3a468ec8b914de1c6fe2ce"
   },
   {
     "path": "desktop-wails/build/windows/nsis/wails_tools.nsh",
-    "sha256": "9b0abb7e211c029e9fad52d8ac8dd88721350f3c44857379580c8960b46db589"
+    "sha256": "89336f95ced7071734e63c20183ed407379fa022fe76be853496bd772dd6c5f9"
   },
   {
     "path": "desktop-wails/build/windows/nsis/wizard.bmp",
@@ -585,7 +585,7 @@
   },
   {
     "path": "desktop-wails/build/windows/wails.exe.manifest",
-    "sha256": "f7c76eab0af368a70670a46c5ac79848491d26d916c26685ef33c66bd32c1fcc"
+    "sha256": "e3f8f2be1e8baf9b7ff3858835fe9485890ff3b6486691d6bb2c5f99e35ec6a2"
   },
   {
     "path": "desktop-wails/bundledmodules.go",
@@ -1977,7 +1977,7 @@
   },
   {
     "path": "desktop-wails/frontend/src/App.tsx",
-    "sha256": "952914d495310fbf8940f930cd3604f81dea879f1b07c2c35edc08efce9b97d7"
+    "sha256": "c45715baadf0fa9889196b99014b27bec406c76e05d933a37da9e615609b2edb"
   },
   {
     "path": "desktop-wails/frontend/src/api.ts",
@@ -2053,7 +2053,7 @@
   },
   {
     "path": "desktop-wails/frontend/src/components/GuidedSavePanel.tsx",
-    "sha256": "7c237e967ed6d625461b8fe797cc9ed2569819462ac98f72e0a9e8da3f8b8b2f"
+    "sha256": "0a4fe7af54dee99d5723c13c5e1ae5534d65cbb943f90fe539b82168f84d8105"
   },
   {
     "path": "desktop-wails/frontend/src/components/Icon.tsx",
@@ -2201,11 +2201,11 @@
   },
   {
     "path": "desktop-wails/frontend/src/components/layout/RailGroup.vue",
-    "sha256": "582a758d179e3a18b81eecbc199bb56ad5bdbb302d2b0ddf3a6884e6bb05f9dc"
+    "sha256": "b2fd4b41e11b2532d63ab1da8f7a4b4e3b075469453cd29dd650cf6f09b9e1fe"
   },
   {
     "path": "desktop-wails/frontend/src/components/layout/RailView.vue",
-    "sha256": "6f30ebb0fd1f1add3c24258d2f508f9465d9033385c9f76a5c2679071ca4d53d"
+    "sha256": "ad7cfb776fb10934624d1fb69273b490ed95a96bab3e6212debce38b8f70aadc"
   },
   {
     "path": "desktop-wails/frontend/src/components/layout/StudioTopbar.tsx",
@@ -2229,7 +2229,7 @@
   },
   {
     "path": "desktop-wails/frontend/src/components/layout/navigation.ts",
-    "sha256": "1a8d63c8ca1d3ed898658fc6b6339743e842d8c9629306962b50480183e3530f"
+    "sha256": "6ffa85afcbe73cfd68637f8ab043ef75c32de43de44d35825fa203a8ab00d14e"
   },
   {
     "path": "desktop-wails/frontend/src/components/layout/sidebar.css",
@@ -2277,7 +2277,7 @@
   },
   {
     "path": "desktop-wails/frontend/src/en.json",
-    "sha256": "afca061318f49de87ec7cca69a72d10fd8f436e3360d9c6085f234a8b2016b05"
+    "sha256": "e2fe49d7e2714dc80d0ebfe5e58f5a5e4f89fb23dea8d1b33ea82e3db4ea96e3"
   },
   {
     "path": "desktop-wails/frontend/src/features/desktop/AgreementGate.tsx",
@@ -2761,7 +2761,7 @@
   },
   {
     "path": "desktop-wails/frontend/src/lib/routes.ts",
-    "sha256": "8e8be5404acbca3df6af11435116bfd2866c729e30a5e36cbd5845c55f9d0f6a"
+    "sha256": "556c797f3cd1f6caac369f2c715b31b1dc5a09f46cb36dfb5249210503fbe10c"
   },
   {
     "path": "desktop-wails/frontend/src/lib/saveReplacement.ts",
@@ -2797,7 +2797,7 @@
   },
   {
     "path": "desktop-wails/frontend/src/pages/DevicesPage.tsx",
-    "sha256": "d203947c51e5b787e0a797bca88c8e5fcff53c97adc6cba9da4213e6b22d4e3b"
+    "sha256": "8425aaf8e9cb012aa4efd543906ee6dd4938939782eb1fce5a21482c38d952d2"
   },
   {
     "path": "desktop-wails/frontend/src/pages/EditorPage.tsx",
@@ -2806,6 +2806,10 @@
   {
     "path": "desktop-wails/frontend/src/pages/GameWorkspacePage.tsx",
     "sha256": "328f8cdd7c2a393d6a491e111aac766b087796185e06a555b77328d818e56d19"
+  },
+  {
+    "path": "desktop-wails/frontend/src/pages/GuidedSavePage.tsx",
+    "sha256": "81152b0b6c4a9337af091faf10fde0fa7bd3f07f3093559981f7dd58e7483486"
   },
   {
     "path": "desktop-wails/frontend/src/pages/LoginPage.tsx",
@@ -2817,7 +2821,7 @@
   },
   {
     "path": "desktop-wails/frontend/src/pages/SaveCommunity.tsx",
-    "sha256": "9a22699c9c46d64b639442c4e6248cab9ac3df9a8e54f69756d648a2e443a8c0"
+    "sha256": "279d41d1e0d28c1f830b9d3b74b99e1933c78f3f38ee6951bb1cac748341fa4d"
   },
   {
     "path": "desktop-wails/frontend/src/pages/SavesPage.tsx",
@@ -2862,6 +2866,10 @@
   {
     "path": "desktop-wails/frontend/src/pages/appearance.css",
     "sha256": "2fba6454dfaa5ceaa54d986cbacd96313f9c8d118179a78d9166055d66ef1318"
+  },
+  {
+    "path": "desktop-wails/frontend/src/pages/guided-save.css",
+    "sha256": "73b6c648db973e6306345548ed51cefaa03deb43c9d4621ecfb6406ab2a3d3b7"
   },
   {
     "path": "desktop-wails/frontend/src/pages/pc-saves.css",
@@ -2929,7 +2937,7 @@
   },
   {
     "path": "desktop-wails/frontend/tests/app-links.test.mjs",
-    "sha256": "1ddb4e2bfd589326cbe1a492f39f4c894b4db09307da83d2a4c0098c3c10a7c1"
+    "sha256": "b5a6e8070f1feb773a79321698373b2ff2e072a44cccc6fd0ed9656fba416357"
   },
   {
     "path": "desktop-wails/frontend/tests/desktop-ui.mjs",
@@ -3937,7 +3945,7 @@
   },
   {
     "path": "desktop-wails/version.go",
-    "sha256": "32034f2d91635c4bdf3b062fbe387e9aaed6790233649a8c902aa0ecdc4057f4"
+    "sha256": "87f6dc6ba34f10f584933d56301e3a4c099dff45552299058506ea766f604681"
   },
   {
     "path": "desktop-wails/vodka-runtime/payload.zip",
@@ -4065,7 +4073,7 @@
   },
   {
     "path": "docs/GUIDED-SAVE.zh-CN.md",
-    "sha256": "89b5a6f61e49b615c9ad90a50c4b1e7aebd23f8534c7aab4de637902282f751e"
+    "sha256": "08f4e170e5a4fae5cbf9f1a6266b4567e1996e2df54c5e347bc8d33731318faf"
   },
   {
     "path": "docs/MOBILE-UI-AND-ACCOUNTS.zh-CN.md",

@@ -6,7 +6,7 @@
 name: "xcsave"
 arch: ${GOARCH}
 platform: "linux"
-version: "1.0.94"
+version: "1.0.95"
 section: "default"
 priority: "extra"
 maintainer: ${GIT_COMMITTER_NAME} <${GIT_COMMITTER_EMAIL}>

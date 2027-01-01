@@ -36,10 +36,10 @@ Unicode true
 ## xcsave installer defaults: per-user install (no UAC), Beta display version,
 ## and a numeric file version for the Windows version resource.
 !ifndef INFO_DISPLAY_VERSION
-    !define INFO_DISPLAY_VERSION "1.0.94"
+    !define INFO_DISPLAY_VERSION "1.0.95"
 !endif
 !ifndef INFO_PRODUCTVERSION
-    !define INFO_PRODUCTVERSION "1.0.94.11545"
+    !define INFO_PRODUCTVERSION "1.0.95.11546"
 !endif
 !ifndef WAILS_INSTALL_SCOPE
     !define WAILS_INSTALL_SCOPE "user"

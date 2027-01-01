@@ -1,4 +1,3 @@
-import {GuidedSavePanel} from '../components/GuidedSavePanel';
 import {confirmAction} from '../lib/desktopDialogs';
 import {uiText} from '../i18n';
 import {systemVersion} from '../lib/format';
@@ -39,8 +38,6 @@ export function DevicesPage({
     replacement?: {titleId: string; title: string; path: string; onCancel: () => void};
     initialHostId?: string;
 }) {
-    const [guided,setGuided]=useState(false);
-    const [guidedPath,setGuidedPath]=useState('');
     const [consoles, setConsoles] = useState<PS5Console[]>([]);
     const [selectedHostID, setSelectedHostID] = useState(() => initialHostId || readPreferredConsole());
     const preferredHost = useRef(initialHostId || readPreferredConsole());
@@ -290,13 +287,6 @@ export function DevicesPage({
 
     return (
         <div className="studio-page devices-page workflow-device-page">
-            {!replacement&&<section className="studio-card guided-save-intro">
-                <h2>{uiText('引导式存档')}</h2>
-                <p>{guided?uiText('先选择主机和用户，完成目标游戏的备份，再打开备份继续选择替换存档。'):uiText('连接存档服务、备份原存档、选择社区或本地存档，最后确认传回 PS5。')}</p>
-                <button className="btn primary" disabled={!bridged||flowBusy} onClick={()=>{setGuided(!guided);setGuidedPath('');if(!guided&&!serviceReady)setShowService(true);}}>{uiText(guided?'退出引导':'开始引导')}</button>
-            </section>}
-            {guidedPath&&<GuidedSavePanel path={guidedPath} bridged={bridged} close={()=>{setGuidedPath('');setGuided(false);void refreshBackups();}}/>}
-
             <PageHeader title={uiText('PS5 设备')} description={uiText('选择主机，按下一步连接，再把存档备份到电脑。')}
                 meta={<span className="studio-status-pill">{statusLabel}</span>}/>
             {replacement&&<section className="studio-card workflow-replacement" role="status">
@@ -405,9 +395,8 @@ export function DevicesPage({
             {transferOpen && (
                 <TransferDialog
                     targetTitleId={replacement?.titleId}
-                    openWorkspaceLabel={guided?uiText("继续引导：选择替换存档"):replacement ? uiText("打开并传回 PS5") : undefined}
-                    autoOpenWorkspace={Boolean(replacement)||guided}
-                    initialScope={guided?'game':undefined}
+                    openWorkspaceLabel={replacement ? uiText("打开并传回 PS5") : undefined}
+                    autoOpenWorkspace={Boolean(replacement)}
                     status={transferError && transferAttemptMode === 'read' && !transferActive ? null : transfer.status}
                     console={transfer.status?.hostId === selected?.hostId ? selected : null}
                     error={transferError || transfer.localError}
@@ -421,7 +410,7 @@ export function DevicesPage({
                     onOpenImported={onOpenImported}
                     onOpenRawWorkspace={(path) => {
                         setTransferOpen(false);
-                        if(guided)setGuidedPath(path);else onOpenRawWorkspace?.(path);
+                        onOpenRawWorkspace?.(path);
                     }}
                     attempt={transferAttemptMode}
                     onClose={closeTransfer}

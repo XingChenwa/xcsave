@@ -17,3 +17,15 @@ test('website module destinations survive routing and reload without becoming ex
   assert.equal(parseRouteHash('#/community?save=../local').save,undefined);
  }finally{await server.close()}
 });
+
+test('guided save has its own stable page and navigation identity',async()=>{
+ const server=await createServer({configFile:false,server:{middlewareMode:true,hmr:false},optimizeDeps:{noDiscovery:true},appType:'custom'});
+ try{
+  const {parseRouteHash,routeToHash,railForRoute}=await server.ssrLoadModule('/src/lib/routes.ts');
+  const route={name:'guided-save'};
+  assert.equal(routeToHash(route),'#/guided-save');
+  assert.deepEqual(parseRouteHash(routeToHash(route)),route);
+  assert.equal(railForRoute(route),'guided-save');
+  assert.deepEqual(parseRouteHash('#/devices'),{name:'devices'});
+ }finally{await server.close();}
+});

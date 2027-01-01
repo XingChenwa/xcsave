@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {
-    Box, CodeXml, Download, Folder, Gamepad2, HardDrive, LayoutGrid,
+    Route, Box, CodeXml, Download, Folder, Gamepad2, HardDrive, LayoutGrid,
     Monitor, Palette, Settings, Share2, SlidersHorizontal, type LucideIcon,
 } from 'lucide-vue-next';
 import {navLabel, type NavKey, type RailModel} from './navigation';
@@ -14,6 +14,7 @@ const icons: Record<NavKey, LucideIcon> = {
     pc: Monitor,
     community: Share2,
     devices: HardDrive,
+    'guided-save': Route,
     store: Box,
     themes: Palette,
     modules: SlidersHorizontal,

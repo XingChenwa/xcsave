@@ -12,6 +12,7 @@ const baseLabels: Record<NavKey, string> = {
     pc: 'PC 存档',
     community: '存档分享',
     devices: '设备',
+    'guided-save': '引导式存档',
     store: '模块商店',
     themes: '主题商店',
     modules: '模块管理',

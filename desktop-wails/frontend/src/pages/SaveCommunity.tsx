@@ -670,7 +670,7 @@ export function SaveDialog({flow, backups, close, published, workspace, connectP
         });
     }, [community, confirm, done, source]);
     useEffect(() => {
-        if (publish || community || source || flow.mode !== 'local') return;
+        if (publish || community || source || targetDir || flow.mode !== 'local') return;
         let active = true;
         const timer = window.setTimeout(async () => {
             try {

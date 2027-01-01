@@ -12,7 +12,7 @@ It also provides workflows for compatible PC save files, including save-folder d
 
 | Area | Capabilities |
 | --- | --- |
-| **Guided Save** | Desktop guide from service authorization and original backup to community/local replacement and return confirmation |
+| **Guided Save** | Dedicated page for service authorization, original backup, replacement from your library, local files or community, and return confirmation |
 | **Diagnostics** | English diagnostic events, issue and provider filters, and filtered exports |
 | **PS5 saves** | Console discovery and pairing, save browsing, transfers, backup management, and return-to-console workflows |
 | **Save library** | Search and organize saves, import files, keep working copies, and export backups |

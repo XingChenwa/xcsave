@@ -62,6 +62,7 @@ import {
 import type {PS5Backup} from './types';
 import {EditorPage} from './pages/EditorPage';
 import {GameWorkspacePage} from './pages/GameWorkspacePage';
+import {GuidedSavePage} from './pages/GuidedSavePage';
 import {DevicesPage} from './pages/DevicesPage';
 import {AccountAccess, LoginSplash} from './pages/LoginPage';
 import {SavesPage} from './pages/SavesPage';
@@ -320,6 +321,7 @@ function StudioApp({ws}: {ws: ReturnType<typeof useSaveWorkspace>}) {
             if (key === 'workbench') navigate({name: 'workbench'});
             else if (key === 'saves') navigate({name: 'saves'});
             else if (key === 'pc') navigate({name: 'pc'});
+            else if (key === 'guided-save') navigate({name: 'guided-save'});
             else if (key === 'devices') navigate({name: 'devices'});
             else if (key === 'settings' || key === 'account' || key === 'updates' || key === 'community' || key === 'themes')
                 navigate({name: key});
@@ -836,6 +838,8 @@ function StudioApp({ws}: {ws: ReturnType<typeof useSaveWorkspace>}) {
                 return [{label: uiText("存档库")}];
             case 'pc':
                 return [{label: uiText("PC 存档")}];
+            case 'guided-save':
+                return [{label: uiText('引导式存档')}];
             case 'devices':
                 return [{label: uiText("设备")}];
             case 'account':
@@ -995,6 +999,8 @@ function StudioApp({ws}: {ws: ReturnType<typeof useSaveWorkspace>}) {
                         onRemoveRecent={recentSaves.remove}
                     />
                 );
+            case 'guided-save':
+                return <GuidedSavePage bridged={ws.bridged}/>;
             case 'devices':
                 return (
                     <DevicesPage

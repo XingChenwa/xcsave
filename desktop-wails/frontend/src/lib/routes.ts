@@ -3,7 +3,7 @@ import {uiText} from '../i18n';
 import type {LibraryPlatformFilter} from '../game-modules';
 
 export type RailKey =
-    'workbench' | 'library' | 'saves' | 'pc' | 'devices' | 'settings' | 'community' | 'account' | 'updates' | 'themes';
+    'workbench' | 'library' | 'saves' | 'pc' | 'guided-save' | 'devices' | 'settings' | 'community' | 'account' | 'updates' | 'themes';
 
 export type WorkspaceTab = 'overview' | 'saves' | 'sections' | 'tools';
 
@@ -32,6 +32,7 @@ export type StudioRoute =
     | {name: 'saves'; host?: string; legacyHost?: string}
     | {name: 'pc'; module?: string}
     | {name: 'devices'; host?: string}
+    | {name: 'guided-save'}
     | {name: 'settings'}
     | {name: 'themes'}
     | {name: 'community'; save?: string; pc?: boolean}
@@ -89,6 +90,7 @@ export function routeToHash(route: StudioRoute): string {
             return '#/devices' + (route.host ? '?host=' + encodeURIComponent(route.host) : '');
         case 'community':
             return '#/community' + (route.save ? '?save=' + encodeURIComponent(route.save) : route.pc ? '?pc=1' : '');
+        case 'guided-save':
         case 'account':
         case 'themes':
         case 'updates':
@@ -143,6 +145,7 @@ export function parseRouteHash(hash: string): StudioRoute {
     if (head === 'devices') return {name: 'devices', ...(/^[a-f0-9]{12}$/i.test(params.get('host')||'') ? {host:params.get('host')!.toLowerCase()} : {})};
     if (head === 'community') return {name: head, ...(/^[a-f0-9]{48}$/.test(params.get('save') || '') ? {save: params.get('save')!} : pcSavesEnabled && params.get('pc') === '1' ? {pc:true} : {})};
     if (head === 'account' || head === 'updates' || head === 'themes') return {name: head};
+    if (head === 'guided-save') return {name: 'guided-save'};
     if (head === 'settings') return {name: 'settings'};
     return {name: 'workbench'};
 }

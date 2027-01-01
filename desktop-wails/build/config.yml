@@ -11,7 +11,7 @@ info:
   description: "xcsave · PS5 存档编辑器（桌面端）" # The application description
   copyright: "(c) 2026, xiaohaweb.com" # Copyright text
   comments: "Desktop beta channel; parallel to the Flutter desktop app" # Comments
-  version: "1.0.94" # The application version
+  version: "1.0.95" # The application version
   # cfBundleIconName: "appicon" # The macOS icon name in Assets.car icon bundles (optional)
   #                               # Should match the name of your .icon file without the extension
   #                               # If not set and Assets.car exists, defaults to "appicon"
