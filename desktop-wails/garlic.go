@@ -77,16 +77,18 @@ type garlicPending struct {
 }
 
 type garlicClient struct {
-	logs        *clientLog
-	moon        *moonService
-	moonEnabled atomic.Bool
-	providerMu  sync.Mutex
-	mu          sync.Mutex
-	httpClient  *http.Client
-	baseURL     string
-	dataDir     string
-	openBrowser func(string) error
-	version     string
+	serviceJobsMu sync.Mutex
+	serviceJobs   map[string][]SaveServiceJob
+	logs          *clientLog
+	moon          *moonService
+	moonEnabled   atomic.Bool
+	providerMu    sync.Mutex
+	mu            sync.Mutex
+	httpClient    *http.Client
+	baseURL       string
+	dataDir       string
+	openBrowser   func(string) error
+	version       string
 
 	workerKey      string
 	installationID string

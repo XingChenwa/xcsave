@@ -34,7 +34,7 @@ type SaveServiceStats struct {
 }
 
 func serviceCount(state map[string]any, key string) *int {
-	n, ok := state[key].(float64)
+	n, ok := serviceNumber(state[key])
 	if !ok || n < 0 || n > 1e12 || n != float64(int64(n)) {
 		return nil
 	}
@@ -42,7 +42,7 @@ func serviceCount(state map[string]any, key string) *int {
 	return &v
 }
 func serviceRate(state map[string]any, key string) *float64 {
-	n, ok := state[key].(float64)
+	n, ok := serviceNumber(state[key])
 	if !ok || n < 0 {
 		return nil
 	}
@@ -154,6 +154,9 @@ func (d *Desktop) SaveServiceJobs() ([]SaveServiceJob, error) {
 		return nil, err
 	}
 	if status == 404 || status == 405 {
+		if d.garlic.moonEnabled.Load() {
+			return d.garlic.localServiceJobs(), nil
+		}
 		return nil, fmt.Errorf("当前存档服务暂不支持任务列表")
 	}
 	if status != 200 {
@@ -226,6 +229,14 @@ func (d *Desktop) DownloadSaveServiceResult(id string) (string, error) {
 	if job.Status != "done" {
 		return "", fmt.Errorf("任务尚未完成，暂不能下载结果")
 	}
+	if job.Operation == "" {
+		for _, prior := range c.localServiceJobs() {
+			if prior.ID == id {
+				job.Operation = prior.Operation
+				break
+			}
+		}
+	}
 	switch job.Operation {
 	case "decrypt", "encrypt", "resign", "createsave":
 	default:
@@ -263,4 +274,50 @@ func (d *Desktop) OpenSaveServiceResults() error {
 		return err
 	}
 	return openFolderPath(dir)
+}
+
+func serviceNumber(value any) (float64, bool) {
+	switch n := value.(type) {
+	case float64:
+		return n, true
+	case json.Number:
+		f, err := n.Float64()
+		return f, err == nil
+	}
+	return 0, false
+}
+func (c *garlicClient) serviceHistoryKey() string {
+	status := c.status()
+	return status.Provider + "\x00" + status.Username
+}
+func (c *garlicClient) rememberServiceJob(job SaveServiceJob) {
+	if !garlicJobIDPattern.MatchString(job.ID) {
+		return
+	}
+	key := c.serviceHistoryKey()
+	c.serviceJobsMu.Lock()
+	defer c.serviceJobsMu.Unlock()
+	if c.serviceJobs == nil {
+		c.serviceJobs = map[string][]SaveServiceJob{}
+	}
+	rows := c.serviceJobs[key]
+	next := []SaveServiceJob{job}
+	for _, prior := range rows {
+		if prior.ID == job.ID {
+			if next[0].Operation == "" {
+				next[0].Operation = prior.Operation
+			}
+			continue
+		}
+		if len(next) < 50 {
+			next = append(next, prior)
+		}
+	}
+	c.serviceJobs[key] = next
+}
+func (c *garlicClient) localServiceJobs() []SaveServiceJob {
+	key := c.serviceHistoryKey()
+	c.serviceJobsMu.Lock()
+	defer c.serviceJobsMu.Unlock()
+	return append([]SaveServiceJob{}, c.serviceJobs[key]...)
 }

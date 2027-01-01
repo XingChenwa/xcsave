@@ -133,3 +133,22 @@ func TestServicePollingReportsQueueAndRunning(t *testing.T) {
 		t.Fatal("queue message survived result phase")
 	}
 }
+
+func TestCNJobListFallsBackToCurrentAccountSession(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusMethodNotAllowed) }))
+	defer server.Close()
+	c := &garlicClient{moon: &moonService{base: server.URL, http: server.Client(), account: moonAccount{Token: strings.Repeat("a", 32), Name: "account-a"}}}
+	c.moonEnabled.Store(true)
+	c.rememberServiceJob(SaveServiceJob{ID: "sample", Operation: "decrypt", Status: "done"})
+	rows, err := (&Desktop{garlic: c}).SaveServiceJobs()
+	if err != nil || len(rows) != 1 || rows[0].Operation != "decrypt" {
+		t.Fatal(rows, err)
+	}
+	c.moon.mu.Lock()
+	c.moon.account.Name = "account-b"
+	c.moon.mu.Unlock()
+	rows, err = (&Desktop{garlic: c}).SaveServiceJobs()
+	if err != nil || len(rows) != 0 {
+		t.Fatal("another account saw job history", rows, err)
+	}
+}

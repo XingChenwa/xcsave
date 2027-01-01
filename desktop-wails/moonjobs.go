@@ -255,6 +255,7 @@ func (m *moonService) submitFile(ctx context.Context, fields map[string]string, 
 	if !garlicJobIDPattern.MatchString(job.ID) {
 		return "", errors.New("SaveNexus(CN) 任务编号无效")
 	}
+	c.rememberServiceJob(SaveServiceJob{ID: job.ID, Operation: fields["operation"], Status: "submitted"})
 	if progress != nil {
 		progress(total, total)
 	}
@@ -470,7 +471,14 @@ func (c *garlicClient) moonFiles(ctx context.Context, fields map[string]string, 
 			return e
 		}
 		emit("processing")
-		if e = c.waitGarlicFileJob(ctx, c.fileHTTPClient(), id, func(job SaveServiceJob) { state.Message = serviceJobMessage(job); emit("processing") }); e != nil {
+		if e = c.waitGarlicFileJob(ctx, c.fileHTTPClient(), id, func(job SaveServiceJob) {
+			if job.Operation == "" {
+				job.Operation = fields["operation"]
+			}
+			c.rememberServiceJob(job)
+			state.Message = serviceJobMessage(job)
+			emit("processing")
+		}); e != nil {
 			return e
 		}
 		file := path

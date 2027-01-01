@@ -4,7 +4,7 @@ import {uiText} from '../i18n';
 import {cleanError} from '../lib/format';
 import type {SaveServiceJob, SaveServiceStats} from '../../bindings/xcsavebeta/models';
 
-const statusName = (status: string) => ({queued:uiText('排队中'),pending:uiText('排队中'),running:uiText('处理中'),processing:uiText('处理中'),done:uiText('已完成'),failed:uiText('失败'),error:uiText('失败'),cancelled:uiText('已取消')}[status] || uiText('未知状态'));
+const statusName = (status: string) => ({submitted:uiText('已提交'),queued:uiText('排队中'),pending:uiText('排队中'),running:uiText('处理中'),processing:uiText('处理中'),done:uiText('已完成'),failed:uiText('失败'),error:uiText('失败'),cancelled:uiText('已取消')}[status] || uiText('未知状态'));
 const operationName = (operation: string) => ({decrypt:uiText('解密'),encrypt:uiText('加密'),resign:uiText('重新签名'),createsave:uiText('创建存档')}[operation] || uiText('其他任务'));
 export function SaveServiceMonitor({enabled, provider, signedIn}: {enabled: boolean; provider: string; signedIn: boolean}) {
     const [stats,setStats]=useState<SaveServiceStats>();
@@ -42,7 +42,7 @@ export function SaveServiceMonitor({enabled, provider, signedIn}: {enabled: bool
         <h3>{uiText('服务状态')}</h3>
         {statsError ? <p role="status">{statsError}</p> : !stats ? <p role="status">{uiText('正在读取服务统计…')}</p> : <dl className="save-service-statistics">{rows.map(([label,value])=><div key={label}><dt>{uiText(label)}</dt><dd>{value==null?uiText('未提供'):value.toLocaleString()}</dd></div>)}</dl>}
         {signedIn&&<><button className="btn sm" aria-expanded={expanded} onClick={()=>setExpanded(v=>!v)}>{uiText('我的最近任务')}</button>
-        {expanded&&<div><button className="btn sm" disabled={loading} onClick={()=>setRefresh(v=>v+1)}>{uiText('刷新')}</button>
+        {expanded&&<div>{provider==='moon'&&<p>{uiText('CN 仅展示本次运行记录的个人任务')}</p>}<button className="btn sm" disabled={loading} onClick={()=>setRefresh(v=>v+1)}>{uiText('刷新')}</button>
             {loading?<p role="status">{uiText('正在读取任务…')}</p>:jobsError?<p role="status">{jobsError}</p>:!jobs.length?<p>{uiText('暂无最近任务')}</p>:<ul>{jobs.map(job=><li key={job.id}>
                 <strong>{operationName(job.operation)} · {statusName(job.status)}</strong>
                 <small> {job.id}</small>

@@ -207,6 +207,13 @@ func (c *garlicClient) runGarlicFileJobLabeled(ctx context.Context, label string
 	if !garlicJobIDPattern.MatchString(jobID) {
 		return fmt.Errorf("存档服务返回了无效的任务信息")
 	}
+	submitted := parseServiceJob(created)
+	submitted.ID = jobID
+	submitted.Operation = fields["operation"]
+	if submitted.Status == "" {
+		submitted.Status = "submitted"
+	}
+	c.rememberServiceJob(submitted)
 	report(garlicFileJobProgress{
 		Phase:            "processing",
 		FilesTotal:       len(inputs),
@@ -215,6 +222,10 @@ func (c *garlicClient) runGarlicFileJobLabeled(ctx context.Context, label string
 		UploadTotalBytes: total,
 	})
 	if err := c.waitGarlicFileJob(ctx, client, jobID, func(job SaveServiceJob) {
+		if job.Operation == "" {
+			job.Operation = fields["operation"]
+		}
+		c.rememberServiceJob(job)
 		report(garlicFileJobProgress{Phase: "processing", Message: serviceJobMessage(job), FilesTotal: len(inputs), FilesDone: len(inputs), UploadedBytes: total, UploadTotalBytes: total})
 	}); err != nil {
 		return err
@@ -278,7 +289,7 @@ func (c *garlicClient) uploadGarlicChunks(ctx context.Context, client *http.Clie
 	defer file.Close()
 	chunkSize := garlicUploadChunkBytes
 	if supplied, ok := created["chunk_size"]; ok {
-		n, valid := supplied.(float64)
+		n, valid := serviceNumber(supplied)
 		if !valid || n < 1 || n > 50<<20 || n != float64(int64(n)) {
 			return "", fmt.Errorf("存档服务返回了无效的分片大小")
 		}
@@ -388,8 +399,13 @@ func (c *garlicClient) waitGarlicFileJob(ctx context.Context, client *http.Clien
 		if err != nil {
 			return err
 		}
+		job := parseServiceJob(state)
+		if job.ID == "" {
+			job.ID = jobID
+		}
+		c.rememberServiceJob(job)
 		for _, observe := range observers {
-			observe(parseServiceJob(state))
+			observe(job)
 		}
 		jobStatus, _ := state["status"].(string)
 		switch strings.ToLower(jobStatus) {

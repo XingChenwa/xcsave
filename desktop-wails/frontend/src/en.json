@@ -2426,5 +2426,6 @@
   "未知状态": "Unknown status",
   "其他任务": "Other job",
   "创建存档": "Create save",
-  "重新签名": "Resign"
+  "重新签名": "Resign",
+  "CN 仅展示本次运行记录的个人任务": "CN shows only your jobs recorded during this app session"
 }

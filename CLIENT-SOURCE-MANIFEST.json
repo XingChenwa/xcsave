@@ -2125,7 +2125,7 @@
   },
   {
     "path": "desktop-wails/frontend/src/components/SaveServiceMonitor.tsx",
-    "sha256": "68d66e8704ac8c955aa61c753d98231d72972c49c430e9f8e829556050d7a0ab"
+    "sha256": "27f7ee70e1dbb66298d136e6b3061df36687de9e0ebdab692bef088f99171e96"
   },
   {
     "path": "desktop-wails/frontend/src/components/SearchHighlight.tsx",
@@ -2261,7 +2261,7 @@
   },
   {
     "path": "desktop-wails/frontend/src/en.json",
-    "sha256": "ea196f0849b75026746e80ca64fb2dc56a81b03f84a0cd296ee9930bdf5b641b"
+    "sha256": "94cf821e7eb7cc908a03831a9e721a672a1f0e567e23366dcaf2d4e4cd603a37"
   },
   {
     "path": "desktop-wails/frontend/src/features/desktop/AgreementGate.tsx",
@@ -3013,7 +3013,7 @@
   },
   {
     "path": "desktop-wails/garlic.go",
-    "sha256": "a142b333343000152a60ffa0795b88b7ccc2bda752a258f56eea44395131aaa0"
+    "sha256": "14b9d5c6847a5ce061dbb9e2e1b1a878bd4b30beefd8022c5a94c2e0a1fce6ff"
   },
   {
     "path": "desktop-wails/garlic_test.go",
@@ -3021,7 +3021,7 @@
   },
   {
     "path": "desktop-wails/garlicdecrypt.go",
-    "sha256": "db46920da81814e3209a47d0ce690701a47d4f052d6943696cc084d1875e79d9"
+    "sha256": "f6ca8fe2f80af551a0eaf936114dd8b1930056f72a9efd1db13b5f366682b4a8"
   },
   {
     "path": "desktop-wails/garlicdecrypt_test.go",
@@ -3337,7 +3337,7 @@
   },
   {
     "path": "desktop-wails/moonjobs.go",
-    "sha256": "4ec09de480afac1048b039c6986cce1423c6a2df8a1979e2556d45a28b75c69c"
+    "sha256": "ee6b744383396db58a9ed855097cc89e5dd9ab000fb39a2e9c6cc579e581ab48"
   },
   {
     "path": "desktop-wails/moonsession.go",
@@ -3801,11 +3801,11 @@
   },
   {
     "path": "desktop-wails/service_monitor.go",
-    "sha256": "39a1938bcd5fcd14fb0ff9cd56f8574181a07e0993077c21533dce15de99bb66"
+    "sha256": "f688fed904091122fc78d6e5c959c0b94d3014b198acd9bf041bf09556a52942"
   },
   {
     "path": "desktop-wails/service_monitor_test.go",
-    "sha256": "d99568f8d868cbc42431678c466464c9c3522c8f91caed64efe43f996b0b597a"
+    "sha256": "d708e99ad28cc77eeeacefbcb4c1207fee895af55703566feda58f79037c6199"
   },
   {
     "path": "desktop-wails/sfo/sfo.go",
@@ -4033,7 +4033,7 @@
   },
   {
     "path": "docs/SAVE-SERVICE-API.zh-CN.md",
-    "sha256": "d676cee7bb5aee450b439cd33e2b443b6ae9dc0a75551ea12b3a0db58ff5c94b"
+    "sha256": "5fb31e259c0da18e4ed1316a436894c12e9026c5a105a4980a764d23df47e061"
   },
   {
     "path": "docs/game-modules/AI-MIGRATION.zh-CN.md",
