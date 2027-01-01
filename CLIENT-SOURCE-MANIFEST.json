@@ -3193,7 +3193,7 @@
   },
   {
     "path": "desktop-wails/logfilter_test.go",
-    "sha256": "9709f56158c7cbe6e5d105170e18f7d72beda787486c4c1ca9bb5b7e75937eb2"
+    "sha256": "8fd1d53e685daaf84b2af42963ca778f983a76e03a6173528e227d4ccab954c0"
   },
   {
     "path": "desktop-wails/logformat.go",
@@ -3205,7 +3205,7 @@
   },
   {
     "path": "desktop-wails/logmetadata.go",
-    "sha256": "99a1e15a13ffae7baca9c876e6ff0e1e861072426009bbc69ff1ea2504418338"
+    "sha256": "bca264ed1873220c173e3947a7b4899dab29500a4a38aef6bda69dbb130fa7b9"
   },
   {
     "path": "desktop-wails/mac_update.go",

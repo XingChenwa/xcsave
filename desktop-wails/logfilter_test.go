@@ -68,3 +68,17 @@ func TestQuietLogSettingsStillNotifyView(t *testing.T) {
 		t.Fatal(disabled)
 	}
 }
+
+func TestServiceFailureCategoryIncludesSanitizedReason(t *testing.T) {
+	l := newClientLog(t.TempDir())
+	c := &garlicClient{logs: l}
+	c.moonEnabled.Store(true)
+	c.logJobState(SaveServiceJob{ID: "private-job-id", Status: "failed", Error: "input_transfer_interrupted_retry_limit"}, 1500)
+	data, err := l.exportFiltered(ClientLogFilter{Category: "save-service", Provider: "moon"})
+	if err != nil || !strings.Contains(string(data), "input_transfer_interrupted_retry_limit") {
+		t.Fatal("service export lost failure reason", string(data), err)
+	}
+	if strings.Contains(string(data), "private-job-id") {
+		t.Fatal("service export leaked private task ID")
+	}
+}

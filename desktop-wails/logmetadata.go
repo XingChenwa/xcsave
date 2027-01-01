@@ -2,6 +2,7 @@ package main
 
 import (
 	"crypto/sha256"
+	"errors"
 	"fmt"
 	"regexp"
 	"strconv"
@@ -81,7 +82,15 @@ func (c *garlicClient) logJobState(job SaveServiceJob, elapsed int64) {
 	if state == "failed" || state == "error" {
 		level = "error"
 	}
-	c.logs.add(level, "service", provider+" · job.state", fmt.Sprintf("job_trace=%x state=%s queue_position=%s queue_total=%s elapsed_ms=%d", digest[:4], state, pos, total, elapsed))
+	detail := fmt.Sprintf("job_trace=%x state=%s queue_position=%s queue_total=%s elapsed_ms=%d", digest[:4], state, pos, total, elapsed)
+	if job.Error != "" {
+		safeError := job.Error
+		if job.ID != "" {
+			safeError = strings.ReplaceAll(safeError, job.ID, "[job]")
+		}
+		detail += " · " + logDetail(errors.New(safeError))
+	}
+	c.logs.add(level, "service", provider+" · job.state", detail)
 }
 
 func cloneDiagnosticEntries(entries []ClientLogEntry) []ClientLogEntry {
