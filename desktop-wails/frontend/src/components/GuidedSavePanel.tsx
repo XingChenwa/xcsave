@@ -78,7 +78,7 @@ export function GuidedSavePanel({path,bridged,close,embedded=false,onStageChange
                     {!librarySources.length&&<p role="status">{uiText('存档库中没有其它同游戏的可用存档，可以导入本地文件或选择社区存档。')}</p>}
                     {loadingSource&&<p role="status">{uiText('正在读取来源存档…')}</p>}
                 </section>}
-                {community&&<SaveCommunity titleId={game} bridged={bridged} revision={0} open={next=>{setSourceKind('community');setFlow(next);}}/>}
+                {community&&<SaveCommunity selectionOnly titleId={game} bridged={bridged} revision={0} open={next=>{setSourceKind('community');setFlow(next);}}/>}
                 <div className="guided-source-note"><Icon name="shield" size={17}/><p>{uiText('只替换所选备份的工作副本，选择来源后还需要核对游戏和目标槽位。')}</p></div>
             </>}
         </>}

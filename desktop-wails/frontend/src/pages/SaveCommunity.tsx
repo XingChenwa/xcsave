@@ -24,6 +24,7 @@ export type SaveFlow =
     ({mode: 'publish'; previous?: Item} | {mode: 'local'; path: string; intent?: 'use' | 'bind' | 'replace' | 'ps5'} | {mode: 'use'; item: Item; intent?: 'ps5' | 'pc'}) & {selection?: SaveSelection};
 const labels: Record<string, string> = {get pending() { return uiText("待公开"); }, get approved() { return uiText("已公开"); }, get rejected() { return uiText("已下架"); }};
 type BrowseProps = {
+    selectionOnly?: boolean;
     initialPC?: boolean;
     selectedSave?: string;
     clearSelectedSave?: () => void;
@@ -35,6 +36,7 @@ type BrowseProps = {
     open: (flow: SaveFlow) => void;
 };
 export function SaveCommunity({
+    selectionOnly=false,
     mine = false,
     initialPC = false,
     selectedSave,
@@ -237,15 +239,16 @@ export function SaveCommunity({
                 >
                     <Icon name="refresh" size={16} />
                 </button>
-                <button className="btn primary" disabled={!bridged} onClick={() => open({mode: 'publish'})}>
+                {!selectionOnly&&<button className="btn primary" disabled={!bridged} onClick={() => open({mode: 'publish'})}>
                     <Icon name="upload" size={16} />
-                    {uiText("分享存档")}</button>
+                    {uiText("分享存档")}</button>}
             </div>
             {pc && <p className="page-guide">
                 <Icon name="monitor" size={15}/>
                 <span>{uiText("支持整份 PC 剧情存档，也可选择单个槽位。导入后可预览并全部替换。")}</span>
             </p>}
-            {!mine && !pc && (
+            {selectionOnly&&<p className="page-guide"><Icon name="shield" size={15}/><span>{uiText("选择后核对来源文件和自己的目标 PSN 账号，替换工作副本后再确认传回。")}</span></p>}
+            {!selectionOnly && !mine && !pc && (
                 <p className="page-guide">
                     <Icon name="info" size={15}/>
                     <span>
@@ -438,8 +441,8 @@ export function SaveCommunity({
                                         {uiText("在 PC 使用")}</button>}
                                     <button className="btn sm" onClick={() => open({mode: 'use', item: i})}>
                                         <Icon name="download" size={15} />
-                                        {uiText("下载使用")}</button>
-                                    {i.titleId !== 'GTA6' && <button className="btn sm" onClick={() => open({mode: 'use', item: i, intent: 'ps5'})}>
+                                        {uiText(selectionOnly?"选择这份存档":"下载使用")}</button>
+                                    {!selectionOnly && i.titleId !== 'GTA6' && <button className="btn sm" onClick={() => open({mode: 'use', item: i, intent: 'ps5'})}>
                                         <Icon name="upload" size={15} />
                                         {uiText("导入到自己的 PS5")}</button>}
                                 </div>

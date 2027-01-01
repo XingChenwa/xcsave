@@ -2541,5 +2541,7 @@
   "浏览社区分享": "Browse community saves",
   "目标文件": "Target file",
   "目标主机": "Target console",
-  "本地文件": "Local files"
+  "本地文件": "Local files",
+  "选择这份存档": "Choose this save",
+  "选择后核对来源文件和自己的目标 PSN 账号，替换工作副本后再确认传回。": "Review the source files and your own target PSN account, replace the working copy, then confirm the return."
 }

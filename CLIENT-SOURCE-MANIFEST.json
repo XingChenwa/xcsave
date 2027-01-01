@@ -2053,7 +2053,7 @@
   },
   {
     "path": "desktop-wails/frontend/src/components/GuidedSavePanel.tsx",
-    "sha256": "75acd3f758c5c95d71a925084681e6bc61f5dc03bc462b476c5919b6818a5136"
+    "sha256": "fe957dbdf7b1879e0a2382b309d198ced3d4e857bf577f3017267c725d7f0bff"
   },
   {
     "path": "desktop-wails/frontend/src/components/Icon.tsx",
@@ -2277,7 +2277,7 @@
   },
   {
     "path": "desktop-wails/frontend/src/en.json",
-    "sha256": "5ab8589b4d90ae0e749eb8bd23484b89779a57f72881932a3e9f5f5cb618e9ae"
+    "sha256": "ff797f62985043ee0700bc40b33b4aaefa2763e716931881d28bbc8cef52fc3b"
   },
   {
     "path": "desktop-wails/frontend/src/features/desktop/AgreementGate.tsx",
@@ -2821,7 +2821,7 @@
   },
   {
     "path": "desktop-wails/frontend/src/pages/SaveCommunity.tsx",
-    "sha256": "29aa5b0ea988fd60f5c06b4ba687fc11b9841edba0ef5ef8d182a850ef386944"
+    "sha256": "73d08af258c9deb9460d75621a8958573e61fff9b7a94ec5e8e50039c942db0f"
   },
   {
     "path": "desktop-wails/frontend/src/pages/SavesPage.tsx",
@@ -2869,7 +2869,7 @@
   },
   {
     "path": "desktop-wails/frontend/src/pages/guided-save.css",
-    "sha256": "e267f12a0ef6140bd639f4e0d5a91a5e55517e06d96544df9cf6c50dbb56bb03"
+    "sha256": "6861c176134634229409a1c1b3d394ed0d0410e3e274388f96a0cf948ae6dd5a"
   },
   {
     "path": "desktop-wails/frontend/src/pages/pc-saves.css",

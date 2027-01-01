@@ -21,3 +21,5 @@
 @media(max-width:1100px){.guided-target-strip{flex-wrap:wrap}.guided-target-game{max-width:45%}.guided-backup-badge{margin-left:0}.guided-review-footer{flex-direction:column;align-items:stretch}.guided-review-footer>div:last-child{justify-content:flex-end}}
 @media(max-width:720px){.guided-source-grid,.guided-review-grid{grid-template-columns:1fr}.guided-source-card{min-height:0;padding:20px}.guided-source-icon{margin-bottom:13px}.guided-target-game{max-width:100%;margin-left:0;text-align:left}.guided-content-heading h2{font-size:21px}.guided-review-footer>div:last-child{flex-wrap:wrap}.guided-content-heading{gap:10px}.guided-library-row>span:last-child{font-size:0}.guided-content-heading>.btn{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.guided-source-card{transition:none}.guided-source-card:hover:not(:disabled){transform:none}}
+
+.guided-save-inline .share-list{margin-top:27px;padding-top:24px;border-top:1px solid var(--border)}.guided-save-inline .share-tools{gap:12px;flex-wrap:wrap}.guided-save-inline .share-tools h2{font-size:17px}.guided-save-inline .share-tools .save-find{min-width:180px}.guided-save-inline .share-row{margin-top:14px}
