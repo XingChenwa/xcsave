@@ -159,6 +159,7 @@ export type GarlicStatus = {
 };
 
 export type GarlicAuthStart = {
+ browserOpened?: boolean;
     verificationUrl: string;
     userCode: string;
     interval: number;

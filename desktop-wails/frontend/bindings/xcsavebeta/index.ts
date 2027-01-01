@@ -15,6 +15,7 @@ export type {
     AppInfo,
     AppLink,
     ClientLogEntry,
+    ClientLogFilter,
     ClientLogSnapshot,
     ExportResult,
     ExternalModuleInfo,

@@ -21,7 +21,7 @@ func TestClientLogCancellationAndDeadlineCauses(t *testing.T) {
 	l := newClientLog(t.TempDir())
 	l.failure("decrypt", "解密", fmt.Errorf("wrapped cancellation: %w", context.Canceled), "8 个镜像")
 	entry := l.snapshot(0).Entries[0]
-	if entry.Level != "warn" || entry.Message != "解密已取消" || entry.Detail != "8 个镜像" {
+	if entry.Level != "warn" || entry.Message != "Decrypt Cancelled" || entry.Detail != "8 images" {
 		t.Fatalf("cancellation logged as failure: %+v", entry)
 	}
 	ctx, cancel := context.WithCancelCause(context.Background())
@@ -40,20 +40,20 @@ func TestClientLogsConsentAndRestart(t *testing.T) {
 	dir := t.TempDir()
 	l := newClientLog(dir)
 	l.beginSession()
-	l.info("decrypt", "仅本次会话")
+	l.info("decrypt", "session-only entry")
 	if files, err := os.ReadDir(dir); err != nil || len(files) != 0 {
 		t.Fatal("default created files", files, err)
 	}
 	if err := l.setSaving(true); err != nil {
 		t.Fatal(err)
 	}
-	l.info("decrypt", "本机记录")
+	l.info("decrypt", "persisted entry")
 	fresh := newClientLog(dir).snapshot(0)
-	if !fresh.Saving || len(fresh.Entries) != 2 {
+	if !fresh.Saving || len(fresh.Entries) != 1 {
 		t.Fatalf("saved state: %+v", fresh)
 	}
 	disk, _ := os.ReadFile(l.path(logFilename))
-	if strings.Contains(string(disk), "仅本次会话") {
+	if strings.Contains(string(disk), "session-only entry") {
 		t.Fatal("backfilled entries without consent")
 	}
 	l.endSession()
@@ -68,7 +68,7 @@ func TestClientLogsConsentAndRestart(t *testing.T) {
 		t.Fatal(err)
 	}
 	prior, _ := os.ReadFile(l.path(logFilename))
-	l.info("decrypt", "关闭之后")
+	l.info("decrypt", "after opt-out entry")
 	l.endSession()
 	after, _ := os.ReadFile(l.path(logFilename))
 	if string(after) != string(prior) {
@@ -85,6 +85,7 @@ func TestClientLogsConsentAndRestart(t *testing.T) {
 func TestClientLogPlatformMetadata(t *testing.T) {
 	l := newClientLog(t.TempDir())
 	l.beginSession()
+	l.info("decrypt", "Save operation completed")
 	data, err := l.export()
 	if err != nil {
 		t.Fatal(err)
@@ -106,7 +107,7 @@ func TestClientLogBoundedRotationAndClear(t *testing.T) {
 	}
 	l.beginSession()
 	for i := 0; i < 1600; i++ {
-		l.info("app", "运行记录", fmt.Sprintf("%d %s", i, strings.Repeat("a", 800)))
+		l.info("decrypt", "Save operation", fmt.Sprintf("%d %s", i, strings.Repeat("sample record counter ", 40)))
 	}
 	snap := l.snapshot(0)
 	if len(snap.Entries) != logCapacity {
@@ -174,12 +175,12 @@ func TestClientLogFailureDoesNotBreakOperations(t *testing.T) {
 	if err := os.Mkdir(l.path(logFilename), 0700); err != nil {
 		t.Fatal(err)
 	}
-	l.info("module", "磁盘写入失败时的记录")
-	if s := l.snapshot(0); s.Warning == "" || s.Entries[len(s.Entries)-1].Message != "磁盘写入失败时的记录" {
+	l.info("module", "Entry retained after disk write failure")
+	if s := l.snapshot(0); s.Warning == "" || s.Entries[len(s.Entries)-1].Message != "Entry retained after disk write failure" {
 		t.Fatal(s)
 	}
 	data, err := l.export()
-	if err != nil || !strings.Contains(string(data), "磁盘写入失败时的记录") {
+	if err != nil || !strings.Contains(string(data), "Entry retained after disk write failure") {
 		t.Fatal("memory export failed", err)
 	}
 	other := newClientLog(t.TempDir())
@@ -203,7 +204,7 @@ func TestClientLogUnexpectedExitAndSafeCrashDetails(t *testing.T) {
 	fresh.beginSession()
 	n := 0
 	for _, e := range fresh.snapshot(0).Entries {
-		if e.Message == "上次运行意外中断" {
+		if e.Message == "Previous session ended unexpectedly" {
 			n++
 		}
 	}
@@ -252,7 +253,7 @@ func TestClientLogRequestsAndModuleOutputExcludePrivateData(t *testing.T) {
 			t.Fatal("leaked private detail", secret)
 		}
 	}
-	for _, expected := range []string{"HTTP 502", "SaveNexus(CN)", "GarlicSaves", "RuntimeError", "模块输出统计"} {
+	for _, expected := range []string{"HTTP 502", "SaveNexus(CN)", "GarlicSaves", "RuntimeError", "Module output counters"} {
 		if !strings.Contains(string(data), expected) {
 			t.Fatal("missing useful diagnostic", expected)
 		}
@@ -281,7 +282,7 @@ func TestClientLogsConcurrentToggleAndExport(t *testing.T) {
 	for worker := 0; worker < 5; worker++ {
 		wg.Go(func() {
 			for i := 0; i < 70; i++ {
-				l.info("app", "并发记录")
+				l.info("decrypt", "Concurrent operation")
 				_, _ = l.export()
 			}
 		})

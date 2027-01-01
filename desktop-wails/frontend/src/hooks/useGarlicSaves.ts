@@ -1,3 +1,4 @@
+import {uiText} from '../i18n';
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {backend} from '../api';
 import {cleanError} from '../lib/format';
@@ -43,6 +44,7 @@ export function useGarlicSaves(enabled: boolean) {
                 if (current.waiting) {
                     intervalRef.current = 3;
                     setWaiting(true);
+                    const info=await backend.garlicAuthStart();if(!cancelled)setAuthStart(info);
                 }
             } catch (cause) {
                 if (cancelled) return;
@@ -106,14 +108,16 @@ export function useGarlicSaves(enabled: boolean) {
         startBusy.current = true;
         setStarting(true);
         setAuthError('');
+        let timeout:number|undefined;
         try {
-            const info = await backend.garlicAuthStart(remember);
+            const info = await Promise.race([backend.garlicAuthStart(remember),new Promise<never>((_,reject)=>{timeout=window.setTimeout(()=>reject(Error(uiText('请求授权超时，请检查存档服务网络后重试'))),25000);})]);
             intervalRef.current = Math.max(1, info.interval || 3);
             setAuthStart(info);
             setWaiting(true);
         } catch (cause) {
             setAuthError(cleanError(cause));
         } finally {
+            if(timeout!==undefined)window.clearTimeout(timeout);
             startBusy.current = false;
             setStarting(false);
         }

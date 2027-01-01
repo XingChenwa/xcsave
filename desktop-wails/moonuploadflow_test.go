@@ -279,8 +279,8 @@ func TestMoonConstrainedUploadRetriesOnlyFailedChunk(t *testing.T) {
 	}
 	foundReduction, foundRetry := false, false
 	for _, entry := range m.logs.snapshot(0).Entries {
-		foundReduction = foundReduction || entry.Message == "SaveNexus(CN) · 调整上传并发" && strings.Contains(entry.Detail, "2 → 1")
-		foundRetry = foundRetry || entry.Message == "SaveNexus(CN) · 重试上传分片"
+		foundReduction = foundReduction || entry.Message == "SaveNexus(CN) · upload.concurrency.adjusted" && strings.Contains(entry.Detail, "previous=2 current=1")
+		foundRetry = foundRetry || entry.Message == "SaveNexus(CN) · upload.chunk.retry"
 	}
 	if !foundReduction || !foundRetry {
 		t.Fatal("missing upload recovery diagnostics")

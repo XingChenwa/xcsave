@@ -123,6 +123,7 @@ export const backend = {
     async clientLogs(since = 0): Promise<ClientLogSnapshot | null> {return await DesktopService.ClientLogs(since) as ClientLogSnapshot | null;},
     setSaveLogs: DesktopService.SetSaveLogs,
     clearClientLogs: DesktopService.ClearClientLogs,
+    exportFilteredClientLogs: DesktopService.ExportFilteredClientLogs,
     exportClientLogs: DesktopService.ExportClientLogs,
     reportClientEvent: DesktopService.ReportClientEvent,
     saveVersions: DesktopService.SaveVersions,
@@ -338,6 +339,7 @@ export const backend = {
     async garlicAuthStart(remember = true): Promise<GarlicAuthStart> {
         const raw = (await DesktopService.GarlicAuthStart(remember)) as unknown as Partial<GarlicAuthStart> | null;
         return {
+            browserOpened: Boolean(raw?.browserOpened),
             verificationUrl: raw?.verificationUrl ?? '',
             userCode: raw?.userCode ?? '',
             interval: raw?.interval ?? 3,

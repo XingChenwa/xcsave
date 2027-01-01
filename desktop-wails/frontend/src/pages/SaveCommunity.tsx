@@ -457,6 +457,8 @@ export function SaveCommunity({
 }
 
 type FlowProps = {
+ targetDir?: string;
+ targetTitleId?: string;
     flow: SaveFlow;
     backups: PS5Backup[];
     close: () => void;
@@ -474,18 +476,18 @@ function backupChoice(b: PS5Backup) {
     };
 }
 
-export function SaveDialog({flow, backups, close, published, workspace, connectPS5, onPC}: FlowProps) {
+export function SaveDialog({flow, backups, close, published, workspace, connectPS5, onPC, targetDir, targetTitleId}: FlowProps) {
     const publish = flow.mode === 'publish';
     const community = flow.mode === 'use';
     const pc = community && (flow.intent === 'pc' || flow.item.titleId === 'GTA6');
-    const bind = (flow.mode === 'local' && (flow.intent === 'bind' || flow.intent === 'ps5' || !!flow.selection))
-        || (flow.mode === 'use' && flow.intent === 'ps5');
-    const replace = flow.mode === 'local' && flow.intent === 'replace';
+    const bind = !targetDir && ((flow.mode === 'local' && (flow.intent === 'bind' || flow.intent === 'ps5' || !!flow.selection))
+        || (flow.mode === 'use' && flow.intent === 'ps5'));
+    const replace = (flow.mode === 'local' && flow.intent === 'replace') || (!!targetDir&&flow.mode==='use');
     const adopt = !publish && !bind && !replace;
     const options = backups.filter(
-        (b) => !b.localOnly && (b.hasImported || b.hasWorkspace),
+        (b) => !b.localOnly && (b.hasImported || b.hasWorkspace) && (!targetDir||b.downloadDir===targetDir),
     );
-    const [dir, setDir] = useState(replace || (bind && flow.selection) ? (flow.mode === 'local' ? flow.path : '') : '');
+    const [dir, setDir] = useState(targetDir || (replace || (bind && flow.selection) ? (flow.mode === 'local' ? flow.path : '') : ''));
     const [library, setLibrary] = useState<{id: string; dir: string; targets: SaveTarget[]; path: string}>();
     const [source, setSource] = useState<SaveSource | undefined>(flow.selection?.source);
     const [targets, setTargets] = useState<SaveTarget[]>([]);
@@ -728,7 +730,7 @@ export function SaveDialog({flow, backups, close, published, workspace, connectP
                     if (active) setDir('');
                     return;
                 }
-                const list = (await backend.saveTargets(m.id)) || [];
+                const list = ((await backend.saveTargets(m.id)) || []).filter(t=>!targetTitleId||t.titleId===targetTitleId);
                 const owner = await backend.ps5ReplacementIdentity(m.id);
                 if (!active) return;
                 const eligible = source?.titleId && regions.length ? list.filter((t) => sameGame(t.titleId, source.titleId)) : list;
@@ -788,12 +790,12 @@ export function SaveDialog({flow, backups, close, published, workspace, connectP
                         {uiText("替换前的文件")}<code>{done}</code>
                     </label>
                     <footer>
-                        <button className="btn" onClick={close}>
-                            {uiText("完成")}</button>
+                        {!targetDir&&<button className="btn" onClick={close}>
+                            {uiText("完成")}</button>}
                         <button className="btn primary" onClick={() => workspace(dir)}>
-                            {uiText("打开工作区")}</button>
-                        <button className="btn primary" onClick={() => {modal.current?.close(); setReturnOpen(true);}}>
-                            {uiText("传回目标 PS5")}</button>
+                            {uiText(targetDir?"继续引导":"打开工作区")}</button>
+                        {!targetDir&&<button className="btn primary" onClick={() => {modal.current?.close(); setReturnOpen(true);}}>
+                            {uiText("传回目标 PS5")}</button>}
                     </footer>
                 </>
             ) : (

@@ -118,7 +118,7 @@ func TestPS5ScopedSlotDownload(t *testing.T) {
 			if logErr != nil {
 				t.Fatal(logErr)
 			}
-			for _, stage := range []string{"开始下载存档", "单个存档槽", "解密存档镜像完成", "下载与工作区导入完成"} {
+			for _, stage := range []string{"Save download requested", "scope=slot", "Decrypt save image completed", "Download and workspace import completed"} {
 				if !strings.Contains(string(data), stage) {
 					t.Fatal("missing scoped download log", stage)
 				}

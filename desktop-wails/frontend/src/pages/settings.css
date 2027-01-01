@@ -213,3 +213,5 @@
 .save-service-statistics dd { margin: 4px 0 0; font-size: 17px; font-variant-numeric: tabular-nums; }
 .save-service-monitor ul { list-style: none; padding: 0; display: grid; gap: 10px; }
 .save-service-monitor li { overflow-wrap: anywhere; padding: 10px 0; border-bottom: 1px solid var(--border, #8884); }
+
+.service-authorization-link {flex-basis:100%;min-width:0;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--panel-2);color:var(--text);font:inherit;font-size:12px;}

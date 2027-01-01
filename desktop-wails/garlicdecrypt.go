@@ -369,6 +369,8 @@ func (c *garlicClient) uploadGarlicChunks(ctx context.Context, client *http.Clie
 }
 
 func (c *garlicClient) waitGarlicFileJob(ctx context.Context, client *http.Client, jobID string, observers ...func(SaveServiceJob)) error {
+	started := time.Now()
+	lastState := ""
 	delay := garlicJobInitialPoll
 	for {
 		if err := waitGarlicContext(ctx, delay); err != nil {
@@ -404,6 +406,18 @@ func (c *garlicClient) waitGarlicFileJob(ctx context.Context, client *http.Clien
 			job.ID = jobID
 		}
 		c.rememberServiceJob(job)
+		pos, total := -1, -1
+		if job.QueuePosition != nil {
+			pos = *job.QueuePosition
+		}
+		if job.QueueTotal != nil {
+			total = *job.QueueTotal
+		}
+		signature := fmt.Sprintf("%s/%d/%d", job.Status, pos, total)
+		if signature != lastState {
+			c.logJobState(job, time.Since(started).Milliseconds())
+			lastState = signature
+		}
 		for _, observe := range observers {
 			observe(job)
 		}

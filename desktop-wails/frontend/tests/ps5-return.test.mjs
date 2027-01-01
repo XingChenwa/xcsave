@@ -79,3 +79,16 @@ test('replacement preview shows the selected source progress rather than its pac
         assert.match(html,/slot-b\/save.dat/);
     } finally {await server.close();}
 });
+
+
+test('guided community save uses the fixed replacement target instead of standalone import', async () => {
+    const server=await createServer({configFile:false,server:{middlewareMode:true,hmr:false},optimizeDeps:{noDiscovery:true,entries:[]},appType:'custom',esbuild:{jsx:'automatic'}});
+    try {
+        const {SaveDialog}=await server.ssrLoadModule('/src/pages/SaveCommunity.tsx');
+        const source={id:'source',title:'Sample game',titleId:'PPSA12345',slots:1,size:4,files:['memory.dat'],encodings:{'memory.dat':'JSAV'}};
+        const html=renderToStaticMarkup(h(SaveDialog,{flow:{mode:'use',intent:'ps5',item:{id:'shared',titleId:'PPSA12345'},selection:{source,file:'memory.dat',batch:false,folder:''}},targetDir:'/fixed/backup',targetTitleId:'PPSA12345',backups:[],close(){},published(){},workspace(){}}));
+        assert.match(html,/来源文件/);
+        assert.doesNotMatch(html,/将导入全部槽位和游戏文件/);
+        assert.doesNotMatch(html,/连接 PS5 后继续/);
+    } finally {await server.close();}
+});

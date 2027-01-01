@@ -50,6 +50,7 @@ export function TransferDialog({
     targetTitleId,
     openWorkspaceLabel,
     autoOpenWorkspace,
+    initialScope,
 }: {
     status: PS5TransferStatus | null;
     console: PS5Console | null;
@@ -68,6 +69,7 @@ export function TransferDialog({
     targetTitleId?: string;
     openWorkspaceLabel?: string;
     autoOpenWorkspace?: boolean;
+    initialScope?: PS5DecryptScope;
 }) {
     const [selectedOwner, setSelectedOwner] = useState('');
     const autoOpened = useRef(false);
@@ -75,7 +77,7 @@ export function TransferDialog({
     const state = titles[rawState] ? rawState : 'failed';
     const isActive = isPS5TransferActive(status);
     const choosing = state === 'choose_decrypt';
-    const [scope, setScope] = useState(() => targetTitleId ? 'game' as const : defaultDecryptScope());
+    const [scope, setScope] = useState(() => targetTitleId ? 'game' as const : initialScope || defaultDecryptScope());
     const [gameId, setGameId] = useState(targetTitleId || '');
     const [regionIds, setRegionIds] = useState<string[]>([]);
     useEffect(() => {

@@ -103,3 +103,11 @@
 @media(max-width:1080px) {.workflow-library-summary > div {flex-direction:column;gap:4px}.workflow-device-grid {grid-template-columns:minmax(0,1fr)}.workflow-device-steps {gap:7px}.workflow-device-steps li {padding:11px;gap:7px}}
 @media(max-width:800px) {.workflow-library-filters {grid-template-columns:repeat(2,minmax(0,1fr))}.workflow-library-summary {grid-template-columns:repeat(2,minmax(0,1fr))}.workflow-device-steps {grid-template-columns:repeat(2,minmax(0,1fr))}.workflow-backup-item .backup-head {flex-wrap:wrap;gap:7px}.workflow-backup-state {max-width:100%}}
 @media(max-width:520px) {.workflow-library-toolbar {grid-template-columns:minmax(0,1fr)}.workflow-library-summary > div {padding:13px}.workflow-library-summary strong {font-size:19px}.workflow-backup-list .workflow-backup-item {padding:12px;gap:10px}.workflow-backup-item .backup-cover {width:42px;height:42px}.workflow-backup-primary .btn {font-size:11px;min-height:34px}.workflow-device-next,.workflow-console-picker {padding:18px}.workflow-console-picker .devices-discovery-head {flex-wrap:wrap;gap:12px}.workflow-console-picker .devices-discovery-head > div {flex-basis:100%}.workflow-service-dialog {padding:17px}.workflow-replacement {flex-wrap:wrap}.workflow-device-steps strong {font-size:11px}}
+
+.guided-save-intro {padding:20px;margin-bottom:16px;}
+.guided-save-panel {width:min(1000px,calc(100vw - 40px));max-height:90vh;overflow:auto;padding:24px;}
+.guided-save-panel>.workflow-device-steps {margin:20px 0;}
+.guided-save-panel>.settings-service-actions {margin:16px 0;}
+
+.guided-save-panel {max-width:1000px;box-sizing:border-box;}
+.guided-save-panel .workflow-device-steps {grid-template-columns:repeat(3,minmax(0,1fr));}

@@ -236,7 +236,7 @@ func TestMoonChunkAckDeadlineIsRetryable(t *testing.T) {
 			failure = &entries[i]
 		}
 	}
-	if failure == nil || !strings.Contains(failure.Detail, "请求超时") || strings.Contains(failure.Message, "取消") {
+	if failure == nil || !strings.Contains(failure.Detail, "Request timed out") || strings.Contains(strings.ToLower(failure.Message), "cancel") {
 		t.Fatalf("wrong timeout diagnostic: %+v", entries)
 	}
 }

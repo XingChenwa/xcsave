@@ -10,7 +10,6 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
-	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -29,15 +28,20 @@ const (
 // Messages consist of host labels and counters only. Do not pass errors,
 // command lines, paths, module output, request data or response bodies here.
 type ClientLogEntry struct {
-	Time     string `json:"time"`
-	Version  string `json:"version"`
-	Build    string `json:"build"`
-	Platform string `json:"platform,omitempty"`
-	Arch     string `json:"arch,omitempty"`
-	Level    string `json:"level"`
-	Source   string `json:"source"`
-	Message  string `json:"message"`
-	Detail   string `json:"detail"`
+	Event      string `json:"event"`
+	DurationMs *int64 `json:"durationMs,omitempty"`
+	HTTPStatus *int   `json:"httpStatus,omitempty"`
+	Category   string `json:"category"`
+	Provider   string `json:"provider,omitempty"`
+	Time       string `json:"time"`
+	Version    string `json:"version"`
+	Build      string `json:"build"`
+	Platform   string `json:"platform,omitempty"`
+	Arch       string `json:"arch,omitempty"`
+	Level      string `json:"level"`
+	Source     string `json:"source"`
+	Message    string `json:"message"`
+	Detail     string `json:"detail"`
 }
 
 type ClientLogSnapshot struct {
@@ -99,6 +103,16 @@ func (l *clientLog) load(name string) {
 }
 
 func (l *clientLog) remember(e ClientLogEntry) {
+	completeLogMetadata(&e)
+	if quietClientLog(e.Level, e.Source, e.Message) {
+		return
+	}
+	e.Category = logCategory(e.Source)
+	e.Message = englishLogText(e.Message)
+	e.Detail = englishLogText(sanitizeLogDetail(e.Detail))
+	if e.Message == "" {
+		e.Message = e.Source + " operation"
+	}
 	l.entries = append(l.entries, e)
 	if len(l.entries) > logCapacity {
 		l.entries[0] = ClientLogEntry{}
@@ -139,7 +153,23 @@ func (l *clientLog) add(level, source, message, detail string) {
 }
 
 func (l *clientLog) addLocked(level, source, message, detail string) {
-	entry := ClientLogEntry{Time: time.Now().Format(time.RFC3339Nano), Version: betaVersion, Build: betaBuild, Platform: runtime.GOOS, Arch: runtime.GOARCH, Level: level, Source: source, Message: message, Detail: detail}
+	if quietClientLog(level, source, message) {
+		return
+	}
+	provider := ""
+	if strings.Contains(message, "SaveNexus(CN)") || strings.Contains(detail, "SaveNexus(CN)") {
+		provider = "moon"
+	} else if strings.Contains(message, "GarlicSaves") || strings.Contains(detail, "GarlicSaves") {
+		provider = "garlic"
+	}
+	message = englishLogText(message)
+	detail = englishLogText(sanitizeLogDetail(detail))
+	if message == "" {
+		message = source + " operation"
+	}
+
+	entry := ClientLogEntry{Category: logCategory(source), Provider: provider, Time: time.Now().Format(time.RFC3339Nano), Version: betaVersion, Build: betaBuild, Platform: runtime.GOOS, Arch: runtime.GOARCH, Level: level, Source: source, Message: message, Detail: detail}
+	completeLogMetadata(&entry)
 	l.remember(entry)
 	if l.saving && l.appendFile(entry) != nil {
 		l.warning = "日志写入失败，本次记录仍可在这里查看和导出。请检查磁盘空间和写入权限。"
@@ -161,7 +191,6 @@ func (l *clientLog) beginSession() {
 		}
 		l.markActive()
 	}
-	l.addLocked("info", "app", "客户端启动", "")
 }
 
 func (l *clientLog) markActive() {
@@ -177,7 +206,6 @@ func (l *clientLog) endSession() {
 		return
 	}
 	l.active = false
-	l.addLocked("info", "app", "客户端正常退出", "")
 	if l.saving {
 		_ = os.Remove(l.path(logMarker))
 	}
@@ -198,6 +226,7 @@ func (l *clientLog) setSaving(enabled bool) error {
 		return errors.New("无法更改日志偏好，请检查写入权限")
 	}
 	l.saving = enabled
+	l.revision++
 	l.warning = ""
 	if enabled {
 		if l.active {
@@ -247,10 +276,10 @@ func (l *clientLog) clear() error {
 func (l *clientLog) snapshot(since int64) *ClientLogSnapshot {
 	l.mu.Lock()
 	defer l.mu.Unlock()
-	if l.revision == since {
+	if since != 0 && l.revision == since {
 		return nil
 	}
-	return &ClientLogSnapshot{Saving: l.saving, Warning: l.warning, Revision: l.revision, Entries: slices.Clone(l.entries)}
+	return &ClientLogSnapshot{Saving: l.saving, Warning: l.warning, Revision: l.revision, Entries: cloneDiagnosticEntries(l.entries)}
 }
 
 func (d *Desktop) ClientLogs(since int64) *ClientLogSnapshot { return d.logs.snapshot(since) }
@@ -264,8 +293,9 @@ func (d *Desktop) ClearClientLogs() error {
 	return d.logs.clear()
 }
 
-func (l *clientLog) export() ([]byte, error) {
-	entries := l.snapshot(0).Entries
+func (l *clientLog) export() ([]byte, error) { return l.exportFiltered(ClientLogFilter{}) }
+func (l *clientLog) exportFiltered(filter ClientLogFilter) ([]byte, error) {
+	entries := filterDiagnosticLogs(l.snapshot(0).Entries, filter)
 	if len(entries) == 0 {
 		return nil, errors.New("没有可导出的日志")
 	}
@@ -281,8 +311,9 @@ func (l *clientLog) export() ([]byte, error) {
 
 // Explicit user export is separate from automatic persistence. Never attach
 // raw legacy log files, user settings, task history or save files.
-func (d *Desktop) ExportClientLogs() (bool, error) {
-	data, err := d.logs.export()
+func (d *Desktop) ExportClientLogs() (bool, error) { return d.exportDiagnosticLogs(ClientLogFilter{}) }
+func (d *Desktop) exportDiagnosticLogs(filter ClientLogFilter) (bool, error) {
+	data, err := d.logs.exportFiltered(filter)
 	if err != nil {
 		return false, err
 	}

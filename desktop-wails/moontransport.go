@@ -223,7 +223,7 @@ func (m *moonService) postChunk(ctx context.Context, path string, data []byte) e
 			break
 		}
 		if m.logs != nil {
-			detail := fmt.Sprintf("第 %d/%d 次 · %d KiB · %s", attempt+2, moonTransferAttempts, (len(data)+1023)/1024, logReason(last))
+			detail := fmt.Sprintf("attempt=%d/%d chunk_kib=%d reason=%s", attempt+2, moonTransferAttempts, (len(data)+1023)/1024, logReason(last))
 			m.logs.info("service", "SaveNexus(CN) · 重试上传分片", detail)
 		}
 		m.http.CloseIdleConnections()
@@ -322,7 +322,7 @@ func (m *moonService) uploadChunks(ctx context.Context, file *os.File, total int
 	flow := newMoonUploadFlow(min(int(count), moonTransferLanes), m.logs)
 	ctx = context.WithValue(ctx, moonUploadFlowKey{}, flow)
 	if m.logs != nil {
-		m.logs.info("service", "SaveNexus(CN) · 开始分片上传", fmt.Sprintf("%d 个分片 · 每片 %d KiB · 初始并发 %d", count, (size+1023)/1024, flow.limit))
+		m.logs.info("service", "SaveNexus(CN) · 开始分片上传", fmt.Sprintf("chunks=%d chunk_kib=%d initial_concurrency=%d", count, (size+1023)/1024, flow.limit))
 	}
 	work := make(chan int64)
 	var wg sync.WaitGroup

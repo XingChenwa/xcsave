@@ -11,14 +11,14 @@ import './client-logs.css';
 export type ClientLogEntry = {
     time: string; version: string; build: string;
     platform?: string; arch?: string;
-    level: string; source: string; message: string; detail: string;
+    level: string; source: string; message: string; detail: string; category?:string; provider?:string; durationMs?:number; httpStatus?:number; event?:string;
 };
 export type ClientLogSnapshot = {
     saving: boolean; warning: string; revision: number; entries: ClientLogEntry[];
 };
 export const logSources: Record<string, string> = {
     get network(){return uiText('局域网访问');},
-    get app() { return uiText("启动与异常"); }, get pair() { return uiText("主机配对"); }, get download() { return uiText("存档下载"); }, get decrypt() { return uiText("存档解密"); },
+    get app() { return uiText("客户端异常"); }, get pair() { return uiText("主机配对"); }, get download() { return uiText("存档下载"); }, get decrypt() { return uiText("存档解密"); },
     get service() { return uiText("存档服务"); }, get library() { return uiText("存档库"); }, get workspace() { return uiText("工作区"); }, get module() { return uiText("模块"); }, get return() { return uiText("传回主机"); }, get update() { return uiText("软件更新"); },
 };
 const levels: Record<string, string> = {get info() { return uiText("信息"); }, get warn() { return uiText("提醒"); }, get error() { return uiText("错误"); }};
@@ -26,7 +26,7 @@ const levels: Record<string, string> = {get info() { return uiText("信息"); },
 export function filterClientLogs(entries: ClientLogEntry[], query: string, level: string, source: string) {
     const words = query.normalize('NFKC').toLowerCase().trim().split(/\s+/).filter(Boolean);
     return entries.filter(e => (!level || e.level === level) && (!source || e.source === source) &&
-        words.every(word => [e.message, e.detail, e.version, e.build, e.time, logSources[e.source] || e.source]
+        words.every(word => [e.message, e.detail, e.version, e.build, e.time, e.source, e.category||'', e.provider||'']
             .join(' ').normalize('NFKC').toLowerCase().includes(word))).slice().reverse();
 }
 
@@ -123,14 +123,16 @@ export function ClientLogs({bridged, close}: {bridged: boolean; close: () => voi
     const [query, setQuery] = useState('');
     const [level, setLevel] = useState('');
     const [source, setSource] = useState('');
+    const [category,setCategory]=useState('');
+    const [provider,setProvider]=useState('');
     const [limit, setLimit] = useState(80);
     const [busy, setBusy] = useState(false);
     const [confirm, setConfirm] = useState(false);
     const [notice, setNotice] = useState('');
     const [actionError, setActionError] = useState('');
     const entries = snapshot?.entries ?? [];
-    const filtered = useMemo(() => filterClientLogs(entries, query, level, source), [entries, query, level, source]);
-    useEffect(() => {setLimit(80);}, [query, level, source]);
+    const filtered = useMemo(() => filterClientLogs(entries, query, level, source).filter(e=>(!category||e.category===category)&&(!provider||e.provider===provider)), [entries, query, level, source,category,provider]);
+    useEffect(() => {setLimit(80);}, [query, level, source,category,provider]);
     async function run(action: () => Promise<string>) {
         if (busy) return;
         setBusy(true); setNotice(''); setActionError('');
@@ -155,8 +157,8 @@ export function ClientLogs({bridged, close}: {bridged: boolean; close: () => voi
                     <button type="button" className="btn sm" disabled={!bridged || busy} aria-label={uiText("刷新日志")} onClick={() => void refresh()}>
                         <Icon name="refresh" size={15}/>
                     </button>
-                    <button type="button" className="btn sm" disabled={!entries.length || busy}
-                        onClick={() => void run(async () => (await backend.exportClientLogs()) ? uiText("诊断日志已导出") : '')}>
+                    <button type="button" className="btn sm" disabled={!filtered.length || busy}
+                        onClick={() => void run(async () => (await backend.exportFilteredClientLogs({category,provider,source,level,query})) ? uiText("诊断日志已导出") : '')}>
                         <Icon name="download" size={15}/>{uiText("导出日志")}</button>
                     <button type="button" className="btn sm" disabled={!snapshot || busy} onClick={() => setConfirm(!confirm)}>{uiText("清空")}</button>
                 </div>
@@ -168,6 +170,10 @@ export function ClientLogs({bridged, close}: {bridged: boolean; close: () => voi
                         onChange={e => setQuery(e.target.value)} autoComplete="off" spellCheck={false}/>
                     {query && <button type="button" aria-label={uiText("清除搜索")} onClick={() => setQuery('')}><Icon name="x" size={14}/></button>}
                 </div>
+                <Select label={uiText('问题分类')} value={category} onChange={value=>{setCategory(value);setSource('');setProvider('');}} options={[
+                    {value:'',label:uiText('全部问题')},{value:'save-service',label:uiText('存档服务问题')},{value:'client',label:uiText('客户端问题')},{value:'transfer',label:uiText('PS5 传输问题')},{value:'workspace',label:uiText('存档与模块问题')},
+                ]}/>
+                <Select label={uiText('存档服务')} value={provider} onChange={setProvider} disabled={!!category&&category!=='save-service'} options={[{value:'',label:uiText('全部服务')},{value:'moon',label:'SaveNexus(CN)'},{value:'garlic',label:'GarlicSaves'}]}/>
                 <Select label={uiText("日志类型")} value={level} onChange={setLevel} options={[
                     {value: '', label: uiText("全部类型")}, ...Object.entries(levels).map(([value, label]) => ({value, label})),
                 ]}/>
@@ -199,8 +205,8 @@ export function ClientLogs({bridged, close}: {bridged: boolean; close: () => voi
                     </div>
                 </article>)}
                 {!filtered.length && <div className="xc-log-empty"><Icon name="file" size={28}/>
-                    <strong>{loading ? uiText("正在读取日志…") : entries.length ? uiText("没有匹配的记录") : uiText("暂无运行记录")}</strong>
-                    <span>{entries.length ? uiText("试试调整关键词或筛选条件。") : uiText("执行配对、解密或更新检查后，会在这里显示记录。")}</span>
+                    <strong>{loading ? uiText("正在读取日志…") : entries.length ? uiText("没有匹配的记录") : uiText("暂无诊断记录")}</strong>
+                    <span>{entries.length ? uiText("试试调整关键词或筛选条件。") : uiText("操作失败或需要诊断时，相关记录会显示在这里。")}</span>
                 </div>}
                 {filtered.length > limit && <button type="button" className="xc-log-more" onClick={() => setLimit(n => n + 80)}>
                     {uiText("加载更多 · 还有")} {filtered.length - limit} {uiText("条")}</button>}
@@ -208,7 +214,7 @@ export function ClientLogs({bridged, close}: {bridged: boolean; close: () => voi
             <div className="xc-log-bottom">
                 <SavingControl saving={snapshot?.saving ?? false} disabled={!snapshot || busy}
                     change={save => run(async () => {await backend.setSaveLogs(save); return save ? uiText("已开始保存此后产生的日志") : uiText("已停止保存新日志");})}/>
-                <p><Icon name="shield" size={14}/>{uiText("最多显示最近 1,000 条。导出包含当前全部记录。日志不自动上传。")}</p>
+                <p><Icon name="shield" size={14}/>{uiText("最多显示最近 1,000 条。导出仅包含当前筛选的记录。日志不自动上传。")}</p>
             </div>
         </div>
     </Panel>;

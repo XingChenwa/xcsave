@@ -251,9 +251,9 @@ func TestAppUpdateDownloadAndIntegrityFailure(t *testing.T) {
 				t.Fatal(err)
 			}
 			status := waitTransferFinished(t, f.desktop)
-			expected := "下载软件更新完成"
+			expected := "Download software update completed"
 			if corrupt {
-				expected = "下载软件更新失败"
+				expected = "Download software update failed"
 			}
 			found := false
 			for _, entry := range f.desktop.logs.snapshot(0).Entries {

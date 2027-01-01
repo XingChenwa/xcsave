@@ -122,14 +122,13 @@ func (l *clientLog) failure(source, action string, err error, contextInfo ...str
 // defer logs.operation(... )(&err) measures the actual task, not the UI action.
 func (l *clientLog) operation(source, action string, detail ...string) func(*error) {
 	started := time.Now()
-	l.info(source, "开始"+action, detail...)
 	return func(err *error) {
 		if p := recover(); p != nil {
 			l.crash(action, debug.Stack())
 			panic(p)
 		}
 		if *err != nil {
-			l.failure(source, action, *err, detail...)
+			l.failure(source, action, *err, append(detail, fmt.Sprintf("elapsed_ms=%d", time.Since(started).Milliseconds()))...)
 			return
 		}
 		l.info(source, action+"完成", fmt.Sprintf("%d ms", time.Since(started).Milliseconds()))
@@ -187,7 +186,7 @@ func (d *Desktop) ReportClientEvent(code, detail string) {
 	note := sanitizeLogText(detail)
 	switch code {
 	case "ready":
-		d.logs.info("app", "客户端界面已就绪")
+		return
 	case "error":
 		d.logs.add("error", "app", "界面脚本发生异常", note)
 	case "promise":
@@ -231,7 +230,7 @@ func (l *clientLog) request(provider string, client *http.Client, req *http.Requ
 		action := provider + " · " + requestStage(req)
 		elapsed := time.Since(start).Milliseconds()
 		if err != nil {
-			l.failure("service", action, err)
+			l.failure("service", action, err, fmt.Sprintf("elapsed_ms=%d", elapsed))
 		} else {
 			level := "info"
 			if resp.StatusCode >= 500 {
@@ -239,7 +238,9 @@ func (l *clientLog) request(provider string, client *http.Client, req *http.Requ
 			} else if resp.StatusCode >= 400 {
 				level = "warn"
 			}
-			l.add(level, "service", action, fmt.Sprintf("HTTP %d · %d ms", resp.StatusCode, elapsed))
+			if !(level == "info" && (requestStage(req) == "查询任务" || strings.Contains(req.URL.Path, "/device/token"))) {
+				l.add(level, "service", action, fmt.Sprintf("HTTP %d · elapsed_ms=%d", resp.StatusCode, elapsed))
+			}
 		}
 	}
 	return resp, err
@@ -259,7 +260,7 @@ func (l *clientLog) stage(source, state string) {
 		"installing": "安装模块", "verifying": "校验下载文件", "complete": "任务完成",
 	}[state]
 	if label != "" {
-		l.info(source, label)
+		l.info(source, "stage="+state)
 	}
 }
 

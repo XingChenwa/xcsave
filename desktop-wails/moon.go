@@ -165,6 +165,13 @@ func (m *moonService) auth(ctx context.Context, path string, payload any, token 
 	return nil
 }
 func (m *moonService) start(ctx context.Context, c *garlicClient, remember bool) (GarlicAuthStart, error) {
+	m.mu.Lock()
+	if m.pending != nil && m.pending.ExpiresAt > time.Now().Unix() {
+		info := pendingAuthInfo(m.pending)
+		m.mu.Unlock()
+		return info, nil
+	}
+	m.mu.Unlock()
 	var f struct {
 		Code     string `json:"user_code"`
 		Private  string `json:"device_code"`
@@ -185,17 +192,19 @@ func (m *moonService) start(ctx context.Context, c *garlicClient, remember bool)
 		return GarlicAuthStart{}, errors.New("SaveNexus(CN) 授权码无效")
 	}
 	url := moonOrigin + "/device#user_code=" + f.Code
-	if e := c.openBrowser(url); e != nil {
-		return GarlicAuthStart{}, e
-	}
 	m.mu.Lock()
-	defer m.mu.Unlock()
 	now := time.Now().Unix()
-	m.pending = &garlicPending{DeviceCode: f.Private, ExpiresAt: now + int64(min(f.Timeout, 600)), Interval: min(600, max(3, f.Interval))}
+	m.pending = &garlicPending{VerificationURL: url, UserCode: f.Code, DeviceCode: f.Private, ExpiresAt: now + int64(min(f.Timeout, 600)), Interval: min(600, max(3, f.Interval))}
 	m.pendingRemember = remember
 	m.lastError = ""
 	m.next = now + int64(m.pending.Interval)
-	return GarlicAuthStart{VerificationURL: url, UserCode: f.Code, Interval: m.pending.Interval, ExpiresAt: m.pending.ExpiresAt}, nil
+	info := pendingAuthInfo(m.pending)
+	m.mu.Unlock()
+	info.BrowserOpened = tryAuthBrowser(c.openBrowser, url)
+	if !info.BrowserOpened {
+		m.logs.add("warn", "app", "SaveNexus(CN) · authorization.browser.unconfirmed", "Manual authorization link is available")
+	}
+	return info, nil
 }
 
 type moonToken struct {

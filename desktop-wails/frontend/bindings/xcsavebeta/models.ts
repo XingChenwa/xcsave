@@ -81,6 +81,11 @@ export interface AppLink {
  * command lines, paths, module output, request data or response bodies here.
  */
 export interface ClientLogEntry {
+    "event": string;
+    "durationMs"?: number | null;
+    "httpStatus"?: number | null;
+    "category": string;
+    "provider"?: string;
     "time": string;
     "version": string;
     "build": string;
@@ -90,6 +95,14 @@ export interface ClientLogEntry {
     "source": string;
     "message": string;
     "detail": string;
+}
+
+export interface ClientLogFilter {
+    "category": string;
+    "provider": string;
+    "source": string;
+    "level": string;
+    "query": string;
 }
 
 export interface ClientLogSnapshot {
@@ -149,6 +162,7 @@ export interface GarlicAuthPoll {
 }
 
 export interface GarlicAuthStart {
+    "browserOpened": boolean;
     "verificationUrl": string;
     "userCode": string;
     "interval": number;

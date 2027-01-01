@@ -92,7 +92,7 @@ func (f *moonUploadFlow) observe(status int, err error, elapsed time.Duration) {
 				reason = fmt.Sprintf("HTTP %d", status)
 			}
 		}
-		f.logs.add(level, "service", "SaveNexus(CN) · 调整上传并发", fmt.Sprintf("%d → %d · %s", previous, current, reason))
+		f.logs.add(level, "service", "SaveNexus(CN) · 调整上传并发", fmt.Sprintf("previous=%d current=%d reason=%s", previous, current, reason))
 	}
 }
 

@@ -261,6 +261,10 @@ export function ExportExistingWorkspace(path: string): $CancellablePromise<strin
     return $Call.ByID(775156152, path);
 }
 
+export function ExportFilteredClientLogs(filter: $models.ClientLogFilter): $CancellablePromise<boolean> {
+    return $Call.ByID(1755334925, filter);
+}
+
 export function ExportMobileDocument(id: string): $CancellablePromise<boolean> {
     return $Call.ByID(3651363429, id);
 }

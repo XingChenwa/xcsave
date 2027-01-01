@@ -50,6 +50,7 @@ type GarlicStatus struct {
 }
 
 type GarlicAuthStart struct {
+	BrowserOpened   bool   `json:"browserOpened"`
 	VerificationURL string `json:"verificationUrl"`
 	UserCode        string `json:"userCode"`
 	Interval        int    `json:"interval"`
@@ -71,9 +72,10 @@ type garlicCredentials struct {
 }
 
 type garlicPending struct {
-	DeviceCode string
-	Interval   int
-	ExpiresAt  int64
+	VerificationURL, UserCode string
+	DeviceCode                string
+	Interval                  int
+	ExpiresAt                 int64
 }
 
 type garlicClient struct {
@@ -386,8 +388,9 @@ func sanitizeGarlicUsername(value string) string {
 func (c *garlicClient) startAuth(ctx context.Context) (GarlicAuthStart, error) {
 	c.mu.Lock()
 	if c.pending != nil && c.pending.ExpiresAt > time.Now().Unix() {
+		info := pendingAuthInfo(c.pending)
 		c.mu.Unlock()
-		return GarlicAuthStart{}, fmt.Errorf("存档服务登录正在进行，请稍候")
+		return info, nil
 	}
 	c.mu.Unlock()
 
@@ -425,6 +428,7 @@ func (c *garlicClient) startAuth(ctx context.Context) (GarlicAuthStart, error) {
 		interval = 3
 	}
 	pending := &garlicPending{
+		VerificationURL: verificationURL, UserCode: userCode,
 		DeviceCode: deviceCode,
 		Interval:   int(interval),
 		ExpiresAt:  time.Now().Add(time.Duration(expiresIn) * time.Second).Unix(),
@@ -437,15 +441,12 @@ func (c *garlicClient) startAuth(ctx context.Context) (GarlicAuthStart, error) {
 	if open == nil {
 		open = func(target string) error { return application.Get().Browser.OpenURL(target) }
 	}
-	if err := open(verificationURL); err != nil {
-		c.mu.Lock()
-		if c.pending == pending {
-			c.pending = nil
-		}
-		c.mu.Unlock()
-		return GarlicAuthStart{}, fmt.Errorf("无法打开系统浏览器")
+	opened := tryAuthBrowser(open, verificationURL)
+	if !opened {
+		c.logs.add("warn", "app", "GarlicSaves · authorization.browser.unconfirmed", "Manual authorization link is available")
 	}
 	return GarlicAuthStart{
+		BrowserOpened:   opened,
 		VerificationURL: verificationURL,
 		UserCode:        userCode,
 		Interval:        int(interval),
@@ -652,12 +653,16 @@ func (d *Desktop) GarlicStatus() GarlicStatus {
 }
 
 func (d *Desktop) GarlicAuthStart(remember bool) (GarlicAuthStart, error) {
-	d.garlic.providerMu.Lock()
-	defer d.garlic.providerMu.Unlock()
-	if d.garlic.moonEnabled.Load() {
-		return d.garlic.moon.start(context.Background(), d.garlic, remember)
+	if !d.garlic.providerMu.TryLock() {
+		return GarlicAuthStart{}, fmt.Errorf("存档服务有操作正在进行，请稍后重试")
 	}
-	return d.garlic.startAuth(context.Background())
+	defer d.garlic.providerMu.Unlock()
+	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+	defer cancel()
+	if d.garlic.moonEnabled.Load() {
+		return d.garlic.moon.start(ctx, d.garlic, remember)
+	}
+	return d.garlic.startAuth(ctx)
 }
 
 func (d *Desktop) GarlicAuthPoll() (GarlicAuthPoll, error) {

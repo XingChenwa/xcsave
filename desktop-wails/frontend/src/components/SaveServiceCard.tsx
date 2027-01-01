@@ -1,3 +1,5 @@
+import {cleanError} from '../lib/format';
+import {copyText} from '../lib/clipboard';
 import {language, uiText} from '../i18n';
 import {useEffect, useState} from 'react';
 import {useGarlicSaves} from '../hooks/useGarlicSaves';
@@ -26,6 +28,12 @@ export function SaveServiceCard({bridged, onConnected}: {bridged: boolean; onCon
         } catch (e) {
             setReceipt(String(e));
         }
+    }
+    async function openAuthorization(){
+        if(!service.authStart?.verificationUrl)return;setReceipt(uiText('正在尝试打开系统浏览器…'));
+        let timer:number|undefined;
+        try{await Promise.race([backend.openHTTPS(service.authStart.verificationUrl),new Promise<never>((_,reject)=>{timer=window.setTimeout(()=>reject(Error(uiText('系统浏览器未响应，请复制授权链接手动打开'))),3000);})]);setReceipt(uiText('已请求打开授权页；未打开时请复制链接手动访问。'));}
+        catch(e){setReceipt(cleanError(e));}finally{if(timer!==undefined)window.clearTimeout(timer);}
     }
     const error = service.authError || service.status?.error || '';
 
@@ -84,9 +92,10 @@ export function SaveServiceCard({bridged, onConnected}: {bridged: boolean; onCon
                         </span>
                         <div>
                             <strong>{uiText("请在浏览器中完成")} {name} {uiText("授权")}</strong>
-                            <small>{uiText("授权页已经打开，确认后这里会自动更新。")}</small>
+                            <small>{uiText(service.authStart?.browserOpened?'授权页已经打开，确认后这里会自动更新。':'请打开授权页完成确认；浏览器未打开时可复制链接。')}</small>
                         </div>
                     </div>
+                    {receipt&&<p role="status">{receipt}</p>}
                     {service.authStart?.userCode && (
                         <div className="settings-service-code">
                             <span>{uiText("授权确认码")}</span>
@@ -100,6 +109,11 @@ export function SaveServiceCard({bridged, onConnected}: {bridged: boolean; onCon
                         </div>
                     )}
                     <div className="settings-service-actions">
+                        {service.authStart?.verificationUrl&&<>
+                          <button className="btn primary" onClick={()=>void openAuthorization()}>{uiText('打开授权页')}</button>
+                          <button className="btn soft" onClick={()=>void copyText(service.authStart!.verificationUrl).then(()=>setReceipt(uiText('授权链接已复制'))).catch(e=>setReceipt(cleanError(e)))}>{uiText('复制授权链接')}</button>
+                          <input className="service-authorization-link" aria-label={uiText('授权链接')} value={service.authStart.verificationUrl} readOnly onFocus={e=>e.currentTarget.select()}/>
+                        </>}
                         <button type="button" className="btn soft" onClick={() => void service.cancelAuth()}>
                             {uiText("取消等待")}</button>
                     </div>
@@ -177,6 +191,7 @@ export function SaveServiceCard({bridged, onConnected}: {bridged: boolean; onCon
                         <input type="checkbox" checked={remember} disabled={service.checking || service.starting}
                             onChange={event => setRemember(event.target.checked)}/>
                         {uiText("记住本机授权 7 天")}</label>}
+                    {service.starting&&<p role="status" aria-live="polite">{uiText('正在请求授权，请稍候。系统浏览器无法打开时会提供授权链接。')}</p>}
                     <div className="settings-service-actions">
                         <button
                             type="button"

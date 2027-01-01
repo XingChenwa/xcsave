@@ -18,7 +18,7 @@ SKIP_SUFFIXES = {'.log', '.tmp', '.bak', '.pyc', '.pyo', '.exe', '.dll', '.syso'
 SCRIPTS = ('client-version.mjs', 'client-version.test.mjs', 'generate-game-modules.mjs',
            'build-windows-installer.ps1', 'build-macos.py', 'build-native-mobile.py',
            'build-mobile.py', 'package-ios-mac.py', 'export-client.py')
-DOCS = ('SAVE-SERVICE-API.zh-CN.md', 'GITHUB-CLIENT-RELEASES.zh-CN.md', 'DESKTOP-BETA-CHANNEL.zh-CN.md', 'CLIENT-THEMES.zh-CN.md',
+DOCS = ('GUIDED-SAVE.zh-CN.md', 'SAVE-SERVICE-API.zh-CN.md', 'GITHUB-CLIENT-RELEASES.zh-CN.md', 'DESKTOP-BETA-CHANNEL.zh-CN.md', 'CLIENT-THEMES.zh-CN.md',
         'DESKTOP-PS5-SLOTS-SIMPLE.zh-CN.md', 'DESKTOP-ACCOUNT-CENTER.zh-CN.md',
         'MOBILE-UI-AND-ACCOUNTS.zh-CN.md', 'ANDROID-HIGH-PORTS.zh-CN.md',
         'ANDROID-DISCOVERY-REPAIR.zh-CN.md')
