@@ -1,3 +1,4 @@
+import {UpdateDownloadHelp,isUpdateDownloadFailure,updateDownloadFailureText} from '../features/module-store/UpdateDownloadHelp';
 import {uiText} from '../i18n';
 import {useEffect, useMemo, useState} from 'react';
 import type {useSaveWorkspace} from '../hooks/useSaveWorkspace';
@@ -89,7 +90,8 @@ export function EditorPage({
             {ws.error && (
                 <div className="editor-notice">
                     <Callout tone="danger" title={uiText("操作没有完成")} onDismiss={ws.dismissError}>
-                        {cleanError(ws.error)}
+                        {updateDownloadFailureText(cleanError(ws.error))}
+                                        {isUpdateDownloadFailure(ws.error)&&<UpdateDownloadHelp bridged={ws.bridged}/>}
                     </Callout>
                 </div>
             )}

@@ -35,7 +35,7 @@ export function DevicesPage({
     onNavigate: (route: StudioRoute) => void;
     onOpenImported?: (path: string) => void;
     onOpenRawWorkspace?: (path: string) => void;
-    replacement?: {titleId: string; title: string; path: string; onCancel: () => void};
+    replacement?: {requestId?:number; titleId: string; title: string; path: string; onCancel: () => void};
     initialHostId?: string;
 }) {
     const [consoles, setConsoles] = useState<PS5Console[]>([]);
@@ -62,6 +62,8 @@ export function DevicesPage({
     const [transferError, setTransferError] = useState('');
     const [transferAttemptMode, setTransferAttemptMode] = useState<'read' | 'download'>('read');
     const [pairingAvailable, setPairingAvailable] = useState(false);
+    const [pairingConsoleKey,setPairingConsoleKey]=useState('');
+    const resumedImport=useRef('');
     const [pairingChecking, setPairingChecking] = useState(false);
     const [pairingCheckError, setPairingCheckError] = useState('');
     const [pairingCheckRevision, setPairingCheckRevision] = useState(0);
@@ -117,6 +119,8 @@ export function DevicesPage({
         [consoles, selectedHostID],
     );
 
+    const pairingReady=pairingAvailable&&pairingConsoleKey===`${selected?.hostId}|${selected?.firmware}`;
+
     useEffect(() => {
         if (initialHostId && initialHostId !== appliedHost.current && !flowBusy) {
             appliedHost.current = initialHostId;
@@ -148,6 +152,7 @@ export function DevicesPage({
     useEffect(() => {
         if (!bridged || !selected) {
             setPairingAvailable(false);
+            setPairingConsoleKey('');
             setPairingChecking(false);
             setPairingCheckError('');
             return;
@@ -158,7 +163,7 @@ export function DevicesPage({
         void (async () => {
             try {
                 const available = await backend.ps5PairingAvailable(selected.hostId, selected.firmware);
-                if (!cancelled) setPairingAvailable(available);
+                if (!cancelled) {setPairingAvailable(available);setPairingConsoleKey(`${selected.hostId}|${selected.firmware}`);}
             } catch (cause) {
                 if (!cancelled) {setPairingAvailable(false);setPairingCheckError(cleanError(cause));}
             } finally {
@@ -218,7 +223,7 @@ export function DevicesPage({
             setTransferOpen(true);
             return;
         }
-        if (replacement?.path && !pairingAvailable) {
+        if (replacement?.path && !pairingReady && !lastReadReady) {
             setTransferError(uiText("导入到自己的 PS5 前，请先完成这台主机的配对"));
             setTransferOpen(true);
             return;
@@ -249,7 +254,7 @@ export function DevicesPage({
         Boolean(selected) &&
         transfer.status.hostId === selected?.hostId &&
         transfer.status.firmware === selected?.firmware;
-    const readAvailable = pairingAvailable || lastReadReady;
+    const readAvailable = pairingReady || lastReadReady;
 
     const openUserRead = async () => {
         if (lastReadReady) {
@@ -261,13 +266,21 @@ export function DevicesPage({
         await startUserRead();
     };
 
+    useEffect(()=>{
+        if(replacement?.requestId===undefined||!replacement.path||!selected||selected.hostId!==initialHostId||scanning||serviceChecking||!serviceReady||pairingChecking||flowBusy||(!pairingReady&&!lastReadReady))return;
+        const token=`${replacement.requestId}:${selected.hostId}`;
+        if(resumedImport.current===token)return;
+        resumedImport.current=token;
+        void openUserRead();
+    },[replacement?.requestId,replacement?.path,selected?.hostId,selected?.firmware,initialHostId,scanning,serviceChecking,serviceReady,pairingChecking,flowBusy,pairingReady,lastReadReady]);
+
     const closeTransfer = () => {
         setTransferOpen(false);
         setTransferError('');
     };
 
     const localBackups = backupsForConsole(backups, selected);
-    const nextStep = deviceNextStep({selected:!!selected,checking:serviceChecking,serviceReady,pairingChecking,pairingError:!!pairingCheckError,paired:pairingAvailable,ready:lastReadReady,active:flowBusy});
+    const nextStep = deviceNextStep({selected:!!selected,checking:serviceChecking,serviceReady,pairingChecking,pairingError:!!pairingCheckError,paired:pairingReady,ready:lastReadReady,active:flowBusy});
     const currentStep = !selected ? 0 : !serviceReady ? 1 : !readAvailable ? 2 : 3;
     const nextLabel = nextStep === 'task' ? uiText('查看进行中的任务') : nextStep === 'console' ? uiText('搜索并选择主机') : nextStep === 'checking' ? uiText('正在检查连接…') : nextStep === 'retry' ? uiText('重新检查配对') : nextStep === 'service' ? uiText('连接存档服务') : nextStep === 'pair' ? uiText('与这台 PS5 配对') : replacement ? uiText('选择目标用户') : lastReadReady ? uiText('打开存档列表') : uiText('读取存档列表');
     const runNext = () => {
@@ -387,7 +400,7 @@ export function DevicesPage({
                     busy={pair.starting}
                     onCancel={() => void pair.cancel()}
                     onRetry={() => void beginPairing()}
-                    onReadUsers={pairingAvailable ? () => void startUserRead() : undefined}
+                    onReadUsers={pairingReady ? () => void startUserRead() : undefined}
                     onClose={closePairing}
                 />
             )}

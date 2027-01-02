@@ -1,3 +1,4 @@
+import {UpdateDownloadHelp} from './UpdateDownloadHelp';
 import {uiText} from '../../i18n';
 import {Select} from '../../components/Select';
 import {useState} from 'react';
@@ -55,7 +56,7 @@ export function AppUpdateCard({
                 <h2>{uiText("软件更新")}</h2>
                 <span>{uiText("当前 v")} {currentVersion || '—'}</span>
             </div>
-            <p className="settings-hint">{uiText("从 xcsave 官方服务获取新版本。下载后校验文件，由你决定何时安装。")}</p>
+            <p className="settings-hint">{uiText("从 GitHub 获取客户端新版本。下载后校验文件，由你决定何时安装。")}</p>
             <div className="module-update-actions">
                 <Select className="btn" label={uiText("更新通道")} value={transfer.channel}
                     disabled={checking || transfer.busy || !!update?.required}
@@ -130,6 +131,7 @@ export function AppUpdateCard({
                     {transfer.status.error && <p className="module-store-error">{transfer.status.error}</p>}
                 </div>
             )}
+            {(error||checkError||(transfer.status?.kind==='app'&&transfer.status.state==='failed'))&&<UpdateDownloadHelp bridged={bridged} version={transfer.status?.kind==='app'?transfer.status.version:update?.release?.version}/>}
             {checkedAt > 0 && (
                 <p className="settings-hint">{uiText("上次检查 ·")} {new Date(checkedAt).toLocaleString()}</p>
             )}

@@ -32,8 +32,17 @@ func DownloadClientUpdate(ctx context.Context, release Release, destination stri
 			candidates = append(candidates, candidate)
 		}
 	}
-	candidates = rankClientUpdateRoutes(ctx, candidates, release.Size, http.DefaultTransport)
-	return fetchVerifiedClientUpdate(ctx, release, destination, progress, candidates, Download)
+	transport := newClientUpdateTransport(defaultClientUpdateNetwork())
+	defer transport.CloseIdleConnections()
+	candidates = rankClientUpdateRoutes(ctx, candidates, release.Size, transport)
+	client := &http.Client{Transport: transport, Timeout: 10 * time.Minute, CheckRedirect: checkClientUpdateRedirect}
+	fetch := func(ctx context.Context, source, target string, options FetchOptions) (string, int64, error) {
+		if !trustedClientUpdateURL(source) {
+			return "", 0, fmt.Errorf("客户端更新地址无效")
+		}
+		return downloadWithClient(ctx, source, target, options, client)
+	}
+	return fetchVerifiedClientUpdate(ctx, release, destination, progress, candidates, fetch)
 }
 
 func fetchVerifiedClientUpdate(ctx context.Context, release Release, destination string, progress func(int64, int64), candidates []string, fetch func(context.Context, string, string, FetchOptions) (string, int64, error)) (string, int64, error) {
@@ -55,7 +64,7 @@ func fetchVerifiedClientUpdate(ctx context.Context, release Release, destination
 			progress(0, release.Size)
 		}
 	}
-	return "", 0, fmt.Errorf("更新下载线路均未成功，请稍后重试：%w", last)
+	return "", 0, &clientUpdateDownloadError{cause: last}
 }
 
 func rankClientUpdateRoutes(ctx context.Context, candidates []string, total int64, transport http.RoundTripper) []string {
@@ -85,14 +94,7 @@ func rankClientUpdateRoutes(ctx context.Context, candidates []string, total int6
 			}
 			request.Header.Set("Range", fmt.Sprintf("bytes=0-%d", sample-1))
 			request.Header.Set("User-Agent", "xcsave-client-update")
-			client := http.Client{Transport: transport, CheckRedirect: func(req *http.Request, via []*http.Request) error {
-				host := req.URL.Hostname()
-				allowed := host == "github.com" || host == "release-assets.githubusercontent.com" || host == "objects.githubusercontent.com" || githubRoutes[host]
-				if len(via) >= 5 || req.URL.Scheme != "https" || req.URL.User != nil || !allowed {
-					return fmt.Errorf("更新测速重定向无效")
-				}
-				return nil
-			}}
+			client := http.Client{Transport: transport, CheckRedirect: checkClientUpdateRedirect}
 			started := time.Now()
 			response, err := client.Do(request)
 			if err != nil {

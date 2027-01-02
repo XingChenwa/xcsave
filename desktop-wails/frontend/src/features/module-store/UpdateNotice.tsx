@@ -1,3 +1,4 @@
+import {UpdateDownloadHelp} from './UpdateDownloadHelp';
 import {uiText} from '../../i18n';
 import {useEffect, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
@@ -196,6 +197,7 @@ function RequiredUpdate({workspace: ws, running, stop}: GateProps) {
             {(error || job?.error || t.checkError) && (
                 <p role="alert">{error || job?.error || t.checkError}</p>
             )}
+            {(error||job?.error||t.checkError)&&<UpdateDownloadHelp bridged={ws.bridged} version={release.version}/>}
             <footer>
                 <button
                     className="btn ghost"

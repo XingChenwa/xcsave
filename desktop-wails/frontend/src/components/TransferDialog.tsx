@@ -351,7 +351,7 @@ export function TransferDialog({
                                 <ul
                                     className="transfer-user-list"
                                     role="radiogroup"
-                                    aria-label={uiText("选择要下载存档的控制台用户")}
+                                    aria-label={uiText(onDirectImport?"选择目标用户":"选择要下载存档的控制台用户")}
                                 >
                                     {users.map((user) => {
                                         const selected = user.id === effectiveOwner;

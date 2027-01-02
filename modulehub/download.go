@@ -108,6 +108,15 @@ func Download(ctx context.Context, raw, destination string, options FetchOptions
 		_, e := validateDownloadURL(req.URL.String(), options.AllowHTTP)
 		return e
 	}}
+	return downloadWithClient(ctx, raw, destination, options, client)
+}
+
+// The caller owns the client's network policy and closes its idle connections.
+func downloadWithClient(ctx context.Context, raw, destination string, options FetchOptions, client *http.Client) (string, int64, error) {
+	if _, err := validateDownloadURL(raw, options.AllowHTTP); err != nil {
+		return "", 0, err
+	}
+	var e error
 	limit := options.Limit
 	if limit <= 0 {
 		limit = MaxPackageBytes

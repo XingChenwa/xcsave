@@ -1,3 +1,4 @@
+import {UpdateDownloadHelp,isUpdateDownloadFailure,updateDownloadFailureText} from './features/module-store/UpdateDownloadHelp';
 import {uiText, useLanguage} from './i18n';
 import {editingText, hasShortcutModifier, isMac, isMobile, pcSavesEnabled} from './lib/platform';
 import {useShell, preferences} from './features/desktop/PersonalSettings';
@@ -144,7 +145,8 @@ function StudioApp({ws}: {ws: ReturnType<typeof useSaveWorkspace>}) {
     useEffect(() => () => {
         if (pcShare) void backend.closeSaveSource(pcShare.id);
     }, [pcShare]);
-    const [pendingReplacement, setPendingReplacement] = useState<SaveSelection | null>(null);
+    const importRequestSequence=useRef(0);
+    const [pendingReplacement, setPendingReplacement] = useState<(SaveSelection & {requestId:number}) | null>(null);
     const [shareRevision, setShareRevision] = useState(0);
     const [rawWorkspacePath, setRawWorkspacePath] = useState('');
     const [autoReturnPS5, setAutoReturnPS5] = useState(false);
@@ -987,7 +989,7 @@ function StudioApp({ws}: {ws: ReturnType<typeof useSaveWorkspace>}) {
                         onEditorLaunched={recentSaves.addWorkspace}
                         onScopeChange={host => navigate({name:'saves',...(host?{host}:{})},{replace:true})}
                         onReplace={(b) => setSaveFlow({mode: 'local', path: b.downloadDir, intent: 'use'})}
-                        onImportPS5={(b) => setSaveFlow({mode: 'local', path: b.workspacePath || b.downloadDir, intent: 'ps5'})}
+                        onImportPS5={(b) => setSaveFlow({mode: 'local', path: b.workspacePath || b.downloadDir, intent: 'ps5',targetHostId:b.hostId})}
                         canEditLocal={canEditLocal}
                         onOpenDevices={openDevices}
                         recent={recentSaves.recent}
@@ -1011,6 +1013,7 @@ function StudioApp({ws}: {ws: ReturnType<typeof useSaveWorkspace>}) {
                             titleId: pendingReplacement.titleId || pendingReplacement.source.titleId,
                             title: pendingReplacement.source.title,
                             path: pendingReplacement.path || '',
+                            requestId:pendingReplacement.requestId,
                             onCancel: () => {
                                 void backend.closeSaveSource(pendingReplacement.source.id);
                                 setPendingReplacement(null);
@@ -1207,7 +1210,8 @@ function StudioApp({ws}: {ws: ReturnType<typeof useSaveWorkspace>}) {
                             {showGlobalError && (
                                 <div className="studio-banner">
                                     <Callout tone="danger" title={uiText("操作没有完成")} onDismiss={ws.dismissError}>
-                                        {cleanError(ws.error)}
+                                        {updateDownloadFailureText(cleanError(ws.error))}
+                                        {isUpdateDownloadFailure(ws.error)&&<UpdateDownloadHelp bridged={ws.bridged}/>}
                                     </Callout>
                                 </div>
                             )}
@@ -1275,10 +1279,10 @@ function StudioApp({ws}: {ws: ReturnType<typeof useSaveWorkspace>}) {
                                 close={() => setSaveFlow(null)}
                                 connectPS5={selection => {
                                     if (pendingReplacement) void backend.closeSaveSource(pendingReplacement.source.id);
-                                    setPendingReplacement(selection);
+                                    setPendingReplacement({...selection,requestId:++importRequestSequence.current});
                                     setSaveFlow(null);
                                     setRawWorkspacePath('');
-                                    navigate({name:'devices'});
+                                    navigate({name:'devices',...(selection.hostId?{host:selection.hostId}:{})});
                                 }}
                                 workspace={(dir) => {
                                     setSaveFlow(null);

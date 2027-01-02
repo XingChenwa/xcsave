@@ -15,13 +15,14 @@ import {FeedbackDialog} from '../components/InboxButton';
 import {Icon} from '../components/Icon';
 import {ContentArtwork} from '../components/ContentArtwork';
 import {UploadDialog} from '../components/UploadDialog';
+import {usePS5ImportTarget} from '../hooks/usePS5ImportTarget';
 import {OperationProgress} from '../components/OperationProgress';
 import {cleanError, prettySize} from '../lib/format';
 import {canConvertReplacement, differentReplacementName, replacementEncodingProblem, pcShareFiles, supportsPCShare} from '../lib/saveReplacement';
 
-export type SaveSelection = {source: SaveSource; file: string; batch: boolean; folder: string; titleId?: string; account?: string; path?: string};
+export type SaveSelection = {source: SaveSource; file: string; batch: boolean; folder: string; titleId?: string; account?: string; path?: string; hostId?:string};
 export type SaveFlow =
-    ({mode: 'publish'; previous?: Item} | {mode: 'local'; path: string; intent?: 'use' | 'bind' | 'replace' | 'ps5'} | {mode: 'use'; item: Item; intent?: 'ps5' | 'pc'}) & {selection?: SaveSelection};
+    ({mode: 'publish'; previous?: Item} | {mode: 'local'; path: string; intent?: 'use' | 'bind' | 'replace' | 'ps5'} | {mode: 'use'; item: Item; intent?: 'ps5' | 'pc'}) & {selection?: SaveSelection; targetHostId?:string};
 const labels: Record<string, string> = {get pending() { return uiText("待公开"); }, get approved() { return uiText("已公开"); }, get rejected() { return uiText("已下架"); }};
 type BrowseProps = {
     selectionOnly?: boolean;
@@ -490,6 +491,7 @@ export function SaveDialog({flow, backups, close, published, workspace, connectP
         || (flow.mode === 'use' && flow.intent === 'ps5'));
     const replace = (flow.mode === 'local' && flow.intent === 'replace') || (!!targetDir&&flow.mode==='use');
     const adopt = !publish && !bind && !replace;
+    const importTarget=usePS5ImportTarget(Boolean(bind&&!flow.selection&&connectPS5),flow.targetHostId);
     const options = backups.filter(
         (b) => !b.localOnly && (b.hasImported || b.hasWorkspace) && (!targetDir||b.downloadDir===targetDir),
     );
@@ -1114,15 +1116,11 @@ export function SaveDialog({flow, backups, close, published, workspace, connectP
                                         }))}/>
                                 </label>
                             )}
-                            {bind && source && connectPS5 && !confirm && !flow.selection && <div className="save-connect-target">
-                                <p>{uiText("需要先与自己的 PS5 配对。配对后选择目标用户，即可写入这份存档并直接传回，不必先备份主机当前存档。")}</p>
-                                <button type="button" className="btn" disabled={!!busy || !source.titleId || !psnReady} onClick={() => {
-                                    void run(uiText("正在准备导入到 PS5…"), async () => {
-                                        const adopted = await backend.adoptSaveSource(source.id, targetTitle || source.titleId, psnAccount.trim());
-                                        handoff.current = true;
-                                        connectPS5({source,file,batch:true,folder:'',titleId:targetTitle || source.titleId,account:psnAccount.trim(),path:adopted.downloadDir});
-                                    });
-                                }}><Icon name="console" size={16}/>{uiText("配对并选择目标用户")}</button>
+                            {bind && source && connectPS5 && !confirm && !flow.selection && <div className="save-connect-target" role="status">
+                                <strong>{importTarget.console?`${importTarget.console.name||'PS5'} · ${uiText(importTarget.state==='paired'?'已配对':'尚未配对')}`:uiText(importTarget.state==='checking'?'正在检查已选 PS5…':'选择要传回的 PS5')}</strong>
+                                <p>{uiText(importTarget.state==='paired'?'这台 PS5 已配对。下一步直接选择目标用户，再核对存档并传回。':importTarget.state==='unpaired'?'这台 PS5 尚未配对。完成配对后会继续选择目标用户，无需先备份当前存档。':'已选择主机不代表已选定目标用户。下一步会保留你的主机选择，并继续确认目标用户。')}</p>
+                                {importTarget.error&&<small>{uiText('暂未确认主机连接，可继续到设备页检查或重新选择。')}</small>}
+                                <button type="button" className="btn ghost sm" disabled={!!busy||importTarget.state==='checking'} onClick={importTarget.refresh}>{uiText('重新检查主机')}</button>
                             </div>}
                             {bind && !flow.selection && (
                                 <section className="source-info">
@@ -1135,9 +1133,7 @@ export function SaveDialog({flow, backups, close, published, workspace, connectP
                                     {psnFilled && !psnValid && <p className="share-error">{uiText("请填写 16 位十六进制 PSN 账号 ID，或留空。")}</p>}
                                 </section>
                             )}
-                            {bind && !flow.selection ? (
-                                <p>{uiText("先配对 PS5，再选择目标用户。导入完成后可直接传回，不必先下载主机存档。")}</p>
-                            ) : !dir ? (
+                            {bind && !flow.selection ? null : !dir ? (
                                 <p>{uiText("请选择要写入的工作副本。")}</p>
                             ) : targetError ? (
                                 <p className="share-error">{targetError}</p>
@@ -1261,8 +1257,11 @@ export function SaveDialog({flow, backups, close, published, workspace, connectP
                                 {confirm ? uiText("导入使用") : uiText("下一步")}
                             </button>
                         ) : bind && !flow.selection ? (
-                            <button className="btn primary" disabled>
-                                {uiText("连接 PS5 后继续")}</button>
+                            <button className="btn primary" disabled={!!busy||!connectPS5||!source?.titleId||!psnReady||importTarget.state==='checking'} onClick={()=>void run(uiText('正在准备导入到 PS5…'),async()=>{
+                                const adopted=await backend.adoptSaveSource(source!.id,targetTitle||source!.titleId,psnAccount.trim());
+                                handoff.current=true;
+                                connectPS5?.({source:source!,file,batch:true,folder:'',titleId:targetTitle||source!.titleId,account:psnAccount.trim(),path:adopted.downloadDir,hostId:importTarget.console?.hostId});
+                            })}><Icon name="console" size={16}/>{uiText(importTarget.state==='checking'?'正在检查已选 PS5…':importTarget.state==='paired'?'选择目标用户':importTarget.state==='unpaired'?'配对并选择目标用户':'选择目标 PS5')}</button>
                         ) : (
                             <button
                                 className="btn primary"
