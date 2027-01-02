@@ -14,6 +14,36 @@ import (
 const (
 	ServiceOrigin = "https://api.xcsave.fun"
 	WebsiteOrigin = "https://xcsave.fun"
+
+	// Node 2 is an independent EdgeOne entry for the xcsave API and its own
+	// browser authorization under /v3. It is deliberately a separate origin
+	// and path so it cannot replace the original API or the website gateway,
+	// and it never serves website or management pages.
+	Node2Origin  = "https://savecdn.uuze.cn"
+	Node2Host    = "savecdn.uuze.cn"
+	Node2APIPath = "/v3"
+)
+
+// Selectable service-node preferences. "auto" keeps the original API first and
+// the website gateway as its fallback; "edgeone" prefers the independent node 2
+// while retaining the original routes as recovery paths.
+const (
+	ServiceNodeAuto     = "auto"
+	ServiceNodeOfficial = "official"
+	ServiceNodeEdgeOne  = "edgeone"
+)
+
+// Node2Service is the marker a genuine xcsave node 2 health response carries.
+// It prevents another service hosted on savecdn.uuze.cn from being mistaken for
+// the xcsave API during speed tests.
+const Node2Service = "xcsave"
+
+// Node2ResponseHeader identifies responses produced by the xcsave node 2
+// handler. The desktop client uses it to distinguish a genuine xcsave API
+// error from an EdgeOne/other-origin error page before deciding to fail over.
+const (
+	Node2ResponseHeader = "X-XCSave-Node"
+	Node2ResponseValue  = "edgeone"
 )
 
 // APIBase keeps the public version prefix separate from the trusted origin.

@@ -14,6 +14,8 @@ import {useTheme} from '../hooks/useTheme';
 import {Icon} from '../components/Icon';
 import {PageHeader} from '../components/PageHeader';
 import {SaveServiceCard} from '../components/SaveServiceCard';
+import {ServiceNodeCard} from '../components/ServiceNodeCard';
+import type {ServiceNodeReport} from '../types';
 import {PersonalSettings} from '../features/desktop/PersonalSettings';
 import {StorageSettingsCard} from '../components/StorageSettingsCard';
 import {AppUpdateCard} from '../features/module-store/AppUpdateCard';
@@ -29,6 +31,10 @@ export function SettingsPage({
     bridged,
     bridgeChecked,
     theme,
+    serviceNodeSelected = '',
+    serviceNodeReport = null,
+    serviceNodeLoading = false,
+    onOpenServiceNodes = () => {},
 }: {
     openThemeStore: () => void;
     showThemeTrial: () => void;
@@ -37,6 +43,10 @@ export function SettingsPage({
     bridged: boolean;
     bridgeChecked: boolean;
     theme: ReturnType<typeof useTheme>;
+    serviceNodeSelected?: string;
+    serviceNodeReport?: ServiceNodeReport | null;
+    serviceNodeLoading?: boolean;
+    onOpenServiceNodes?: () => void;
 }) {
     const [disclaimer, setDisclaimer] = useState(false);
     const [linkError, setLinkError] = useState('');
@@ -55,6 +65,13 @@ export function SettingsPage({
                 <MobileAccessNotice bridged={bridged}/>
                 <VueView component={Appearance} value={{language, theme, plugins: getThemes(), openThemeStore,showThemeTrial}}/>
                 <SaveServiceCard bridged={bridged}/>
+                <ServiceNodeCard
+                    selected={serviceNodeSelected}
+                    report={serviceNodeReport}
+                    loading={serviceNodeLoading}
+                    bridged={bridged}
+                    onOpen={onOpenServiceNodes}
+                />
 
                 <ClientLogSettings bridged={bridged}/>
 
