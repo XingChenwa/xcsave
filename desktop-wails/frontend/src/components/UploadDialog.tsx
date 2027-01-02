@@ -41,11 +41,15 @@ const titles: Record<string, string> = {
 };
 
 export function UploadDialog({
+    embedded=false,
+    onActiveChange,
     open,
     packPath,
     onClose,
     onNotice,
 }: {
+    embedded?: boolean;
+    onActiveChange?: (active:boolean)=>void;
     open: boolean;
     packPath: string;
     onClose: () => void;
@@ -60,6 +64,7 @@ export function UploadDialog({
     const rawState = status?.state || '';
     const state = rawState === 'upload_ready' ? '' : rawState;
     const active = activeStates.has(rawState);
+    useEffect(()=>{onActiveChange?.(active||upload.starting||upload.loading);},[active,upload.starting,upload.loading,onActiveChange]);
     const title = rawState==='upload_complete'?uiText('传回结果'):upload.loading
         ? uiText("检查传回内容")
         : (titles[rawState] || (upload.preview ? uiText("确认传回 PS5") : uiText("传回 PS5")));
@@ -149,11 +154,11 @@ export function UploadDialog({
     const checkFailed = showStartError && !rawState && !preview;
 
     return (
-        <div className="pairing-overlay" role="presentation">
+        <div className={embedded?"ps5-import-embedded":"pairing-overlay"} role="presentation">
             <section
                 className={`pairing-dialog upload-dialog${rawState==='upload_complete'?' is-complete':''}`}
-                role="dialog"
-                aria-modal="true"
+                role={embedded?"group":"dialog"}
+                aria-modal={embedded?undefined:true}
                 aria-labelledby="upload-dialog-title"
             >
                 <header className="pairing-dialog-head">
@@ -447,7 +452,7 @@ export function UploadDialog({
                 )}
 
                 <div className="pairing-dialog-actions">
-                    {active && <button type="button" className="btn" onClick={onClose}>{uiText("转到后台")}</button>}
+                    {active && !embedded && <button type="button" className="btn" onClick={onClose}>{uiText("转到后台")}</button>}
                     {active && rawState !== 'cancelling' && (
                         <button type="button" className="btn" onClick={() => void upload.cancel()}>
                             {uiText("取消传回")}</button>
@@ -455,7 +460,7 @@ export function UploadDialog({
                     {showPreview && (
                         <>
                             <button type="button" className="btn" onClick={onClose} disabled={upload.starting}>
-                                {uiText("返回编辑器")}</button>
+                                {uiText(embedded?"取消本次导入":"返回编辑器")}</button>
                             <button
                                 type="button"
                                 className="btn primary"

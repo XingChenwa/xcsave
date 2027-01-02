@@ -17,6 +17,7 @@ const titles: Record<string, string> = {
 };
 
 export function PairingDialog({
+    embedded=false,
     status,
     console: target,
     error,
@@ -27,6 +28,7 @@ export function PairingDialog({
     onReadUsers,
     onClose,
 }: {
+    embedded?: boolean;
     status: PS5PairingStatus | null;
     console: PS5Console | null;
     error?: string;
@@ -47,11 +49,11 @@ export function PairingDialog({
     const host = consoleInfo?.host || '';
     const sourceName = status?.sourceName;
     return (
-        <div className="pairing-overlay" role="presentation">
+        <div className={embedded?"ps5-import-embedded":"pairing-overlay"} role="presentation">
             <section
                 className="pairing-dialog"
-                role="dialog"
-                aria-modal="true"
+                role={embedded?"group":"dialog"}
+                aria-modal={embedded?undefined:true}
                 aria-labelledby="pairing-dialog-title"
             >
                 <header className="pairing-dialog-head">

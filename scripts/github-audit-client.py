@@ -5,6 +5,7 @@ Run against the exported repository. Diagnostics contain file names only.
 This is a conservative source check, not a guarantee that every secret is known.
 """
 import io
+import ipaddress
 from pathlib import Path
 import re
 import subprocess
@@ -28,6 +29,14 @@ failures = set()
 def scan(data, name, depth=0):
     # Binary images and compressed data are scanned for recognizable credentials too.
     if any(re.search(pattern, data) for pattern in PATTERNS): failures.add(name + ': credential/local identity pattern')
+    # Public clients use DNS names. Production IP endpoints can expose an
+    # origin; test fixtures keep their isolated loopback/documentation cases.
+    if not any(part.endswith('_test.go') or part.endswith('.test.mjs') for part in name.split('!')):
+        for literal in re.findall(rb'https?://((?:[0-9]{1,3}\.){3}[0-9]{1,3})(?=[:/\s"\']|$)', data):
+            try:
+                if ipaddress.ip_address(literal.decode()).is_global:
+                    failures.add(name + ': public IP endpoint; use an approved domain')
+            except ValueError: pass
     if depth > 4: failures.add(name + ': archive nesting limit'); return
     if data[:4] != b'PK\x03\x04': return
     try:

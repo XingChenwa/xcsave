@@ -90,6 +90,19 @@ func GitHubAppUpdate(ctx context.Context, current, channel, os, arch string) (Ap
 	return selectGitHubUpdate(releases, current, channel, os, arch)
 }
 
+// GitHubReleaseAppUpdate validates one public release payload using the same
+// repository, platform, asset-name and digest checks as desktop updates.
+func GitHubReleaseAppUpdate(data []byte, current, os, arch string) (AppUpdate, error) {
+	if len(data) > 4<<20 {
+		return AppUpdate{}, fmt.Errorf("GitHub release metadata is too large")
+	}
+	var release githubRelease
+	if err := json.Unmarshal(data, &release); err != nil {
+		return AppUpdate{}, fmt.Errorf("GitHub release metadata is invalid")
+	}
+	return selectGitHubUpdate([]githubRelease{release}, current, "stable", os, arch)
+}
+
 func selectGitHubUpdate(releases []githubRelease, current, channel, os, arch string) (AppUpdate, error) {
 	out := AppUpdate{CurrentVersion: current, Channel: channel}
 	if _, err := ParseVersion(current); err != nil {

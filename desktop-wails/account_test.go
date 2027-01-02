@@ -22,7 +22,7 @@ func TestLoginReceiver(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer r.close()
-	r.serve("abc", hubBaseURL)
+	r.serve("abc", hubBaseURL, "")
 	client := newAccountClient().httpClient
 	proof := strings.Repeat("a", 43)
 	for _, path := range []string{"/other?proof=" + proof, "/xcsave/abc?proof=bad", "/xcsave/abc?proof=" + proof} {
@@ -40,6 +40,27 @@ func TestLoginReceiver(t *testing.T) {
 	}
 	if r.value() != proof {
 		t.Fatal("no proof")
+	}
+}
+
+func TestLoginReceiverReturnsToNode2Completion(t *testing.T) {
+	r, err := newLoginReceiver()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer r.close()
+	complete := modulehub.Node2Origin + modulehub.Node2APIPath + "/auth/complete"
+	r.serve("abc", hubBaseURL, complete)
+	client := newAccountClient().httpClient
+	client.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
+	proof := strings.Repeat("a", 43)
+	resp, err := client.Get("http://" + r.listener.Addr().String() + "/xcsave/abc?proof=" + proof)
+	if err != nil {
+		t.Fatal(err)
+	}
+	resp.Body.Close()
+	if resp.StatusCode != 303 || resp.Header.Get("Location") != complete || r.value() != proof {
+		t.Fatalf("node 2 receipt: %d %q proof=%q", resp.StatusCode, resp.Header.Get("Location"), r.value())
 	}
 }
 
@@ -224,17 +245,38 @@ func TestAccountRejectsForeignBrowserURL(t *testing.T) {
 func TestProductionSignInLinkIsOnWebsite(t *testing.T) {
 	ticket := strings.Repeat("c", 43)
 	for link, want := range map[string]bool{
-		"https://xcsave.fun/auth/browser/" + ticket:            true,
-		"https://legacy-site.example/auth/browser/" + ticket:   false,
-		"https://legacy-api.example/v1/auth/browser/" + ticket: false,
-		"https://api.xcsave.fun/v2/auth/browser/" + ticket:     false,
-		"https://savexq.xcsave.fun/auth/browser/" + ticket:     false,
-		"https://xcsave.fun/v2/auth/browser/" + ticket:         false,
-		"https://xcsave.fun/auth/browser/" + ticket + "?x":     false,
-		"http://xcsave.fun/auth/browser/" + ticket:             false,
+		"https://xcsave.fun/auth/browser/" + ticket:              true,
+		"https://savecdn.uuze.cn/v3/auth/browser/" + ticket:        true,
+		"https://savecdn.q2.hk/v3/auth/browser/" + ticket:      false,
+		"https://savecdn.uuze.cn/auth/browser/" + ticket:           false,
+		"https://savecdn.uuze.cn/v2/auth/browser/" + ticket:        false,
+		"https://savecdn.uuze.cn/v3/auth/browser/" + ticket + "?x": false,
+		"http://savecdn.uuze.cn/v3/auth/browser/" + ticket:         false,
+		"https://legacy-site.example/auth/browser/" + ticket:     false,
+		"https://legacy-api.example/v1/auth/browser/" + ticket:   false,
+		"https://api.xcsave.fun/v2/auth/browser/" + ticket:       false,
+		"https://savexq.xcsave.fun/auth/browser/" + ticket:       false,
+		"https://xcsave.fun/v2/auth/browser/" + ticket:           false,
+		"https://xcsave.fun/auth/browser/" + ticket + "?x":       false,
+		"http://xcsave.fun/auth/browser/" + ticket:               false,
 	} {
 		if validBrowserURL(hubBaseURL, link) != want {
 			t.Errorf("%s: want %v", link, want)
+		}
+	}
+	for candidate, want := range map[string]string{
+		"":                                       "https://xcsave.fun/auth/complete",
+		"https://xcsave.fun/auth/complete":       "https://xcsave.fun/auth/complete",
+		"https://savecdn.uuze.cn/v3/auth/complete": "https://savecdn.uuze.cn/v3/auth/complete",
+		"https://savecdn.q2.hk/v3/auth/complete": "",
+		"https://savecdn.uuze.cn/auth/complete":    "",
+		"https://savecdn.uuze.cn/v3/auth/browser/" + ticket:            "",
+		"https://evil.example/auth/complete":                         "",
+		"https://xcsave.fun/auth/complete?next=https://evil.example": "",
+		"javascript:alert(1)":                                        "",
+	} {
+		if got := validCompleteURL(hubBaseURL, candidate); got != want {
+			t.Errorf("validCompleteURL(%q) = %q, want %q", candidate, got, want)
 		}
 	}
 }

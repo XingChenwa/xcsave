@@ -628,6 +628,10 @@ export function OpenVodkaBackups(): $CancellablePromise<void> {
     return $Call.ByID(1748480728);
 }
 
+export function PCSaveLaunchers(): $CancellablePromise<$models.PCSaveLaunchersState> {
+    return $Call.ByID(3918059273);
+}
+
 /**
  * PCSaveLibrary remembers only folders selected by the user.
  */
@@ -771,6 +775,10 @@ export function PreviewPCSave(profile: string, recordID: string): $CancellablePr
     return $Call.ByID(360559900, profile, recordID);
 }
 
+export function PreviewPCSaveSync(source: string, target: string): $CancellablePromise<$models.PCSaveSyncPreview> {
+    return $Call.ByID(409172959, source, target);
+}
+
 /**
  * PreviewPCShare only renders a replacement in memory. ApplyPCSave will
  * revalidate both inputs and back up the current slot before installation.
@@ -785,6 +793,15 @@ export function PreviewVodkaSave(id: string): $CancellablePromise<$models.VodkaW
 
 export function PreviewVodkaSaves(ids: string[] | null): $CancellablePromise<$models.VodkaWritePreview[] | null> {
     return $Call.ByID(1094208993, ids);
+}
+
+/**
+ * ProbeServiceNodes performs the startup speed test without account headers or
+ * cookies. It returns per-node errors instead of failing the whole UI call so
+ * the user can still choose a reachable node or continue locally.
+ */
+export function ProbeServiceNodes(): $CancellablePromise<$models.ServiceNodeReport> {
+    return $Call.ByID(2970305282);
 }
 
 export function ReadMessages(id: number): $CancellablePromise<void> {
@@ -917,8 +934,24 @@ export function SelectPCSaveFolder(path: string): $CancellablePromise<$models.PC
     return $Call.ByID(3268707532, path);
 }
 
+export function SelectPCSaveLauncher(id: string): $CancellablePromise<$models.PCSaveLaunchersState> {
+    return $Call.ByID(2213985192, id);
+}
+
+export function SelectPCSaveLauncherFolder(id: string, path: string): $CancellablePromise<$models.PCSaveLaunchersState> {
+    return $Call.ByID(2105379020, id, path);
+}
+
 export function SelectSaveProvider(provider: string): $CancellablePromise<$models.GarlicStatus> {
     return $Call.ByID(2110323520, provider);
+}
+
+/**
+ * SelectServiceNode persists the user's choice and immediately changes route
+ * preference. The original node and website fallback remain as recovery paths.
+ */
+export function SelectServiceNode(id: string): $CancellablePromise<void> {
+    return $Call.ByID(1471838767, id);
 }
 
 export function SelectVodkaFolder(path: string): $CancellablePromise<$models.VodkaLibrary> {
@@ -931,6 +964,13 @@ export function SelectVodkaKeys(path: string): $CancellablePromise<boolean> {
 
 export function SendFeedbackMessage(id: number, body: string): $CancellablePromise<number> {
     return $Call.ByID(4202325464, id, body);
+}
+
+/**
+ * ServiceNodeOptions returns the fixed node table. Node 2 is API only.
+ */
+export function ServiceNodeOptions(): $CancellablePromise<$models.ServiceNodeOption[] | null> {
+    return $Call.ByID(3970763555);
 }
 
 /**
@@ -1037,6 +1077,10 @@ export function SubmitFeedback(ref: string, email: string, body: string): $Cance
 
 export function SubmitSave(key: string, desc: string, tags: string, gameVersion: string, region: string, previous: string, preview: string): $CancellablePromise<saveshare$0.Item> {
     return $Call.ByID(1946862161, key, desc, tags, gameVersion, region, previous, preview);
+}
+
+export function SyncPCSaves(source: string, target: string, slots: string[] | null): $CancellablePromise<$models.PCSaveSyncResult> {
+    return $Call.ByID(3943041364, source, target, slots);
 }
 
 export function ThemeStoreCatalog(): $CancellablePromise<string> {

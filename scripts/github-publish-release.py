@@ -61,15 +61,9 @@ def main():
             files.append(item)
             expected[item.name] = (hashlib.sha256(item.read_bytes()).hexdigest(), item.stat().st_size)
     if gh('release', 'view', tag, check=False).returncode:
-        notes = ('PS5 and compatible PC save workflows, with game-specific editing modules.\n\n'
-                 'Windows/macOS packages were built and tested in GitHub Actions. SHA-256 checksums are attached.\n\n'
-                 'Android development and iOS simulator builds are available as Actions artifacts. '
-                 'Production mobile distribution requires the owner signing identity.\n\n'
-                 'Windows packages are unsigned; macOS packages use ad-hoc signing and are not notarized.\n\n'
-                 'Desktop clients on the previous update service can upgrade through the migration release on that service. '
-                 'Subsequent desktop update checks use this repository.\n')
-        notes_file = Path(os.environ.get('RUNNER_TEMP', '/tmp')) / 'xcsave-release-notes.md'
-        notes_file.write_text(notes)
+        notes_file = Path('docs') / ('RELEASE-NOTES.' + tag + '.md')
+        if not notes_file.is_file() or not notes_file.read_text().strip():
+            raise SystemExit('Missing user-facing release notes; refusing to publish boilerplate.')
         gh('release', 'create', tag, '--verify-tag', '--draft', '--title', 'xcsave ' + config['version'], '--notes-file', str(notes_file))
     if release_metadata(tag)['draft']:
         existing = verify_assets(tag, expected, complete=False, require_draft=True)

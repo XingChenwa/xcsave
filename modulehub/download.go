@@ -98,7 +98,7 @@ func Download(ctx context.Context, raw, destination string, options FetchOptions
 		return nil, last
 	}
 	defer transport.CloseIdleConnections()
-	client := &http.Client{Transport: transport, Timeout: 10 * time.Minute, CheckRedirect: func(req *http.Request, via []*http.Request) error {
+	client := &http.Client{Transport: ServiceTransport(transport), Timeout: 10 * time.Minute, CheckRedirect: func(req *http.Request, via []*http.Request) error {
 		if options.Authorization != "" {
 			return http.ErrUseLastResponse
 		}
