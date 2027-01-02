@@ -14,7 +14,7 @@ export type VodkaRun = <T>(title: string, task: () => Promise<T>) => Promise<T|u
 
 export function useVodkaOperation(enabled: boolean) {
     const [feedback,setFeedback] = useState<VodkaFeedback|null>(()=>enabled?{
-        title:uiText('读取 PC 存档'),status:'busy',message:uiText('正在读取存档列表…'),startedAt:Date.now(),
+        title:uiText('读取 VODKA 存档'),status:'busy',message:uiText('正在读取存档列表…'),startedAt:Date.now(),
     }:null);
     const lock=useRef(false), mounted=useRef(true), sequence=useRef(0);
     const stage=useRef<{kind:string;ignore:string;sequence:number}|null>(null);

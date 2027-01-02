@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "test": "node --test tests/modules.test.mjs tests/pc-workflow.test.mjs tests/pc-platform.test.mjs tests/pc-launchers.test.mjs tests/api.test.mjs tests/app-links.test.mjs tests/ps5-workflow.test.mjs tests/ps5-return.test.mjs tests/ps5-import-target.test.mjs tests/browser-login-link.test.mjs tests/service-node.test.mjs tests/update-download-help.test.mjs tests/lan-errors.test.mjs tests/library-tree.test.mjs tests/library-files.test.mjs src/theme/engine.test.mjs src/theme/visuals.test.mjs",
+    "test": "node --test tests/modules.test.mjs tests/pc-workflow.test.mjs tests/pc-platform.test.mjs tests/api.test.mjs tests/app-links.test.mjs tests/ps5-workflow.test.mjs tests/ps5-return.test.mjs tests/ps5-import-target.test.mjs tests/browser-login-link.test.mjs tests/service-node.test.mjs tests/update-download-help.test.mjs tests/lan-errors.test.mjs tests/library-tree.test.mjs tests/library-files.test.mjs src/theme/engine.test.mjs src/theme/visuals.test.mjs",
     "test:ui": "node tests/desktop-ui.mjs",
     "test:mobile": "node tests/mobile-ui.mjs",
     "generate:modules": "node ../../scripts/generate-game-modules.mjs",

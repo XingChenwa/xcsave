@@ -10,7 +10,7 @@
   <Identity 
     Name="fun.xcsave"
     Publisher="CN=My Company"
-    Version="1.0.102.0"
+    Version="1.0.101.0"
     ProcessorArchitecture="x64" />
   
   <Properties>
