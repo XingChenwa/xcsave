@@ -5,13 +5,41 @@ import {useAccess} from '../../pages/LoginPage';
 import {useState, useEffect} from 'react';
 import {backend} from '../../api';
 import {Panel} from './Tools';
-import {ContentArtwork} from '../../components/ContentArtwork';
+import {ContentArtwork, officialArtworkFallbacks} from '../../components/ContentArtwork';
 import {cleanError, prettySize} from '../../lib/format';
 import {apiBase} from '../../lib/links';
 import {supportsPCShare} from '../../lib/saveReplacement';
 import type {Item} from '../../../bindings/xcsave/modulehub/saveshare/models';
 
 const tones = {get blue() { return uiText("海蓝"); }, get violet() { return uiText("紫罗兰"); }, get jade() { return uiText("青玉"); }, get amber() { return uiText("琥珀"); }};
+
+// Community previews are public first-party images and may also recover through
+// node 2 and the website gateway when the original API hostname is unreachable.
+function CommunityPreview({src, alt}: {src: string; alt: string}) {
+    const [source, setSource] = useState(src);
+    const [attempted, setAttempted] = useState(0);
+    useEffect(() => {
+        setSource(src);
+        setAttempted(0);
+    }, [src]);
+    return (
+        <img
+            className="xc-preview"
+            alt={alt}
+            src={source}
+            referrerPolicy="no-referrer"
+            onError={() => {
+                const alternate = officialArtworkFallbacks(src)[attempted];
+                if (alternate) {
+                    setSource(alternate);
+                    setAttempted(attempted + 1);
+                } else {
+                    setSource('');
+                }
+            }}
+        />
+    );
+}
 
 export function AuthorPage({
     id,
@@ -252,8 +280,7 @@ export function SaveDetails({
         >
             <div className="xc-pad">
                 {current.preview ? (
-                    <img
-                        className="xc-preview"
+                    <CommunityPreview
                         alt={uiText("作者提供的存档预览")}
                         src={current.previewUrl || apiBase + '/saves/' + current.id + '/preview'}
                     />

@@ -787,6 +787,15 @@ export function PreviewVodkaSaves(ids: string[] | null): $CancellablePromise<$mo
     return $Call.ByID(1094208993, ids);
 }
 
+/**
+ * ProbeServiceNodes performs the startup speed test without account headers or
+ * cookies. It returns per-node errors instead of failing the whole UI call so
+ * the user can still choose a reachable node or continue locally.
+ */
+export function ProbeServiceNodes(): $CancellablePromise<$models.ServiceNodeReport> {
+    return $Call.ByID(2970305282);
+}
+
 export function ReadMessages(id: number): $CancellablePromise<void> {
     return $Call.ByID(1399481940, id);
 }
@@ -921,6 +930,14 @@ export function SelectSaveProvider(provider: string): $CancellablePromise<$model
     return $Call.ByID(2110323520, provider);
 }
 
+/**
+ * SelectServiceNode persists the user's choice and immediately changes route
+ * preference. The original node and website fallback remain as recovery paths.
+ */
+export function SelectServiceNode(id: string): $CancellablePromise<void> {
+    return $Call.ByID(1471838767, id);
+}
+
 export function SelectVodkaFolder(path: string): $CancellablePromise<$models.VodkaLibrary> {
     return $Call.ByID(1892629649, path);
 }
@@ -931,6 +948,13 @@ export function SelectVodkaKeys(path: string): $CancellablePromise<boolean> {
 
 export function SendFeedbackMessage(id: number, body: string): $CancellablePromise<number> {
     return $Call.ByID(4202325464, id, body);
+}
+
+/**
+ * ServiceNodeOptions returns the fixed node table. Node 2 is API only.
+ */
+export function ServiceNodeOptions(): $CancellablePromise<$models.ServiceNodeOption[] | null> {
+    return $Call.ByID(3970763555);
 }
 
 /**
