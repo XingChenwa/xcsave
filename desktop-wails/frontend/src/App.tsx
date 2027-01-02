@@ -1,3 +1,5 @@
+import {libraryPS5ReturnPlan} from './features/ps5-workflow/return-target';
+import {UploadDialog} from './components/UploadDialog';
 import {UpdateDownloadHelp,isUpdateDownloadFailure,updateDownloadFailureText} from './features/module-store/UpdateDownloadHelp';
 import {uiText, useLanguage} from './i18n';
 import {editingText, hasShortcutModifier, isMac, isMobile, pcSavesEnabled} from './lib/platform';
@@ -149,6 +151,7 @@ function StudioApp({ws}: {ws: ReturnType<typeof useSaveWorkspace>}) {
     const [pendingReplacement, setPendingReplacement] = useState<(SaveSelection & {requestId:number}) | null>(null);
     const [shareRevision, setShareRevision] = useState(0);
     const [rawWorkspacePath, setRawWorkspacePath] = useState('');
+    const [libraryReturnPath,setLibraryReturnPath]=useState('');
     const [autoReturnPS5, setAutoReturnPS5] = useState(false);
     const [guideOpen, setGuideOpen] = useState(false);
     const editorOrigin = useRef<StudioRoute>({name: 'saves'});
@@ -989,7 +992,11 @@ function StudioApp({ws}: {ws: ReturnType<typeof useSaveWorkspace>}) {
                         onEditorLaunched={recentSaves.addWorkspace}
                         onScopeChange={host => navigate({name:'saves',...(host?{host}:{})},{replace:true})}
                         onReplace={(b) => setSaveFlow({mode: 'local', path: b.downloadDir, intent: 'use'})}
-                        onImportPS5={(b) => setSaveFlow({mode: 'local', path: b.workspacePath || b.downloadDir, intent: 'ps5',targetHostId:b.hostId})}
+                        onImportPS5={(backup) => {
+                            const plan=libraryPS5ReturnPlan(backup);
+                            if(plan.mode==='return')setLibraryReturnPath(plan.path);
+                            else setSaveFlow({mode:'local',path:plan.path,intent:'ps5',targetHostId:backup.hostId});
+                        }}
                         canEditLocal={canEditLocal}
                         onOpenDevices={openDevices}
                         recent={recentSaves.recent}
@@ -1297,6 +1304,7 @@ function StudioApp({ws}: {ws: ReturnType<typeof useSaveWorkspace>}) {
                                 }}
                             />
                         )}
+                        {libraryReturnPath&&<UploadDialog open packPath={libraryReturnPath} onNotice={ws.notify} onClose={()=>{setLibraryReturnPath('');void backupsState.refresh();}}/>}
                         <RawWorkspaceDialog
                             onReplace={(localOnly) => setSaveFlow({mode: 'local', path: rawWorkspacePath, intent: localOnly ? 'ps5' : 'replace'})}
                             onLaunched={recentSaves.addWorkspace}

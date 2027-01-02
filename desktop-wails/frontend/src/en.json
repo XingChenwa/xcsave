@@ -2565,5 +2565,6 @@
   "重新检查主机": "Check console again",
   "选择目标 PS5": "Choose target PS5",
   "检查主机状态超时，请到设备页重新检查连接。": "Console status check timed out. Check the connection on the Devices page.",
-  "暂未确认主机连接，可继续到设备页检查或重新选择。": "The console connection could not be confirmed. Continue to Devices to check it or choose another console."
+  "暂未确认主机连接，可继续到设备页检查或重新选择。": "The console connection could not be confirmed. Continue to Devices to check it or choose another console.",
+  "使用已记录的主机和用户，直接确认传回。": "Review the return using the recorded console and user."
 }

@@ -1977,7 +1977,7 @@
   },
   {
     "path": "desktop-wails/frontend/src/App.tsx",
-    "sha256": "af7e42b902c6bbb8745c5f65b87206959bdc3d5aeaff10a6cd194b1751e9b151"
+    "sha256": "f35836ad876435a7f2a533d7c47c3c457f78e1a6a7172990be3bc7781404d480"
   },
   {
     "path": "desktop-wails/frontend/src/api.ts",
@@ -2093,7 +2093,7 @@
   },
   {
     "path": "desktop-wails/frontend/src/components/PS5BackupList.tsx",
-    "sha256": "de2ebcca10d2685dc02bc25dde5078dd6f581c159263ac694d74f402ffa76d44"
+    "sha256": "46d2ab4b1c72fe6798d474619f01ca0d573b0377eb84acc8d82194e36c7c87a8"
   },
   {
     "path": "desktop-wails/frontend/src/components/PS5TransferHelp.tsx",
@@ -2277,7 +2277,7 @@
   },
   {
     "path": "desktop-wails/frontend/src/en.json",
-    "sha256": "da8e9b2d9e1cea1db2b97a271147c04bd54f23a5d6303fa366e4216955096c00"
+    "sha256": "06ef6fa417fa55c732ada5db14c613e942382a210520289ff11731bb1712af2e"
   },
   {
     "path": "desktop-wails/frontend/src/features/desktop/AgreementGate.tsx",
@@ -2558,6 +2558,10 @@
   {
     "path": "desktop-wails/frontend/src/features/ps5-workflow/model.ts",
     "sha256": "620190550f8ca6733ad3f1cebb0f89965324266312c7267cdf5c98920068d891"
+  },
+  {
+    "path": "desktop-wails/frontend/src/features/ps5-workflow/return-target.ts",
+    "sha256": "6b9de4a04382bb81af65c5cfead44ed912a687c4023a8029646192253c314f41"
   },
   {
     "path": "desktop-wails/frontend/src/features/ps5-workflow/workflow.css",
@@ -3001,7 +3005,7 @@
   },
   {
     "path": "desktop-wails/frontend/tests/ps5-import-target.test.mjs",
-    "sha256": "906934466f0193967963f500722c754eba6a3eaa64535fb067be909414dcb167"
+    "sha256": "138430872921fd14cc2c1d8b488febe697f64ef936d53da4f6e0bba9cf97bbeb"
   },
   {
     "path": "desktop-wails/frontend/tests/ps5-return.test.mjs",

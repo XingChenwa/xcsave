@@ -26,3 +26,17 @@ test('direct import names target-user selection and keeps import behind an expli
   assert.doesNotMatch(html,/配对并选择目标用户/);
  }finally{await server.close();}
 });
+
+
+test('linked library saves return directly while unbound imports keep target selection',async()=>{
+ const server=await createServer({configFile:false,server:{middlewareMode:true,hmr:false},optimizeDeps:{noDiscovery:true},appType:'custom',esbuild:{jsx:'automatic'}});
+ try{
+  const {libraryPS5ReturnPlan}=await server.ssrLoadModule('/src/features/ps5-workflow/return-target.ts');
+  const linked={localOnly:false,hostId:'aabbccddeeff',owner:'user-b',hasWorkspace:true,workspacePath:'/linked/workspace',downloadDir:'/linked/backup'};
+  assert.deepEqual(libraryPS5ReturnPlan(linked),{mode:'return',path:'/linked/workspace'});
+  assert.deepEqual(libraryPS5ReturnPlan({...linked,localOnly:true}),{mode:'import',path:'/linked/workspace'});
+  assert.equal(libraryPS5ReturnPlan({...linked,hostId:''}).mode,'import');
+  assert.equal(libraryPS5ReturnPlan({...linked,owner:''}).mode,'import');
+  assert.deepEqual(libraryPS5ReturnPlan({...linked,hasWorkspace:false,workspacePath:'',hasImported:true,importedPath:'/linked/local/imported.zip'}),{mode:'return',path:'/linked/local/imported.zip'});
+ }finally{await server.close();}
+});

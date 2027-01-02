@@ -1,3 +1,4 @@
+import {libraryPS5ReturnPlan} from '../features/ps5-workflow/return-target';
 import {uiText} from '../i18n';
 import {useState} from 'react';
 import {History} from '../features/desktop/History';
@@ -27,6 +28,7 @@ export function PS5BackupList({backups,loading,error,bridged,busyOpen,emptyRoot,
             const slots=backup.slots||[],slotCount=backup.slotCount||slots.length;
             const gameModule=moduleById(backup.gameId)||EMPTY_MODULE;
             const progress=backupProgressSummary(slots),state=backupState(backup);
+            const directReturn=libraryPS5ReturnPlan(backup).mode==='return';
             const editable=state==='editable',canPrepare=Boolean(onDecrypt&&backup.hasRawBackup&&backup.decryptImages?.length);
             return <article className="backup-item workflow-backup-item" key={backup.id} data-backup-id={backup.id}>
                 <ContentArtwork className="backup-cover" src={gameModule.cover} moduleId={backup.gameId} titleId={backup.titleId} title={backup.titleName||backup.titleId}/>
@@ -48,7 +50,7 @@ export function PS5BackupList({backups,loading,error,bridged,busyOpen,emptyRoot,
                         {editable?<button type="button" className="btn primary sm" disabled={!canOpen} onClick={()=>onOpenBackup(backup)}><Icon name="folder-open" size={14}/>{backup.hasWorkspace?uiText('继续编辑'):backup.raw?uiText('选择编辑器'):slotCount>0?`${uiText('打开存档（全部 ')}${slotCount}${uiText(' 个槽位）')}`:uiText('打开存档')}</button>
                             :canPrepare?<button type="button" className="btn primary sm" disabled={!canOpen} onClick={()=>onDecrypt?.(backup)}><Icon name="unlock" size={14}/>{uiText('解密存档')}</button>
                             :<span className="backup-unavailable">{backup.hasRawBackup?uiText('请展开详情检查备份内容。'):uiText('找不到原始镜像，请检查备份目录。')}</span>}
-                        {onImportPS5&&editable&&<button type="button" className="btn sm" disabled={!canOpen} title={uiText('导入到自己的 PS5')} onClick={()=>onImportPS5(backup)}><Icon name="upload" size={14}/>{uiText('传回 PS5')}</button>}
+                        {onImportPS5&&editable&&<button type="button" className="btn sm" disabled={!canOpen} title={uiText(directReturn?'使用已记录的主机和用户，直接确认传回。':'导入到自己的 PS5')} onClick={()=>onImportPS5(backup)}><Icon name="upload" size={14}/>{uiText(directReturn?'传回 PS5':'导入到自己的 PS5')}</button>}
                     </div>
                     <details className="workflow-backup-details">
                         <summary>{uiText('详情与更多操作')}<Icon name="chevron-down" size={13}/></summary>
