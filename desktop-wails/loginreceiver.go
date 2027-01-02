@@ -43,10 +43,7 @@ func (r *loginReceiver) value() string {
 	defer r.mu.Unlock()
 	return r.proof
 }
-func (r *loginReceiver) serve(id, base, complete string) {
-	if complete == "" {
-		complete = modulehub.SignInBase(base) + "/auth/complete"
-	}
+func (r *loginReceiver) serve(id, base string) {
 	local := r.listener.Addr().String()
 	s := &http.Server{ReadTimeout: 5 * time.Second, WriteTimeout: 5 * time.Second, IdleTimeout: 5 * time.Second, MaxHeaderBytes: 8192}
 	s.SetKeepAlivesEnabled(false)
@@ -66,7 +63,7 @@ func (r *loginReceiver) serve(id, base, complete string) {
 		}
 		r.proof = proof
 		r.mu.Unlock()
-		http.Redirect(w, req, complete, http.StatusSeeOther)
+		http.Redirect(w, req, modulehub.SignInBase(base)+"/auth/complete", http.StatusSeeOther)
 		r.close()
 	})
 	go func() { _ = s.Serve(r.listener) }()

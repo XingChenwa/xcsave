@@ -1,4 +1,3 @@
-import {PS5ImportDialog} from './components/PS5ImportDialog';
 import {libraryPS5ReturnPlan} from './features/ps5-workflow/return-target';
 import {UploadDialog} from './components/UploadDialog';
 import {UpdateDownloadHelp,isUpdateDownloadFailure,updateDownloadFailureText} from './features/module-store/UpdateDownloadHelp';
@@ -51,8 +50,6 @@ import {useTheme} from './hooks/useTheme';
 import {useAppLinks} from './hooks/useAppLinks';
 import {HostStateProvider} from './hooks/HostStateProvider';
 import {useModuleCatalog} from './hooks/useModuleCatalog';
-import {useServiceNodes} from './hooks/useServiceNodes';
-import {ServiceNodeDialog} from './components/ServiceNodeDialog';
 import {installedCount, supportsLocalEditor} from './game-modules/installed';
 import {cleanError} from './lib/format';
 import {slotDisplayNameForModule, slotLabelForModule, slotProgressText, slotRawName} from './lib/slots';
@@ -176,12 +173,6 @@ function StudioApp({ws}: {ws: ReturnType<typeof useSaveWorkspace>}) {
     const {opened, slot, sectionId} = ws;
     const booting = !ws.bridgeChecked;
     const modules = useModuleCatalog(ws.bridged);
-    // Revalidate account and module data after a node switch so a startup
-    // failure on the previous route does not remain cached in the UI.
-    const serviceNodes = useServiceNodes(ws.bridged, () => {
-        void account.refresh();
-        void modules.refresh();
-    });
     const canEditLocal = supportsLocalEditor(modules.catalog);
     const openModuleGuide = useCallback(() => setGuideOpen(true), []);
 
@@ -1025,9 +1016,24 @@ function StudioApp({ws}: {ws: ReturnType<typeof useSaveWorkspace>}) {
                         initialHostId={route.host}
                         bridged={ws.bridged}
                         onNavigate={navigate}
+                        replacement={pendingReplacement ? {
+                            titleId: pendingReplacement.titleId || pendingReplacement.source.titleId,
+                            title: pendingReplacement.source.title,
+                            path: pendingReplacement.path || '',
+                            requestId:pendingReplacement.requestId,
+                            onCancel: () => {
+                                void backend.closeSaveSource(pendingReplacement.source.id);
+                                setPendingReplacement(null);
+                            },
+                        } : undefined}
                         onOpenImported={(path) => void openImportedAndEdit(path, openedGameId)}
                         onOpenRawWorkspace={(path) => {
-                            setAutoReturnPS5(false);
+                            const returning = Boolean(pendingReplacement);
+                            if (pendingReplacement) {
+                                void backend.closeSaveSource(pendingReplacement.source.id);
+                                setPendingReplacement(null);
+                            }
+                            setAutoReturnPS5(returning);
                             setRawWorkspacePath(path);
                         }}
                     />
@@ -1086,10 +1092,6 @@ function StudioApp({ws}: {ws: ReturnType<typeof useSaveWorkspace>}) {
                         bridged={ws.bridged}
                         bridgeChecked={ws.bridgeChecked}
                         theme={theme}
-                        serviceNodeSelected={serviceNodes.selected}
-                        serviceNodeReport={serviceNodes.report}
-                        serviceNodeLoading={serviceNodes.loading}
-                        onOpenServiceNodes={serviceNodes.openChooser}
                     />
                 );
             case 'workspace':
@@ -1287,6 +1289,7 @@ function StudioApp({ws}: {ws: ReturnType<typeof useSaveWorkspace>}) {
                                     setPendingReplacement({...selection,requestId:++importRequestSequence.current});
                                     setSaveFlow(null);
                                     setRawWorkspacePath('');
+                                    navigate({name:'devices',...(selection.hostId?{host:selection.hostId}:{})});
                                 }}
                                 workspace={(dir) => {
                                     setSaveFlow(null);
@@ -1301,11 +1304,6 @@ function StudioApp({ws}: {ws: ReturnType<typeof useSaveWorkspace>}) {
                                 }}
                             />
                         )}
-                        {pendingReplacement&&<PS5ImportDialog key={pendingReplacement.requestId} selection={pendingReplacement} bridged={ws.bridged} onClose={()=>{
-                            void backend.closeSaveSource(pendingReplacement.source.id);
-                            setPendingReplacement(null);
-                            void backupsState.refresh();
-                        }}/>}
                         {libraryReturnPath&&<UploadDialog open packPath={libraryReturnPath} onNotice={ws.notify} onClose={()=>{setLibraryReturnPath('');void backupsState.refresh();}}/>}
                         <RawWorkspaceDialog
                             onReplace={(localOnly) => setSaveFlow({mode: 'local', path: rawWorkspacePath, intent: localOnly ? 'ps5' : 'replace'})}
@@ -1344,17 +1342,6 @@ function StudioApp({ws}: {ws: ReturnType<typeof useSaveWorkspace>}) {
                 </GameIconContext.Provider>
                 </ArtworkCatalogContext.Provider>
             </ModuleTransferProvider>
-            {serviceNodes.open && (
-                <ServiceNodeDialog
-                    report={serviceNodes.report}
-                    loading={serviceNodes.loading}
-                    selecting={serviceNodes.selecting}
-                    error={serviceNodes.error}
-                    onChoose={(id) => void serviceNodes.choose(id)}
-                    onSkip={serviceNodes.skip}
-                    onRetry={() => void serviceNodes.probe()}
-                />
-            )}
         </AccountAccess>
     );
 }

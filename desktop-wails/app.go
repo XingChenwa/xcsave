@@ -45,9 +45,6 @@ func NewDesktop() *Desktop {
 }
 
 func newDesktopWithLogs(logs *clientLog) *Desktop {
-	// Apply the profile's last node choice before any client is constructed so
-	// the very first background request already respects it.
-	applyServiceNodePreference()
 	d := &Desktop{
 		logs:     logs,
 		registry: gamemodule.NewRegistry(),
