@@ -48,6 +48,20 @@ def main():
     repo = os.environ['GH_REPO']
     if repo != 'XingChenwa/xcsave':
         raise SystemExit('Unexpected distribution repository')
+    current_parts = tuple(map(int, config['version'].split('.')))
+    existing_releases = json.loads(gh('api', f'repos/{repo}/releases?per_page=100').stdout)
+    previous_versions = []
+    for item in existing_releases:
+        value = item.get('tag_name', '')
+        if item.get('draft') or item.get('prerelease') or not value.startswith('v'):
+            continue
+        try:
+            parts = tuple(map(int, value[1:].split('.')))
+        except ValueError:
+            continue
+        if len(parts) == 3 and parts < current_parts:
+            previous_versions.append(parts)
+    previous_version = '.'.join(map(str, max(previous_versions))) if previous_versions else '0.0.0'
     files, expected = [], {}
     for suffix in ('windows-amd64-setup.exe', 'macos-universal.zip', 'macos-universal.dmg'):
         name = f'xcsave-{tag}-{suffix}'
@@ -91,7 +105,7 @@ def main():
         print('CI metadata verification uses the runner credential; production requests remain anonymous.')
     try:
         subprocess.run(['go', 'test', './...', '-run', '^TestLiveGitHubAppUpdate$', '-count=1', '-v'],
-                       cwd='modulehub', env={**os.environ, 'XCSAVE_VERIFY_GITHUB_RELEASE': config['version']}, check=True)
+                       cwd='modulehub', env={**os.environ, 'XCSAVE_VERIFY_GITHUB_RELEASE': config['version'], 'XCSAVE_VERIFY_PREVIOUS_RELEASE': previous_version}, check=True)
     finally:
         if inject_ci_transport:
             temporary_test.unlink()

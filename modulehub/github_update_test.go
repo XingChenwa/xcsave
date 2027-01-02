@@ -2,6 +2,10 @@ package modulehub
 
 import (
 	"context"
+	"encoding/json"
+	"fmt"
+	"io"
+	"net/http"
 	"os"
 	"strconv"
 	"strings"
@@ -13,15 +17,11 @@ func TestLiveGitHubAppUpdate(t *testing.T) {
 	if version == "" {
 		t.Skip("explicit public release verification only")
 	}
-	parts := strings.Split(version, ".")
-	if len(parts) != 3 {
-		t.Fatal("invalid release version")
+	previous, err := verificationPredecessor(version, os.Getenv("XCSAVE_VERIFY_PREVIOUS_RELEASE"))
+	if err != nil {
+		t.Fatal(err)
 	}
-	patch, err := strconv.Atoi(parts[2])
-	if err != nil || patch < 1 {
-		t.Fatal("expected a patch release")
-	}
-	previous := parts[0] + "." + parts[1] + "." + strconv.Itoa(patch-1)
+
 	for _, platform := range []string{"windows", "darwin"} {
 		for _, current := range []string{previous, version} {
 			got, err := GitHubAppUpdate(context.Background(), current, "stable", platform, "amd64")
@@ -36,6 +36,73 @@ func TestLiveGitHubAppUpdate(t *testing.T) {
 			}
 		}
 	}
+}
+
+func verificationPredecessor(version, previous string) (string, error) {
+	if _, err := ParseVersion(version); err != nil {
+		return "", err
+	}
+	if previous != "" {
+		cmp, err := CompareVersions(previous, version)
+		if err != nil || cmp >= 0 {
+			return "", fmt.Errorf("previous release must be older")
+		}
+		return previous, nil
+	}
+	parts := strings.Split(version, ".")
+	values := make([]int, 3)
+	if len(parts) != 3 {
+		return "", fmt.Errorf("invalid release version")
+	}
+	for i, part := range parts {
+		n, err := strconv.Atoi(part)
+		if err != nil || n < 0 {
+			return "", fmt.Errorf("invalid release version")
+		}
+		values[i] = n
+	}
+	for i := 2; i >= 0; i-- {
+		if values[i] > 0 {
+			values[i]--
+			for j := i + 1; j < 3; j++ {
+				values[j] = 0
+			}
+			return fmt.Sprintf("%d.%d.%d", values[0], values[1], values[2]), nil
+		}
+	}
+	return "", fmt.Errorf("release has no predecessor")
+}
+func TestGitHubVerificationSupportsMinorAndMajorReleases(t *testing.T) {
+	for _, row := range []struct{ version, previous, want string }{{"1.0.99", "", "1.0.98"}, {"1.1.0", "", "1.0.0"}, {"2.0.0", "", "1.0.0"}, {"1.1.0", "1.0.102", "1.0.102"}} {
+		actual, err := verificationPredecessor(row.version, row.previous)
+		if err != nil || actual != row.want {
+			t.Fatal(row, actual, err)
+		}
+	}
+	if _, err := verificationPredecessor("1.1.0", "1.1.0"); err == nil {
+		t.Fatal("accepted a non-previous release")
+	}
+}
+
+type githubVerificationFixture func(*http.Request) (*http.Response, error)
+
+func (f githubVerificationFixture) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
+func TestGitHubMinorReleasePublishVerification(t *testing.T) {
+	t.Setenv("XCSAVE_VERIFY_GITHUB_RELEASE", "1.1.0")
+	t.Setenv("XCSAVE_VERIFY_PREVIOUS_RELEASE", "1.0.102")
+	release := releaseFixture("1.1.0")
+	name := clientAssetName("1.1.0", "darwin", "amd64")
+	release.Assets = append(release.Assets, githubAsset{Name: name, URL: ClientReleasePage + "/download/v1.1.0/" + name, Digest: "sha256:" + strings.Repeat("a", 64), Size: 1234})
+	body, _ := json.Marshal(release)
+	previous := http.DefaultTransport
+	t.Cleanup(func() { http.DefaultTransport = previous })
+	http.DefaultTransport = githubVerificationFixture(func(r *http.Request) (*http.Response, error) {
+		if r.URL.Host != "api.github.com" || r.Header.Get("Authorization") != "" {
+			t.Fatal("unexpected verification transport")
+		}
+		return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(string(body))), Header: make(http.Header)}, nil
+	})
+	TestLiveGitHubAppUpdate(t)
 }
 
 func releaseFixture(version string) githubRelease {

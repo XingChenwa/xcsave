@@ -5137,7 +5137,7 @@
   },
   {
     "path": "modulehub/github_update_test.go",
-    "sha256": "2c6aa0b4ae508a8e09bbcaeb853d19f41b260a33ae66e96e4c09f16f42f1e1f0"
+    "sha256": "2cc04113edafeb30525c649c6b0f3b2f5b67ad7f32a838daae66c57bff34f080"
   },
   {
     "path": "modulehub/go.mod",
@@ -6149,7 +6149,7 @@
   },
   {
     "path": "scripts/github-publish-release.py",
-    "sha256": "c752bb784417ad685d116f011811bb16872e429361133cb76957ae6b1dba025e"
+    "sha256": "5c3ffc3a684b728086374cf65fc84b3dd95644381ae0f38c6e15c1cd0d69bdb6"
   },
   {
     "path": "scripts/github-update-ci-test.txt",
