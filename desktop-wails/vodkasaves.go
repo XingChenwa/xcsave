@@ -2,21 +2,23 @@ package main
 
 import (
 	"bytes"
+	"context"
 	"crypto/sha256"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"runtime"
 	"strings"
+	"time"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
 	"xcsavebeta/pcsaves"
 )
 
 type VodkaOrigin struct {
-	Launcher      string `json:"launcher,omitempty"`
 	Folder        string `json:"folder"`
 	Provider      string `json:"provider"`
 	Slot          string `json:"slot"`
@@ -36,9 +38,6 @@ type VodkaSlot struct {
 	Why       string  `json:"why"`
 }
 type VodkaLibrary struct {
-	Launcher     string         `json:"launcher,omitempty"`
-	LauncherName string         `json:"launcherName,omitempty"`
-	Format       string         `json:"format,omitempty"`
 	AutoDetected bool           `json:"autoDetected,omitempty"`
 	Cancelled    bool           `json:"cancelled,omitempty"`
 	KeysReady    bool           `json:"keysReady"` // Legacy field; native conversion does not use key files.
@@ -136,8 +135,6 @@ func vodkaCandidates() []string {
 	}
 	if local != "" {
 		found = append(found, filepath.Join(local, "larp", "data"))
-		found = append(found, filepath.Join(local, "VodkaContinued", "Native", "data"))
-		found = append(found, filepath.Join(local, "VodkaContinued", "data"))
 	}
 	if runtime.GOOS == "linux" {
 		home, _ := os.UserHomeDir()
@@ -164,39 +161,82 @@ func vodkaDetectedFolder(selected string) (string, bool) {
 	return "", false
 }
 func vodkaGameClosed() error {
-	return pcsaveGameClosed(pcLauncherVodka)
+	switch runtime.GOOS {
+	case "windows":
+		ctx, cancel := context.WithTimeout(context.Background(), 8*time.Second)
+		defer cancel()
+		cmd := exec.CommandContext(ctx, "tasklist", "/FO", "CSV", "/NH")
+		cmd.SysProcAttr = externalModuleSysProcAttr()
+		b, err := cmd.Output()
+		if err != nil {
+			return errors.New("无法确认 VODKA 已关闭，本次不会写回")
+		}
+		for _, line := range strings.Split(strings.ToLower(string(b)), "\n") {
+			if strings.HasPrefix(line, `"vodka.exe",`) || strings.HasPrefix(line, `"larp.exe",`) {
+				return errors.New("请先关闭 VODKA / larp，再写回存档")
+			}
+		}
+		return nil
+	case "linux":
+		entries, err := os.ReadDir("/proc")
+		if err != nil {
+			return errors.New("无法确认 VODKA 已关闭，本次不会写回")
+		}
+		for _, entry := range entries {
+			if !entry.IsDir() {
+				continue
+			}
+			b, e := os.ReadFile(filepath.Join("/proc", entry.Name(), "comm"))
+			if e != nil {
+				continue
+			}
+			n := strings.ToLower(strings.TrimSpace(string(b)))
+			if n == "vodka.exe" || n == "larp.exe" || n == "vodka" || n == "larp" {
+				return errors.New("请先关闭 VODKA / larp，再写回存档")
+			}
+		}
+		return nil
+	}
+	return errors.New("本设备可编辑副本并另存 ASAV；直接写回 VODKA 仅支持 Windows 和 Linux")
 }
 
 func (d *Desktop) VodkaSaveLibrary() (result VodkaLibrary, operationErr error) {
 	d.pc.Lock()
 	defer d.pc.Unlock()
-	cfg := pcLaunchersLoad()
-	id := pcSelectedLauncher(cfg)
-	def, _ := pcLauncherByID(id)
-	p := d.vodkaProgress("scan", 3, "正在检查 "+def.Name+" 存档目录")
+	p := d.vodkaProgress("scan", 3, "正在检查 VODKA 存档目录")
 	defer p.finish(&operationErr)
-	out := VodkaLibrary{Launcher: id, LauncherName: def.Name, Format: def.Format, Saves: []VodkaSlot{}, Records: []PCSaveRecord{}, Warnings: []string{}}
-	out.Folder, out.AutoDetected = pcResolveLauncherFolder(id, cfg.Folders[id])
+	out := VodkaLibrary{Saves: []VodkaSlot{}, Records: []PCSaveRecord{}, Warnings: []string{}}
+	out.Folder, out.AutoDetected = vodkaDetectedFolder(vodkaSelected())
 	if out.Folder != "" {
-		var listing struct {
-			Saves   []VodkaSlot       `json:"saves"`
-			Legacy  []json.RawMessage `json:"legacy"`
-			Damaged []json.RawMessage `json:"damaged"`
-		}
-		p.stage(2, "正在读取 "+def.Name+" 存档列表")
-		if e := vodkaCall(out.Folder, "", map[string]any{"action": "list"}, &listing); e != nil {
-			return out, e
-		}
-		out.Saves = listing.Saves
-		if len(listing.Legacy) > 0 {
-			out.Warnings = append(out.Warnings, "检测到旧版启动器存档布局，请启动游戏保存一次后重试。")
-		}
-		if len(listing.Damaged) > 0 {
-			out.Warnings = append(out.Warnings, "部分存档不完整，已跳过；请保留备份，不要反复覆盖。")
+		folder, e := vodkaFolder(out.Folder)
+		if e != nil {
+			out.Warnings = append(out.Warnings, e.Error())
+		} else {
+			out.Folder = folder
+			var listing struct {
+				Saves   []VodkaSlot       `json:"saves"`
+				Legacy  []json.RawMessage `json:"legacy"`
+				Damaged []json.RawMessage `json:"damaged"`
+			}
+			p.stage(2, "正在读取 VODKA 存档列表")
+			if e = vodkaCall(folder, "", map[string]any{"action": "list"}, &listing); e != nil {
+				return out, e
+			}
+			out.Saves = listing.Saves
+			if len(listing.Legacy) > 0 {
+				out.Warnings = append(out.Warnings, "检测到旧版 VODKA 存档布局，请启动游戏保存一次后重试。")
+			}
+			if len(listing.Damaged) > 0 {
+				out.Warnings = append(out.Warnings, "部分 VODKA 存档不完整，已跳过；请保留备份，不要反复覆盖。")
+			}
 		}
 	}
-	running, supported, runErr := pcLauncherRunning()
-	out.Running, out.Writable, out.WriteReason = pcLauncherWriteState(running, supported, runErr)
+	if err := vodkaGameClosed(); err == nil {
+		out.Writable = true
+	} else {
+		out.WriteReason = err.Error()
+		out.Running = runtime.GOOS == "windows" || runtime.GOOS == "linux"
+	}
 	p.stage(3, "正在读取独立编辑副本")
 	root, err := d.pcStandaloneRoot()
 	if err != nil {
@@ -205,38 +245,26 @@ func (d *Desktop) VodkaSaveLibrary() (result VodkaLibrary, operationErr error) {
 	out.Records, err = pcListRecords(root, &out.Warnings)
 	return out, err
 }
-
 func (d *Desktop) SelectVodkaFolder(path string) (VodkaLibrary, error) {
-	cfg := pcLaunchersLoad()
-	id := pcSelectedLauncher(cfg)
-	def, _ := pcLauncherByID(id)
 	if strings.TrimSpace(path) == "" {
-		title := "选择 " + def.Name + " 的 data 存档目录"
-		if def.Format == "cnf" {
-			title = "选择 CNF 启动器的数据目录（含 GameSave）"
-		}
-		chosen, err := pcChoose(title)
+		var err error
+		path, err = pcChoose("选择 VODKA 的 data 存档目录")
 		if err != nil {
 			return VodkaLibrary{}, err
 		}
-		if chosen == "" {
+		if path == "" {
 			return VodkaLibrary{Cancelled: true}, nil
 		}
-		path = chosen
 	}
-	folder, err := pcValidateLauncherFolder(id, path)
+	folder, err := vodkaFolder(strings.Trim(strings.TrimSpace(path), `"`))
 	if err != nil {
 		return VodkaLibrary{}, err
 	}
 	d.pc.Lock()
-	cfg = pcLaunchersLoad()
-	pcLauncherSetFolder(&cfg, id, folder)
-	err = pcLaunchersSave(cfg)
-	if err == nil && id == pcLauncherVodka {
-		if raw, e := json.Marshal(map[string]string{"folder": folder}); e == nil {
-			_ = os.MkdirAll(filepath.Dir(vodkaConfigPath()), 0700)
-			_ = os.WriteFile(vodkaConfigPath(), raw, 0600)
-		}
+	b, _ := json.Marshal(map[string]string{"folder": folder})
+	err = os.MkdirAll(filepath.Dir(vodkaConfigPath()), 0700)
+	if err == nil {
+		err = os.WriteFile(vodkaConfigPath(), b, 0600)
 	}
 	d.pc.Unlock()
 	if err != nil {
@@ -256,19 +284,19 @@ func (d *Desktop) PrepareVodkaSave(folder, provider, slot, module string) (resul
 	if tool.ID != "gta6-story-editor" || tool.UI != "web" || tool.PCEditorTitle == "" {
 		return "", errors.New("请安装 剧情编辑器 内置浏览器模块 1.0.13 或更新版本")
 	}
-	folder, _, err = pcsaveFolder(folder)
+	folder, err = vodkaFolder(folder)
 	if err != nil {
 		return "", err
 	}
 	var read vodkaRead
-	p.stage(2, "正在读取启动器存档槽位")
+	p.stage(2, "正在读取 VODKA 存档槽位")
 	if err = vodkaCall(folder, "", map[string]any{"action": "read", "provider": provider, "slot": slot}, &read); err != nil {
 		return "", err
 	}
 	if pcsaves.ASAVVersion(read.Data) != 2 || pcsaves.ASAVSlot(read.Data) != slot {
-		return "", errors.New("启动器返回了不匹配的 ASAV 槽位")
+		return "", errors.New("VODKA 返回了不匹配的 ASAV 槽位")
 	}
-	return d.storeVodkaCopy(tool, &VodkaOrigin{Launcher: pcLauncherForFolder(folder), Folder: folder, Provider: provider, Slot: slot, Version: read.Version, Digest: read.Digest}, read.Data, p)
+	return d.storeVodkaCopy(tool, &VodkaOrigin{Folder: folder, Provider: provider, Slot: slot, Version: read.Version, Digest: read.Digest}, read.Data, p)
 }
 func (d *Desktop) storeVodkaCopy(tool ExternalModuleInfo, origin *VodkaOrigin, container []byte, progress ...*vodkaProgressHandle) (string, error) {
 	var p *vodkaProgressHandle
@@ -399,23 +427,20 @@ func (d *Desktop) vodkaEdited(id string, p *vodkaProgressHandle, first int) (PCS
 			return r, nil, errors.New("请先保存修改并停止编辑器，再预览写回")
 		}
 	}
-	folder, _, err := pcsaveFolder(r.Vodka.Folder)
+	folder, err := vodkaFolder(r.Vodka.Folder)
 	if err != nil {
 		return r, nil, err
 	}
 	if folder != r.Vodka.Folder {
-		return r, nil, errors.New("启动器来源目录已变化，请重新打开")
-	}
-	if _, ok := pcLauncherByID(r.Vodka.Launcher); !ok {
-		r.Vodka.Launcher = pcLauncherForFolder(folder)
+		return r, nil, errors.New("VODKA 来源目录已变化，请重新打开")
 	}
 	var current vodkaRead
-	p.stage(first+1, "正在核对启动器当前版本")
+	p.stage(first+1, "正在核对 VODKA 当前版本")
 	if err = vodkaCall(folder, "", map[string]any{"action": "read", "provider": r.Vodka.Provider, "slot": r.Vodka.Slot}, &current); err != nil {
 		return r, nil, err
 	}
 	if current.Digest != r.Vodka.Digest || current.Version != r.Vodka.Version {
-		return r, nil, errors.New("启动器原存档已变化，请重新打开副本；本次没有写入")
+		return r, nil, errors.New("VODKA 原存档已变化，请重新打开副本；本次没有写入")
 	}
 	p.stage(first+2, "正在校验修改并准备写回")
 	data, err := readPCEditorCopy(filepath.Dir(path), r, nil)
@@ -439,7 +464,7 @@ func (d *Desktop) WriteVodkaSave(id string) (result VodkaWriteResult, operationE
 	p := d.vodkaProgress("write", 6, "正在确认游戏已关闭")
 	defer p.finish(&operationErr)
 	var out VodkaWriteResult
-	if err := pcsaveGameClosed(""); err != nil {
+	if err := vodkaGameClosed(); err != nil {
 		return out, err
 	}
 	r, data, err := d.vodkaEdited(id, p, 2)
@@ -451,29 +476,25 @@ func (d *Desktop) WriteVodkaSave(id string) (result VodkaWriteResult, operationE
 
 func (d *Desktop) writeVodkaPrepared(r PCSaveRecord, data []byte, p *vodkaProgressHandle) (VodkaWriteResult, error) {
 	var out VodkaWriteResult
-	launcher := pcOriginLauncher(*r.Vodka)
 	// A second process check follows the potentially slow edit/verification.
-	if err := pcsaveGameClosed(launcher); err != nil {
+	if err := vodkaGameClosed(); err != nil {
 		return out, err
 	}
 	backupRoot, err := d.ps5transfer.effectiveBackupRoot()
 	if err != nil {
 		return out, err
 	}
-	label := pcLauncherBackupLabel(launcher)
-	backups := filepath.Join(backupRoot, "pc", label, fmt.Sprintf("%x", sha256.Sum256([]byte(r.Vodka.Folder+r.Vodka.Provider)))[:24])
+	backups := filepath.Join(backupRoot, "pc", "VODKA", fmt.Sprintf("%x", sha256.Sum256([]byte(r.Vodka.Folder+r.Vodka.Provider)))[:24])
 	request := map[string]any{"action": "write", "provider": r.Vodka.Provider, "slot": r.Vodka.Slot, "digest": r.Vodka.Digest, "version": r.Vodka.Version, "data": data}
 	p.stage(5, "正在备份、写入并回读校验新版本")
 	if err = vodkaCall(r.Vodka.Folder, backups, request, &out); err != nil {
 		return out, err
 	}
 	if !out.Verified {
-		return out, errors.New("启动器存档写回校验未通过，请检查备份与存档状态")
+		return out, errors.New("VODKA 写回校验未通过，请检查备份与存档状态")
 	}
 	p.stage(6, "正在确认写入结果")
-	if strings.HasPrefix(out.Backup, "/backup/") {
-		out.Backup = strings.Replace(out.Backup, "/backup", backups, 1)
-	}
+	out.Backup = strings.Replace(out.Backup, "/backup", backups, 1)
 	// The original record remains bound to its original version. Reopening the
 	// new version creates a fresh edit copy, so double-clicks cannot write twice.
 	return out, nil

@@ -26,18 +26,7 @@ import (
 //go:embed vodka-runtime/payload.zip
 var vodkaPayload []byte
 
-// vodkaCall routes the existing VODKA-style virtual filesystem to either the
-// upstream runtime (XGameSave data trees) or the CNF GameSave adapter.
 func vodkaCall(folder, backups string, request any, result any) error {
-	if folder != "" {
-		if root, err := cnfFolderRoot(folder); err == nil {
-			return cnfVodkaCall(root, backups, request, result)
-		}
-	}
-	return vodkaRuntimeCall(folder, backups, request, result)
-}
-
-func vodkaRuntimeCall(folder, backups string, request any, result any) error {
 	input, err := json.Marshal(request)
 	if err != nil {
 		return err

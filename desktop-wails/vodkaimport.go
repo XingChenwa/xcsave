@@ -250,7 +250,7 @@ func (d *Desktop) prepareVodkaImport(selection VodkaImportSelection, p *vodkaPro
 		container, archive = template.data, template.archive
 		origin.Slot, origin.Version, origin.ArchiveDigest = template.Slot, template.Version, vodkaDigest(archive)
 	} else {
-		folder, _, e := pcsaveFolder(selection.Folder)
+		folder, e := vodkaFolder(selection.Folder)
 		if e != nil {
 			return "", e
 		}
@@ -262,7 +262,7 @@ func (d *Desktop) prepareVodkaImport(selection VodkaImportSelection, p *vodkaPro
 			return "", errors.New("目标版本已变化，请刷新后重新确认")
 		}
 		container = read.Data
-		origin.Launcher, origin.Folder, origin.Provider, origin.Slot, origin.Version = pcLauncherForFolder(folder), folder, selection.Provider, selection.Slot, read.Version
+		origin.Folder, origin.Provider, origin.Slot, origin.Version = folder, selection.Provider, selection.Slot, read.Version
 	}
 	if pcsaves.ASAVVersion(container) != 2 || pcsaves.ASAVSlot(container) != origin.Slot {
 		return "", errors.New("VODKA 目标槽位信息不匹配")
