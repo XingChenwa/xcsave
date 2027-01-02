@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
+	"xcsave/modulehub"
 )
 
 // Map untrusted errors to a closed set of labels, including wrapped service,
@@ -84,6 +85,10 @@ func sanitizeLogText(raw string) string {
 }
 
 func logDetail(err error) string {
+	var network *modulehub.ServiceNetworkError
+	if errors.As(err, &network) {
+		return "Official API network failure: " + network.Reason
+	}
 	if err == nil {
 		return ""
 	}
