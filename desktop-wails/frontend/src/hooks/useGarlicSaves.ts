@@ -65,10 +65,12 @@ export function useGarlicSaves(enabled: boolean) {
         let timer: number | undefined;
         const tick = async () => {
             if (cancelled) return;
+            if(authStart?.expiresAt&&authStart.expiresAt<=Date.now()/1000){setWaiting(false);setAuthStart(null);setAuthError(uiText('授权链接已过期，请重新获取。'));return;}
             try {
                 const result = await backend.garlicAuthPoll();
                 if (cancelled) return;
                 setStatus(result.account);
+                setAuthError('');
                 if (result.status === 'authorized') {
                     setWaiting(false);
                     setAuthStart(null);
@@ -85,15 +87,9 @@ export function useGarlicSaves(enabled: boolean) {
                 timer = window.setTimeout(tick, intervalRef.current * 1000);
             } catch (cause) {
                 if (cancelled) return;
-                setWaiting(false);
-                setAuthStart(null);
-                setAuthError(cleanError(cause));
-                try {
-                    const cancelledStatus = await backend.garlicAuthCancel();
-                    if (!cancelled) setStatus(cancelledStatus);
-                } catch {
-                    /* The device code expires on the server. */
-                }
+                const message=cleanError(cause);setAuthError(message);
+                if(/没有进行中的授权|授权已取消|授权已过期|设备授权已过期/.test(message)){setWaiting(false);setAuthStart(null);return;}
+                timer=window.setTimeout(tick,4000);
             }
         };
         timer = window.setTimeout(tick, Math.max(1, intervalRef.current) * 1000);
@@ -101,7 +97,7 @@ export function useGarlicSaves(enabled: boolean) {
             cancelled = true;
             if (timer !== undefined) window.clearTimeout(timer);
         };
-    }, [enabled, waiting]);
+    }, [enabled, waiting,authStart?.expiresAt]);
 
     const startAuth = useCallback(async (remember = true) => {
         if (!enabled || startBusy.current || waiting) return;

@@ -61,10 +61,11 @@ type AccountStatus struct {
 }
 
 type AccountLoginStart struct {
-	BrowserURL string `json:"browserUrl"`
-	LoginID    string `json:"loginId"`
-	Interval   int    `json:"interval"`
-	ExpiresAt  int64  `json:"expiresAt"`
+	BrowserOpened bool   `json:"browserOpened"`
+	BrowserURL    string `json:"browserUrl"`
+	LoginID       string `json:"loginId"`
+	Interval      int    `json:"interval"`
+	ExpiresAt     int64  `json:"expiresAt"`
 }
 
 type AccountLoginPoll struct {
@@ -80,15 +81,17 @@ type accountSessionFile struct {
 }
 
 type accountPending struct {
-	receiver   *loginReceiver
-	LoginID    string
-	PollToken  string
-	BrowserURL string
-	ExpiresAt  int64
-	Interval   int
+	BrowserOpened bool
+	receiver      *loginReceiver
+	LoginID       string
+	PollToken     string
+	BrowserURL    string
+	ExpiresAt     int64
+	Interval      int
 }
 
 type accountClient struct {
+	loginMu     sync.Mutex
 	mu          sync.Mutex
 	httpClient  *http.Client
 	baseURL     string
@@ -402,14 +405,30 @@ func (c *accountClient) fetchProfile(ctx context.Context, token string) (Account
 	return user, normalizePermissions(response.Permissions), nil
 }
 
+func pendingAccountLoginInfo(p *accountPending) AccountLoginStart {
+	return AccountLoginStart{BrowserURL: p.BrowserURL, LoginID: p.LoginID, Interval: p.Interval, ExpiresAt: p.ExpiresAt, BrowserOpened: p.BrowserOpened}
+}
+
 func (c *accountClient) startLogin(ctx context.Context) (AccountLoginStart, error) {
+	if !c.loginMu.TryLock() {
+		return AccountLoginStart{}, fmt.Errorf("正在获取登录链接，请稍候")
+	}
+	defer c.loginMu.Unlock()
+	ctx, cancel := context.WithTimeout(ctx, accountRequestTimeout)
+	defer cancel()
 	c.mu.Lock()
 	if c.pending != nil && c.pending.ExpiresAt > time.Now().Unix() {
+		info := pendingAccountLoginInfo(c.pending)
 		c.mu.Unlock()
-		return AccountLoginStart{}, fmt.Errorf("登录正在进行，请稍候")
+		return info, nil
 	}
+	expired := c.pending
+	c.pending = nil
 	deviceID := c.deviceID
 	c.mu.Unlock()
+	if expired != nil && expired.receiver != nil {
+		expired.receiver.close()
+	}
 	if deviceID == "" {
 		return AccountLoginStart{}, fmt.Errorf("设备标识无效，无法开始登录")
 	}
@@ -466,23 +485,18 @@ func (c *accountClient) startLogin(ctx context.Context) (AccountLoginStart, erro
 	if open == nil {
 		open = func(target string) error { return application.Get().Browser.OpenURL(target) }
 	}
-	if err := open(raw.BrowserURL); err != nil {
-		c.mu.Lock()
-		if c.pending == pending {
-			c.pending = nil
-		}
-		c.mu.Unlock()
-		// Best effort: the pending attempt expires on its own.
-		_, _, _ = c.request(ctx, http.MethodDelete, "/auth/poll/"+raw.LoginID, nil, raw.PollToken)
-		return AccountLoginStart{}, fmt.Errorf("无法打开系统浏览器")
-	}
+	// Keep the pending session and loopback receiver available even when the
+	// operating system cannot launch a browser. The user can copy BrowserURL.
 	started = true
-	return AccountLoginStart{
-		BrowserURL: raw.BrowserURL,
-		LoginID:    raw.LoginID,
-		Interval:   interval,
-		ExpiresAt:  raw.ExpiresAt,
-	}, nil
+	opened := tryAuthBrowser(open, raw.BrowserURL)
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.pending != pending {
+		return AccountLoginStart{}, fmt.Errorf("登录已取消")
+	}
+	pending.BrowserOpened = opened
+	return pendingAccountLoginInfo(pending), nil
+
 }
 
 // The sign-in link must sit under the sign-in address of this account service.

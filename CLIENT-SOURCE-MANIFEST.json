@@ -57,7 +57,11 @@
   },
   {
     "path": "desktop-wails/account.go",
-    "sha256": "874504e535bd475936afb5a6ff6649ae025c05f2c5dcc58100839ed0e245bd54"
+    "sha256": "3792bcd3dd6fca9de2dbbfbf8344ab15ad61b87448517e5b5aba358ae8a1b696"
+  },
+  {
+    "path": "desktop-wails/account_browser_recovery_test.go",
+    "sha256": "b6a6660b1f768e644a56e350caed60ac0c4a40f0bc39123700cf8c7b9621362b"
   },
   {
     "path": "desktop-wails/account_email.go",
@@ -717,7 +721,7 @@
   },
   {
     "path": "desktop-wails/frontend/bindings/xcsavebeta/models.ts",
-    "sha256": "7f136cb43e3bfb887e070039c6c8612bbea51225bcf4a5a623c1d3684f0e4e8f"
+    "sha256": "f59951a6ef48e916e7ad777dc317ea781d0467d8dfef2f9d86f4caf62152fea4"
   },
   {
     "path": "desktop-wails/frontend/bindings/xcsavebeta/pcsaves/index.ts",
@@ -745,7 +749,7 @@
   },
   {
     "path": "desktop-wails/frontend/package.json",
-    "sha256": "8a52ebe13679679bc2c32d22e9ef5836e64954712b928be2bf33cbe36ae282b2"
+    "sha256": "61fd751dc735a5be02484e6552f2332513c1213916c0ae7fd40a0feff12d0f82"
   },
   {
     "path": "desktop-wails/frontend/package.json.md5",
@@ -1981,7 +1985,7 @@
   },
   {
     "path": "desktop-wails/frontend/src/api.ts",
-    "sha256": "29c99fa4a0eba7a385895730ba628fcf75a540666e4eda0893255ebc02ea72e8"
+    "sha256": "168216987895a79f8d1da92f49ebbf18045b5b342d29f3712a5e43db06d66865"
   },
   {
     "path": "desktop-wails/frontend/src/assets/fonts/OFL.txt",
@@ -2006,6 +2010,10 @@
   {
     "path": "desktop-wails/frontend/src/components/ActionDialog.tsx",
     "sha256": "f35516ee62c25af9664e582b92bd63fc3cf89a1d2d7781bc8daf8033cb2af37b"
+  },
+  {
+    "path": "desktop-wails/frontend/src/components/BrowserAuthorizationLink.tsx",
+    "sha256": "bee19c1085752cafbd26f8f74b1f3a2d6551eb17925a66871a6e18c007efd72f"
   },
   {
     "path": "desktop-wails/frontend/src/components/Callout.tsx",
@@ -2133,7 +2141,7 @@
   },
   {
     "path": "desktop-wails/frontend/src/components/SaveServiceCard.tsx",
-    "sha256": "9b8a2066d51e74aa13eeb4006bd87e63ec74b0fc43585871d60578292a1a4770"
+    "sha256": "8f3a67f0ba2e7e12a15d59bfa1929cb04626860c223d9b696274cc005dd6cd2c"
   },
   {
     "path": "desktop-wails/frontend/src/components/SaveServiceMonitor.tsx",
@@ -2182,6 +2190,10 @@
   {
     "path": "desktop-wails/frontend/src/components/ViewHeader.tsx",
     "sha256": "782bc4d2ea3c9c7007f91d63b8da19256ce1362fc055bd515ef27b453635aa8a"
+  },
+  {
+    "path": "desktop-wails/frontend/src/components/browser-authorization-link.css",
+    "sha256": "be69d7e82b2cea215683bc7b952a6c0f54218f84b570ba4d000eb414d39e68af"
   },
   {
     "path": "desktop-wails/frontend/src/components/content-artwork.css",
@@ -2277,7 +2289,7 @@
   },
   {
     "path": "desktop-wails/frontend/src/en.json",
-    "sha256": "06ef6fa417fa55c732ada5db14c613e942382a210520289ff11731bb1712af2e"
+    "sha256": "2c2f1c7a28c0382b7c1ffe89d7d134bfa86e7755305966cbd037f33dda0f0192"
   },
   {
     "path": "desktop-wails/frontend/src/features/desktop/AgreementGate.tsx",
@@ -2685,7 +2697,7 @@
   },
   {
     "path": "desktop-wails/frontend/src/hooks/useAccount.ts",
-    "sha256": "43897d39180773f17414f93edb020e61336430ab389a1193df6075f5594cb270"
+    "sha256": "162c51540d5f15f40d9d899c449ead99734d60ef6c1548bdd602bbe35766aa62"
   },
   {
     "path": "desktop-wails/frontend/src/hooks/useAppLinks.ts",
@@ -2693,7 +2705,7 @@
   },
   {
     "path": "desktop-wails/frontend/src/hooks/useGarlicSaves.ts",
-    "sha256": "170188a8ae2914e357587ee399ef23b11f0ff80ca0ebacdf08cb46faa9324590"
+    "sha256": "e8a3c515840be38e805769b0705f4a98e4f7fa7abf214c17f4963fba6dcc1328"
   },
   {
     "path": "desktop-wails/frontend/src/hooks/useModuleCatalog.ts",
@@ -2829,7 +2841,7 @@
   },
   {
     "path": "desktop-wails/frontend/src/pages/LoginPage.tsx",
-    "sha256": "45d70a7d75068443a9113e205321dee14a8d7df6a3314ae76f6e0a4e7d1067df"
+    "sha256": "6908a80e5f8bfde72cacbac9b62c49efedbd183b1e1b13e5770729cae48082d5"
   },
   {
     "path": "desktop-wails/frontend/src/pages/PCSavePage.tsx",
@@ -2941,7 +2953,7 @@
   },
   {
     "path": "desktop-wails/frontend/src/types.ts",
-    "sha256": "be6a75f0ae338ab35c8ff9e72e1c6d7304b3940fac283b6c3765adb25ee502ad"
+    "sha256": "19952175b105f97f4ea20939ef563ec3c12e829128f6964927db285a00b662a6"
   },
   {
     "path": "desktop-wails/frontend/src/vite-env.d.ts",
@@ -2954,6 +2966,10 @@
   {
     "path": "desktop-wails/frontend/tests/app-links.test.mjs",
     "sha256": "b5a6e8070f1feb773a79321698373b2ff2e072a44cccc6fd0ed9656fba416357"
+  },
+  {
+    "path": "desktop-wails/frontend/tests/browser-login-link.test.mjs",
+    "sha256": "a81f1c180d150fa48357570ad6a8610ebcb9c766aa289e39424556b635dd8970"
   },
   {
     "path": "desktop-wails/frontend/tests/desktop-ui.mjs",

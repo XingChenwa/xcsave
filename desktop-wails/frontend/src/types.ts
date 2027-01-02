@@ -122,6 +122,7 @@ export type AccountEmailChallenge = {challengeId: string; expiresAt: number; ret
 export type MobileDocument = {id: string; name: string; size: number; createdAt: number};
 
 export type AccountLoginStart = {
+    browserOpened?:boolean;
     browserUrl: string;
     loginId: string;
     interval: number;

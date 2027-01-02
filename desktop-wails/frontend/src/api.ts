@@ -276,6 +276,7 @@ export const backend = {
         const raw = (await DesktopService.AccountLoginStart()) as unknown as Partial<AccountLoginStart> | null;
         return {
             browserUrl: raw?.browserUrl ?? '',
+            browserOpened:Boolean(raw?.browserOpened),
             loginId: raw?.loginId ?? '',
             interval: raw?.interval ?? 3,
             expiresAt: raw?.expiresAt ?? 0,

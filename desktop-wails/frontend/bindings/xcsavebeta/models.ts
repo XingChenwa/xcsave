@@ -24,6 +24,7 @@ export interface AccountLoginPoll {
 }
 
 export interface AccountLoginStart {
+    "browserOpened": boolean;
     "browserUrl": string;
     "loginId": string;
     "interval": number;

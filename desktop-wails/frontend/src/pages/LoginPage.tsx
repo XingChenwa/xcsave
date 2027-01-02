@@ -1,3 +1,5 @@
+import {BrowserAuthorizationLink} from '../components/BrowserAuthorizationLink';
+import type {AccountLoginStart} from '../types';
 import {uiText} from '../i18n';
 import {createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
@@ -88,6 +90,8 @@ export function AccountAccess({
                     starting={account.starting}
                     waiting={account.waiting}
                     error={account.loginError || account.status?.error}
+                    loginInfo={account.loginInfo||undefined}
+                    bridged={enabled}
                     onLogin={() => void account.startLogin()}
                     onCancelLogin={close}
                 />
@@ -97,6 +101,8 @@ export function AccountAccess({
 }
 
 export function LoginPage({
+    loginInfo,
+    bridged=true,
     purpose,
     starting,
     waiting,
@@ -104,6 +110,8 @@ export function LoginPage({
     onLogin,
     onCancelLogin,
 }: {
+    loginInfo?:AccountLoginStart;
+    bridged?:boolean;
     purpose?: string;
     starting: boolean;
     waiting: boolean;
@@ -144,14 +152,18 @@ export function LoginPage({
                       ? uiText("登录后即可") + purpose + uiText("。你也可以稍后登录，继续使用本地功能。")
                       : uiText("使用杂鱼账号登录，管理你的分享和收藏。")}
             </p>
-            {error && !waiting && <p role="alert">{error}</p>}
+            {error&&<p role="alert">{error}</p>}
+            {loginInfo?.browserUrl&&waiting?<>
+                <p className="settings-hint">{uiText(loginInfo.browserOpened?'已请求打开浏览器，也可以复制链接手动登录。':'浏览器没有打开时，可复制下方登录链接，在同一台电脑的浏览器中完成登录。')}</p>
+                <BrowserAuthorizationLink account bridged={bridged} url={loginInfo.browserUrl} expiresAt={loginInfo.expiresAt}/>
+            </>:error&&!starting?<small>{uiText('当前没有可用的客户端登录链接，请检查网络后重新获取。')}</small>:null}
             <footer>
                 <button className="btn" disabled={starting} onClick={onCancelLogin}>
                     {waiting ? uiText("取消授权") : uiText("暂不登录")}
                 </button>
                 {!waiting && (
                     <button className="btn primary" disabled={starting} onClick={onLogin}>
-                        {starting ? uiText("正在打开浏览器…") : uiText("使用杂鱼账号登录")}
+                        {starting ? uiText("正在获取登录链接…") : uiText("使用杂鱼账号登录")}
                     </button>
                 )}
             </footer>

@@ -2,7 +2,8 @@ import {useCallback, useEffect, useRef, useState} from 'react';
 import {Events} from '@wailsio/runtime';
 import {backend} from '../api';
 import {cleanError} from '../lib/format';
-import type {AccountStatus} from '../types';
+import {uiText} from '../i18n';
+import type {AccountLoginStart,AccountStatus} from '../types';
 
 function emptyStatus(error = ''): AccountStatus {
     return {
@@ -24,6 +25,7 @@ export function useAccount(enabled: boolean) {
     const [starting, setStarting] = useState(false);
     const [waiting, setWaiting] = useState(false);
     const [loginError, setLoginError] = useState('');
+    const [loginInfo,setLoginInfo]=useState<AccountLoginStart|null>(null);
     const intervalRef = useRef(3);
     const startBusy = useRef(false);
     useEffect(() => {
@@ -52,6 +54,7 @@ export function useAccount(enabled: boolean) {
                     // stranded.
                     intervalRef.current = 3;
                     setWaiting(true);
+                    try{const info=await backend.accountLoginStart();if(!cancelled)setLoginInfo(info);}catch(cause){if(!cancelled)setLoginError(cleanError(cause));}
                 }
                 if (current.signedIn) {
                     // Revalidate the cached session in the background. A
@@ -88,31 +91,31 @@ export function useAccount(enabled: boolean) {
         let timer: number | undefined;
         const tick = async () => {
             if (cancelled) return;
+            if(loginInfo?.expiresAt&&loginInfo.expiresAt<=Date.now()/1000){setWaiting(false);setLoginInfo(null);setLoginError(uiText('登录链接已过期，请重新获取。'));return;}
             try {
                 const result = await backend.accountLoginPoll();
                 if (cancelled) return;
                 setStatus(result.account);
+                setLoginError('');
                 if (result.status === 'complete') {
                     setWaiting(false);
                     setLoginError('');
+                    setLoginInfo(null);
                     return;
                 }
                 if (result.status === 'error') {
                     setWaiting(false);
+                    setLoginInfo(null);
                     setLoginError(result.message || result.account.error || '登录未完成，请重试');
                     return;
                 }
                 timer = window.setTimeout(tick, Math.max(1, intervalRef.current) * 1000);
             } catch (cause) {
                 if (cancelled) return;
-                setWaiting(false);
-                setLoginError(cleanError(cause));
-                try {
-                    const cancelledStatus = await backend.accountLoginCancel();
-                    if (!cancelled) setStatus(cancelledStatus);
-                } catch {
-                    /* The pending login expires server-side. */
-                }
+                const message=cleanError(cause);setLoginError(message);
+                if(/没有进行中的登录|登录已取消|登录会话无效|登录已过期/.test(message)){setWaiting(false);setLoginInfo(null);return;}
+                // Network failures do not invalidate a usable browser link.
+                timer=window.setTimeout(tick,4000);
             }
         };
         timer = window.setTimeout(tick, Math.max(1, intervalRef.current) * 1000);
@@ -120,20 +123,24 @@ export function useAccount(enabled: boolean) {
             cancelled = true;
             if (timer !== undefined) window.clearTimeout(timer);
         };
-    }, [enabled, waiting]);
+    }, [enabled, waiting,loginInfo?.expiresAt]);
 
     const startLogin = useCallback(async () => {
         if (!enabled || startBusy.current || waiting) return;
         startBusy.current = true;
         setStarting(true);
         setLoginError('');
+        let timeout:ReturnType<typeof setTimeout>|undefined;
         try {
-            const info = await backend.accountLoginStart();
+            const info = await Promise.race([backend.accountLoginStart(),new Promise<never>((_,reject)=>{timeout=setTimeout(()=>reject(Error(uiText('获取登录链接超时，请检查网络后重试。'))),25000);})]);
+            setLoginInfo(info);
+            setStatus(previous=>previous?{...previous,error:'',waiting:true}:previous);
             intervalRef.current = Math.max(1, info.interval || 3);
             setWaiting(true);
         } catch (cause) {
             setLoginError(cleanError(cause));
         } finally {
+            if(timeout!==undefined)clearTimeout(timeout);
             startBusy.current = false;
             setStarting(false);
         }
@@ -141,7 +148,7 @@ export function useAccount(enabled: boolean) {
 
     const cancelLogin = useCallback(async () => {
         if (!enabled) return;
-        setWaiting(false);
+        setWaiting(false);setLoginInfo(null);
         try {
             setStatus(await backend.accountLoginCancel());
         } catch (cause) {
@@ -154,7 +161,7 @@ export function useAccount(enabled: boolean) {
         try {
             const next = await backend.accountLogout();
             setStatus(next);
-            setWaiting(false);
+            setWaiting(false);setLoginInfo(null);
             setLoginError('');
             return true;
         } catch (cause) {
@@ -204,6 +211,7 @@ export function useAccount(enabled: boolean) {
         starting,
         waiting,
         loginError,
+        loginInfo,
         startLogin,
         cancelLogin,
         logout,
