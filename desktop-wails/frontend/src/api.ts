@@ -1,5 +1,6 @@
 import type {ClientLogSnapshot} from './features/desktop/ClientLogs';
 import type {VodkaLibraryState, VodkaWritePreview, VodkaWriteResult, VodkaVersionTemplate, VodkaImportSelection, VodkaOperationProgress, VodkaBatchResult} from './features/vodka/types';
+import type {PCSaveLaunchersState, PCSaveSyncPreview, PCSaveSyncResult} from './features/pc-launchers/types';
 import {Desktop as DesktopService} from '../bindings/xcsavebeta';
 import type {SaveSource} from '../bindings/xcsavebeta/models';
 import {allowModuleStop} from './features/module-ui/sessionState';
@@ -33,6 +34,7 @@ import type {
     ViewDef,
     LANAccessStatus,
 } from './types';
+
 
 /**
  * Thin, typed seam in front of the generated Wails bindings. Keeping every
@@ -80,6 +82,11 @@ export const backend = {
     async writeVodkaSave(id: string): Promise<VodkaWriteResult> {return await DesktopService.WriteVodkaSave(id) as unknown as VodkaWriteResult;},
     openVodkaBackups: () => DesktopService.OpenVodkaBackups(),
     selectVodkaKeys: (path = '') => DesktopService.SelectVodkaKeys(path),
+    async pcSaveLaunchers(): Promise<PCSaveLaunchersState> {return await DesktopService.PCSaveLaunchers() as unknown as PCSaveLaunchersState;},
+    async selectPCSaveLauncher(id: string): Promise<PCSaveLaunchersState> {return await DesktopService.SelectPCSaveLauncher(id) as unknown as PCSaveLaunchersState;},
+    async selectPCSaveLauncherFolder(id: string, path = ''): Promise<PCSaveLaunchersState> {return await DesktopService.SelectPCSaveLauncherFolder(id, path) as unknown as PCSaveLaunchersState;},
+    async previewPCSaveSync(source: string, target: string): Promise<PCSaveSyncPreview> {return await DesktopService.PreviewPCSaveSync(source, target) as unknown as PCSaveSyncPreview;},
+    async syncPCSaves(source: string, target: string, slots: string[]): Promise<PCSaveSyncResult> {return await DesktopService.SyncPCSaves(source, target, slots) as unknown as PCSaveSyncResult;},
     async lanAccessStatus(): Promise<LANAccessStatus> {return await DesktopService.LANAccessStatus() as unknown as LANAccessStatus;},
     async requestLANAccess(): Promise<LANAccessStatus> {return await DesktopService.RequestLANAccess() as unknown as LANAccessStatus;},
     async releaseLANAccess(): Promise<LANAccessStatus> {return await DesktopService.ReleaseLANAccess() as unknown as LANAccessStatus;},

@@ -76,7 +76,7 @@ func (d *Desktop) PrepareVodkaImports(sourceID, folder, provider string, files [
 	defer d.pc.Unlock()
 	p := d.vodkaProgress("import-batch", len(files)+2, "正在检查全部来源和目标槽位")
 	defer p.finish(&operationErr)
-	folder, err := vodkaFolder(folder)
+	folder, _, err := pcsaveFolder(folder)
 	if err != nil {
 		return nil, err
 	}
@@ -179,7 +179,7 @@ func (d *Desktop) WriteVodkaSaves(ids []string) (result VodkaBatchResult, operat
 			p.finish(&operationErr)
 		}
 	}()
-	if err := vodkaGameClosed(); err != nil {
+	if err := pcsaveGameClosed(""); err != nil {
 		return result, err
 	}
 	type prepared struct {
