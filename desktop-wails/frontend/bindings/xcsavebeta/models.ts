@@ -320,28 +320,6 @@ export interface PCSaveHit {
     "file": boolean;
 }
 
-export interface PCSaveLauncherInfo {
-    "id": string;
-    "name": string;
-    "detail": string;
-    "detected": boolean;
-    "folder": string;
-    "defaultFolder": string;
-    "autoDetected": boolean;
-    "slots": number;
-    "running": boolean;
-    "writable": boolean;
-    "writeReason"?: string;
-    "format": string;
-    "selected": boolean;
-}
-
-export interface PCSaveLaunchersState {
-    "launchers": PCSaveLauncherInfo[] | null;
-    "selected": string;
-    "warnings": string[] | null;
-}
-
 export interface PCSavePreview {
     "token": string;
     "source": string;
@@ -370,59 +348,6 @@ export interface PCSaveState {
     "slots": pcsaves$0.Slot[] | null;
     "records": PCSaveRecord[] | null;
     "warnings": string[] | null;
-}
-
-export interface PCSaveSyncEntry {
-    "slot": string;
-    "version": number;
-    "targetTime": number;
-}
-
-export interface PCSaveSyncPreview {
-    "source": string;
-    "target": string;
-    "sourceName": string;
-    "targetName": string;
-    "sourceFolder": string;
-    "targetFolder": string;
-    "slots": PCSaveSyncSlot[] | null;
-    "backupDir": string;
-    "warnings": string[] | null;
-    "running": boolean;
-    "runningReason"?: string;
-}
-
-export interface PCSaveSyncResult {
-    "source": string;
-    "target": string;
-    "targetFolder": string;
-    "backupDir": string;
-    "completed": PCSaveSyncEntry[] | null;
-    "pending": string[] | null;
-    "failed"?: string;
-    "verified": boolean;
-    "storageCopied"?: boolean;
-}
-
-/**
- * PCSaveSyncSlot describes one story slot for the pre-sync review. Conflict is
- * true when the target already has a newer (or equally new but different)
- * version; such rows are never selected by default.
- */
-export interface PCSaveSyncSlot {
-    "slot": string;
-    "title": string;
-    "sourceTime": number;
-    "targetTime": number;
-    "sourceSize": number;
-    "targetSize": number;
-
-    /**
-     * absent, older, newer, same
-     */
-    "targetState": string;
-    "conflict": boolean;
-    "selected": boolean;
 }
 
 export interface PCSearchResults {
@@ -934,9 +859,6 @@ export interface VodkaImportSelection {
 }
 
 export interface VodkaLibrary {
-    "launcher"?: string;
-    "launcherName"?: string;
-    "format"?: string;
     "autoDetected"?: boolean;
     "cancelled"?: boolean;
 
@@ -965,7 +887,6 @@ export interface VodkaOperationProgress {
 }
 
 export interface VodkaOrigin {
-    "launcher"?: string;
     "folder": string;
     "provider": string;
     "slot": string;
@@ -995,7 +916,6 @@ export interface VodkaVersionTemplate {
 }
 
 export interface VodkaWritePreview {
-    "launcher"?: string;
     "folder": string;
     "provider": string;
     "slot": string;

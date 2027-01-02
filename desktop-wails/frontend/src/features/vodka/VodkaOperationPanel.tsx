@@ -14,7 +14,7 @@ export function VodkaOperationPanel({state,onClose,onViewResult,inline=false}:{s
     const completed=state.status==='done' ? (state.steps||1) : Math.max(0,(state.step||1)-1);
     const total=state.steps||1;
     const description=measured ? `${uiText('当前步骤')} ${state.step} / ${state.steps}` : uiText('进行中');
-    return <aside className={'vodka-progress'+(inline?' is-inline':'')} data-status={state.status} aria-label={uiText('存档操作进度')}>
+    return <aside className={'vodka-progress'+(inline?' is-inline':'')} data-status={state.status} aria-label={uiText('VODKA 操作进度')}>
         <header><span className={active?'vodka-progress-spin':''}><Icon name={active?'refresh':state.status==='done'?'check-circle':'info'} size={18}/></span>
             <strong>{state.title}</strong>
             {!active&&<button type="button" className="btn sm" aria-label={uiText('关闭进度提示')} onClick={onClose}><Icon name="x" size={15}/></button>}

@@ -628,10 +628,6 @@ export function OpenVodkaBackups(): $CancellablePromise<void> {
     return $Call.ByID(1748480728);
 }
 
-export function PCSaveLaunchers(): $CancellablePromise<$models.PCSaveLaunchersState> {
-    return $Call.ByID(3918059273);
-}
-
 /**
  * PCSaveLibrary remembers only folders selected by the user.
  */
@@ -773,10 +769,6 @@ export function PrepareVodkaSave(folder: string, provider: string, slot: string,
 
 export function PreviewPCSave(profile: string, recordID: string): $CancellablePromise<$models.PCSavePreview> {
     return $Call.ByID(360559900, profile, recordID);
-}
-
-export function PreviewPCSaveSync(source: string, target: string): $CancellablePromise<$models.PCSaveSyncPreview> {
-    return $Call.ByID(409172959, source, target);
 }
 
 /**
@@ -934,14 +926,6 @@ export function SelectPCSaveFolder(path: string): $CancellablePromise<$models.PC
     return $Call.ByID(3268707532, path);
 }
 
-export function SelectPCSaveLauncher(id: string): $CancellablePromise<$models.PCSaveLaunchersState> {
-    return $Call.ByID(2213985192, id);
-}
-
-export function SelectPCSaveLauncherFolder(id: string, path: string): $CancellablePromise<$models.PCSaveLaunchersState> {
-    return $Call.ByID(2105379020, id, path);
-}
-
 export function SelectSaveProvider(provider: string): $CancellablePromise<$models.GarlicStatus> {
     return $Call.ByID(2110323520, provider);
 }
@@ -1077,10 +1061,6 @@ export function SubmitFeedback(ref: string, email: string, body: string): $Cance
 
 export function SubmitSave(key: string, desc: string, tags: string, gameVersion: string, region: string, previous: string, preview: string): $CancellablePromise<saveshare$0.Item> {
     return $Call.ByID(1946862161, key, desc, tags, gameVersion, region, previous, preview);
-}
-
-export function SyncPCSaves(source: string, target: string, slots: string[] | null): $CancellablePromise<$models.PCSaveSyncResult> {
-    return $Call.ByID(3943041364, source, target, slots);
 }
 
 export function ThemeStoreCatalog(): $CancellablePromise<string> {
