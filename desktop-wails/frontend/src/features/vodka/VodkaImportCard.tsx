@@ -5,6 +5,7 @@ import {Icon} from '../../components/Icon';
 import {Select} from '../../components/Select';
 import {uiText} from '../../i18n';
 import {pcShareFiles} from '../../lib/saveReplacement';
+import {libraryLauncherLabel} from '../pc-launchers/model';
 import {TaskCancelled} from '../desktop/tasks';
 import type {VodkaCall,VodkaRun} from './useVodkaOperation';
 import type {VodkaLibraryState,VodkaVersionTemplate} from './types';
@@ -30,6 +31,7 @@ export function VodkaImportCard({bridged,busy,state,source,run,call,ready,onBack
     const batch=all&&mode==='folder'&&stories.length>1;
     const matches=matchVodkaSlots(stories,saves,selectedProvider);
     const disabled=!bridged||busy;
+    const localLauncher=libraryLauncherLabel(state);
     const canPrepare=!!source.id&&!!file&&(mode==='zip'?!!template:!!state?.folder&&(providers.length<=1||!!selectedProvider)&&(batch?matches.every(row=>!!row.target):!!destination));
     useEffect(()=>{setFile(stories[0]||'');setAll(stories.length>1);setMode('folder');setTarget('');setTemplate(undefined);},[source.id]);
 
@@ -52,7 +54,7 @@ export function VodkaImportCard({bridged,busy,state,source,run,call,ready,onBack
         {!batch&&<label className="pc-field">{uiText('来源槽位')}<Select label={uiText('来源槽位')} value={file} disabled={disabled} onChange={value=>{setFile(value);setTarget('');}}
             options={stories.map(name=>({value:name,label:name,icon:'file'}))}/></label>}
         <fieldset className="pc-choice-group"><legend>{uiText('替换目标')}</legend>
-            <label><input type="radio" name="pc-import-mode" checked={mode==='folder'} disabled={disabled} onChange={()=>setMode('folder')}/><span>{uiText('本机 VODKA')}<small>{uiText('推荐')}</small></span></label>
+            <label><input type="radio" name="pc-import-mode" checked={mode==='folder'} disabled={disabled} onChange={()=>setMode('folder')}/><span>{uiText('本机')} {localLauncher}<small>{uiText('推荐')}</small></span></label>
             <label><input type="radio" name="pc-import-mode" checked={mode==='zip'} disabled={disabled} onChange={()=>{setMode('zip');setAll(false);}}/><span>{uiText('ZIP 模板')}<small>{uiText('另存副本')}</small></span></label>
         </fieldset>
         {mode==='folder'?<>
