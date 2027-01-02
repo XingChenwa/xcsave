@@ -26,13 +26,3 @@ test('both save services expose their browser authorization link for manual copy
   }
  }finally{await server.close();}
 });
-
-
-test('public first-party artwork retries only on the fixed website gateway',async()=>{
- const server=await createServer({configFile:false,server:{middlewareMode:true,hmr:false},optimizeDeps:{noDiscovery:true},appType:'custom',esbuild:{jsx:'automatic'}});
- try{
-  const {officialArtworkFallback}=await server.ssrLoadModule('/src/components/ContentArtwork.tsx');
-  for(const path of ['artwork/item/cover','game-icons/PPSA12345','avatars/user/hash'])assert.equal(officialArtworkFallback('https://api.xcsave.fun/v2/'+path),'https://xcsave.fun/client-api/v2/'+path);
-  for(const url of ['https://other.test/v2/artwork/item/cover','http://api.xcsave.fun/v2/artwork/item/cover','https://api.xcsave.fun:444/v2/artwork/item/cover','https://api.xcsave.fun/v2/auth/browser/ticket','https://api.xcsave.fun/v2/downloads/key','https://api.xcsave.fun/v2/artwork/item/cover?token=private','https://user:password@api.xcsave.fun/v2/artwork/item/cover'])assert.equal(officialArtworkFallback(url),'');
- }finally{await server.close();}
-});

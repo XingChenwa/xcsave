@@ -63,7 +63,6 @@ type AccountStatus struct {
 type AccountLoginStart struct {
 	BrowserOpened bool   `json:"browserOpened"`
 	BrowserURL    string `json:"browserUrl"`
-	CompleteURL   string `json:"completeUrl,omitempty"`
 	LoginID       string `json:"loginId"`
 	Interval      int    `json:"interval"`
 	ExpiresAt     int64  `json:"expiresAt"`
@@ -87,7 +86,6 @@ type accountPending struct {
 	LoginID       string
 	PollToken     string
 	BrowserURL    string
-	CompleteURL   string
 	ExpiresAt     int64
 	Interval      int
 }
@@ -111,7 +109,7 @@ type accountClient struct {
 
 func newAccountClient() *accountClient {
 	client := &accountClient{
-		httpClient:  &http.Client{Transport: modulehub.ServiceTransport(nil), Timeout: accountRequestTimeout, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }},
+		httpClient:  &http.Client{Timeout: accountRequestTimeout, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }},
 		baseURL:     hubBaseURL,
 		dataDir:     accountDataDir(),
 		openBrowser: func(target string) error { return application.Get().Browser.OpenURL(target) },
@@ -240,10 +238,6 @@ func (c *accountClient) request(ctx context.Context, method, path string, body a
 	}
 	resp, err := c.httpClient.Do(req)
 	if err != nil {
-		var network *modulehub.ServiceNetworkError
-		if errors.As(err, &network) {
-			return nil, 0, network
-		}
 		return nil, 0, fmt.Errorf("无法连接账号中心，请检查网络后重试")
 	}
 	defer resp.Body.Close()
@@ -412,7 +406,7 @@ func (c *accountClient) fetchProfile(ctx context.Context, token string) (Account
 }
 
 func pendingAccountLoginInfo(p *accountPending) AccountLoginStart {
-	return AccountLoginStart{BrowserURL: p.BrowserURL, CompleteURL: p.CompleteURL, LoginID: p.LoginID, Interval: p.Interval, ExpiresAt: p.ExpiresAt, BrowserOpened: p.BrowserOpened}
+	return AccountLoginStart{BrowserURL: p.BrowserURL, LoginID: p.LoginID, Interval: p.Interval, ExpiresAt: p.ExpiresAt, BrowserOpened: p.BrowserOpened}
 }
 
 func (c *accountClient) startLogin(ctx context.Context) (AccountLoginStart, error) {
@@ -451,30 +445,21 @@ func (c *accountClient) startLogin(ctx context.Context) (AccountLoginStart, erro
 	// Ask for a sign-in link on the website; the API still handles the login.
 	data, _, err := c.request(ctx, http.MethodPost, "/auth/start", map[string]any{"deviceId": deviceID, "loopbackPort": receiver.port, "website": true}, "")
 	if err != nil {
-		var network *modulehub.ServiceNetworkError
-		if errors.As(err, &network) {
-			return AccountLoginStart{}, network
-		}
 		return AccountLoginStart{}, errors.New(accountErrorMessage(err))
 	}
 	var raw struct {
-		LoginID     string `json:"loginId"`
-		PollToken   string `json:"pollToken"`
-		BrowserURL  string `json:"browserUrl"`
-		CompleteURL string `json:"completeUrl"`
-		ExpiresAt   int64  `json:"expiresAt"`
-		Interval    int    `json:"interval"`
+		LoginID    string `json:"loginId"`
+		PollToken  string `json:"pollToken"`
+		BrowserURL string `json:"browserUrl"`
+		ExpiresAt  int64  `json:"expiresAt"`
+		Interval   int    `json:"interval"`
 	}
 	if err := decodeAccountJSON(data, &raw); err != nil {
 		return AccountLoginStart{}, err
 	}
-	complete := validCompleteURL(c.baseURL, raw.CompleteURL)
-	node2Auth := strings.HasPrefix(raw.BrowserURL, modulehub.Node2Origin+modulehub.Node2APIPath+"/auth/browser/")
 	if !regexp.MustCompile(`^[a-f0-9]{32}$`).MatchString(raw.LoginID) ||
 		!accountTokenPattern.MatchString(raw.PollToken) ||
 		!validBrowserURL(c.baseURL, raw.BrowserURL) ||
-		complete == "" ||
-		(node2Auth && complete != modulehub.Node2Origin+modulehub.Node2APIPath+"/auth/complete") ||
 		raw.ExpiresAt <= time.Now().Unix() {
 		return AccountLoginStart{}, fmt.Errorf("登录链接无效，请稍后重试")
 	}
@@ -482,15 +467,14 @@ func (c *accountClient) startLogin(ctx context.Context) (AccountLoginStart, erro
 	if interval < 1 || interval > 60 {
 		interval = accountDefaultPollSecond
 	}
-	receiver.serve(raw.LoginID, c.baseURL, complete)
+	receiver.serve(raw.LoginID, c.baseURL)
 	pending := &accountPending{
-		receiver:    receiver,
-		LoginID:     raw.LoginID,
-		PollToken:   raw.PollToken,
-		BrowserURL:  raw.BrowserURL,
-		CompleteURL: complete,
-		ExpiresAt:   raw.ExpiresAt,
-		Interval:    interval,
+		receiver:   receiver,
+		LoginID:    raw.LoginID,
+		PollToken:  raw.PollToken,
+		BrowserURL: raw.BrowserURL,
+		ExpiresAt:  raw.ExpiresAt,
+		Interval:   interval,
 	}
 	c.mu.Lock()
 	c.pending = pending
@@ -515,51 +499,19 @@ func (c *accountClient) startLogin(ctx context.Context) (AccountLoginStart, erro
 
 }
 
-// The sign-in link must sit under the sign-in address of this account service,
-// either on the original website or on node 2's /v3 authorization namespace.
+// The sign-in link must sit under the sign-in address of this account service.
 func validBrowserURL(base, candidate string) bool {
 	site, err := url.Parse(modulehub.SignInBase(base))
 	if err != nil || site.Host == "" {
 		return false
 	}
 	parsed, err := url.Parse(candidate)
-	if err != nil || parsed.User != nil || parsed.RawQuery != "" || parsed.Fragment != "" || parsed.RawPath != "" {
-		return false
-	}
-	if parsed.Scheme == "https" && parsed.Host == modulehub.Node2Host {
-		path, ok := strings.CutPrefix(parsed.Path, modulehub.Node2APIPath)
-		return ok && accountSitePattern.MatchString(path)
-	}
-	if parsed.Scheme != site.Scheme || parsed.Host != site.Host {
+	if err != nil || parsed.Scheme != site.Scheme || parsed.Host != site.Host ||
+		parsed.User != nil || parsed.RawQuery != "" || parsed.Fragment != "" {
 		return false
 	}
 	path, ok := strings.CutPrefix(parsed.Path, site.Path)
 	return ok && accountSitePattern.MatchString(path)
-}
-
-// The browser is returned to a fixed first-party completion page after the
-// local proof is received: the website page for node 1, or node 2's
-// self-contained /v3 page when the authorization started through node 2.
-func validCompleteURL(base, candidate string) string {
-	site, err := url.Parse(modulehub.SignInBase(base))
-	if err != nil || site.Host == "" {
-		return ""
-	}
-	if candidate == "" {
-		return modulehub.SignInBase(base) + "/auth/complete"
-	}
-	parsed, err := url.Parse(candidate)
-	if err != nil || parsed.Host == "" || parsed.User != nil || parsed.RawQuery != "" || parsed.Fragment != "" || parsed.RawPath != "" {
-		return ""
-	}
-	node2 := modulehub.Node2Origin + modulehub.Node2APIPath + "/auth/complete"
-	if parsed.Scheme == "https" && parsed.String() == node2 {
-		return node2
-	}
-	if parsed.Scheme == site.Scheme && parsed.Host == site.Host && parsed.Path == site.Path+"/auth/complete" {
-		return parsed.String()
-	}
-	return ""
 }
 
 func (c *accountClient) pollLogin(ctx context.Context) (AccountLoginPoll, error) {

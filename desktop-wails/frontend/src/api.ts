@@ -10,8 +10,6 @@ import type {
     AccountLoginPoll,
     AccountLoginStart,
     AccountStatus,
-    ServiceNodeOption,
-    ServiceNodeReport,
     AppLink,
     AppMeta,
     ExternalModuleInfo,
@@ -278,7 +276,6 @@ export const backend = {
         const raw = (await DesktopService.AccountLoginStart()) as unknown as Partial<AccountLoginStart> | null;
         return {
             browserUrl: raw?.browserUrl ?? '',
-            completeUrl: raw?.completeUrl ?? '',
             browserOpened:Boolean(raw?.browserOpened),
             loginId: raw?.loginId ?? '',
             interval: raw?.interval ?? 3,
@@ -309,23 +306,6 @@ export const backend = {
 
     async accountRefresh(): Promise<AccountStatus> {
         return normalizeAccountStatus(await DesktopService.AccountRefresh() as unknown as Partial<AccountStatus> | null);
-    },
-
-    async serviceNodeOptions(): Promise<ServiceNodeOption[]> {
-        const rows = (await DesktopService.ServiceNodeOptions()) as unknown as Partial<ServiceNodeOption>[] | null;
-        return (rows ?? []).map((row) => ({
-            id: row.id === 'official' || row.id === 'edgeone' || row.id === 'auto' ? row.id : 'auto',
-            baseUrl: row.baseUrl ?? '',
-            fallbackUrl: row.fallbackUrl,
-        }));
-    },
-
-    async probeServiceNodes(): Promise<ServiceNodeReport> {
-        return normalizeServiceNodeReport(await DesktopService.ProbeServiceNodes() as unknown as Partial<ServiceNodeReport> | null);
-    },
-
-    async selectServiceNode(id: string): Promise<void> {
-        await DesktopService.SelectServiceNode(id);
     },
 
     async discoverPS5(target = ''): Promise<PS5Console[]> {
@@ -564,25 +544,6 @@ function normalizeAccountStatus(raw: Partial<AccountStatus> | null | undefined):
         permissions: raw?.permissions ?? [],
         error: raw?.error ?? '',
         waiting: Boolean(raw?.waiting),
-    };
-}
-
-function normalizeServiceNodeReport(raw: Partial<ServiceNodeReport> | null | undefined): ServiceNodeReport {
-    return {
-        nodes: (raw?.nodes ?? []).map((node) => ({
-            id: node.id ?? '',
-            available: Boolean(node.available),
-            latencyMs: Math.max(0, Number(node.latencyMs) || 0),
-            endpoint: node.endpoint ?? '',
-            ip: node.ip ?? '',
-            ips: Array.isArray(node.ips) ? node.ips.filter((value): value is string => typeof value === 'string') : [],
-            viaFallback: Boolean(node.viaFallback),
-            error: node.error ?? '',
-            statusCode: Number(node.statusCode) || 0,
-        })),
-        selected: raw?.selected ?? 'auto',
-        fastest: raw?.fastest ?? '',
-        probedAt: Number(raw?.probedAt) || 0,
     };
 }
 

@@ -124,7 +124,6 @@ export type MobileDocument = {id: string; name: string; size: number; createdAt:
 export type AccountLoginStart = {
     browserOpened?:boolean;
     browserUrl: string;
-    completeUrl?: string;
     loginId: string;
     interval: number;
     expiresAt: number;
@@ -134,30 +133,6 @@ export type AccountLoginPoll = {
     status: 'pending' | 'complete' | 'error' | string;
     message?: string;
     account: AccountStatus;
-};
-
-export type ServiceNodeID = 'auto' | 'official' | 'edgeone';
-export type ServiceNodeOption = {
-    id: ServiceNodeID;
-    baseUrl: string;
-    fallbackUrl?: string;
-};
-export type ServiceNodeProbe = {
-    id: string;
-    available: boolean;
-    latencyMs: number;
-    endpoint?: string;
-    ip?: string;
-    ips?: string[];
-    viaFallback?: boolean;
-    error?: string;
-    statusCode?: number;
-};
-export type ServiceNodeReport = {
-    nodes: ServiceNodeProbe[];
-    selected: string;
-    fastest: string;
-    probedAt: number;
 };
 
 export type PS5Console = {

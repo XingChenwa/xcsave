@@ -24,7 +24,7 @@ var (
 // All store resources use immutable release keys on the configured hub. Never
 // accept a download URL, redirect or local path from a third-party manifest.
 func (d *Desktop) themeResource(path string, limit int, timeout time.Duration) ([]byte, error) {
-	client := &http.Client{Transport: modulehub.ServiceTransport(nil), Timeout: timeout, CheckRedirect: func(*http.Request, []*http.Request) error {
+	client := &http.Client{Timeout: timeout, CheckRedirect: func(*http.Request, []*http.Request) error {
 		return http.ErrUseLastResponse
 	}}
 	base := d.ModuleStoreSettings().URL

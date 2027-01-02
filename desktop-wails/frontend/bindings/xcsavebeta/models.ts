@@ -26,7 +26,6 @@ export interface AccountLoginPoll {
 export interface AccountLoginStart {
     "browserOpened": boolean;
     "browserUrl": string;
-    "completeUrl"?: string;
     "loginId": string;
     "interval": number;
     "expiresAt": number;
@@ -769,41 +768,6 @@ export interface SaveVersion {
 }
 
 export type SectionsResult = gamemodule$0.SectionsResult;
-
-/**
- * ServiceNodeOption is the UI-facing description of a selectable API node.
- */
-export interface ServiceNodeOption {
-    "id": string;
-    "baseUrl": string;
-    "fallbackUrl"?: string;
-}
-
-/**
- * ServiceNodeProbe is one credential-free latency and health result.
- */
-export interface ServiceNodeProbe {
-    "id": string;
-    "available": boolean;
-    "latencyMs": number;
-    "endpoint"?: string;
-    "ip"?: string;
-    "ips"?: string[] | null;
-    "viaFallback"?: boolean;
-    "error"?: string;
-    "statusCode"?: number;
-}
-
-/**
- * ServiceNodeReport is the startup speed test shown before online features use
- * the network. Fastest is empty when neither node answers.
- */
-export interface ServiceNodeReport {
-    "nodes": ServiceNodeProbe[] | null;
-    "selected": string;
-    "fastest": string;
-    "probedAt": number;
-}
 
 export interface StoreModule {
     "capabilities"?: string[] | null;

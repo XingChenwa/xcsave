@@ -3,7 +3,6 @@ package main
 import (
 	"context"
 	"encoding/json"
-	"errors"
 	"fmt"
 	"github.com/wailsapp/wails/v3/pkg/application"
 	"io"
@@ -85,7 +84,7 @@ func storeJSON(ctx context.Context, base, path string, out any) error {
 		return fmt.Errorf("模块与更新服务不可用")
 	}
 	target := modulehub.APIBase(base) + path
-	client := &http.Client{Transport: modulehub.ServiceTransport(nil), Timeout: 20 * time.Second, CheckRedirect: func(req *http.Request, via []*http.Request) error {
+	client := &http.Client{Timeout: 20 * time.Second, CheckRedirect: func(req *http.Request, via []*http.Request) error {
 		original, _ := url.Parse(base)
 		if req.URL.Scheme != original.Scheme || req.URL.Host != original.Host || len(via) > 3 {
 			return fmt.Errorf("服务不能重定向到其他地址")
@@ -98,10 +97,6 @@ func storeJSON(ctx context.Context, base, path string, out any) error {
 	}
 	response, e := client.Do(r)
 	if e != nil {
-		var network *modulehub.ServiceNetworkError
-		if errors.As(e, &network) {
-			return network
-		}
 		return e
 	}
 	defer response.Body.Close()
