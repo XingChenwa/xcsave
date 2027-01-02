@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -46,8 +47,12 @@ func TestServiceNodeSelectionPersistsAndAppliesOnNextDesktop(t *testing.T) {
 	if err != nil || !strings.Contains(string(raw), `"selected":"edgeone"`) {
 		t.Fatalf("preference not persisted: %v %s", err, raw)
 	}
-	if info, err := os.Stat(filepath.Join(dir, "service-node-v1.json")); err != nil || info.Mode().Perm()&0o077 != 0 {
-		t.Fatalf("preference permissions are too broad: %v %v", info, err)
+	if info, err := os.Stat(filepath.Join(dir, "service-node-v1.json")); err != nil {
+		t.Fatalf("preference file missing: %v", err)
+	} else if runtime.GOOS != "windows" && info.Mode().Perm()&0o077 != 0 {
+		// Windows does not expose POSIX mode bits; the file inherits the
+		// per-user profile ACL there instead of the mode passed to WriteFile.
+		t.Fatalf("preference permissions are too broad: %v", info)
 	}
 	_ = newDesktopWithLogs(newClientLog(dir))
 	if got := modulehub.SelectedServiceNode(); got != modulehub.ServiceNodeEdgeOne {
@@ -187,8 +192,21 @@ func TestDesktopProbeReportsBothNodes(t *testing.T) {
 		}
 	})
 	report := d.ProbeServiceNodes()
-	if len(report.Nodes) != 2 || report.Selected != modulehub.ServiceNodeEdgeOne || report.Fastest != modulehub.ServiceNodeEdgeOne || report.ProbedAt == 0 {
+	if len(report.Nodes) != 2 || report.Selected != modulehub.ServiceNodeEdgeOne || report.ProbedAt == 0 {
 		t.Fatalf("unexpected report: %+v", report)
+	}
+	// DNS lookup happens before the mocked transport, so its real latency varies
+	// by platform and network. Assert the reported fastest matches the measured
+	// minimum rather than assuming the zero-delay mock always wins.
+	fastest := ""
+	var fastestLatency int64
+	for _, node := range report.Nodes {
+		if node.Available && (fastest == "" || node.LatencyMS < fastestLatency) {
+			fastest, fastestLatency = node.ID, node.LatencyMS
+		}
+	}
+	if fastest == "" || report.Fastest != fastest {
+		t.Fatalf("fastest node does not match measured latencies: fastest=%q %+v", fastest, report)
 	}
 	if !report.Nodes[0].Available || !report.Nodes[1].Available || report.Nodes[0].LatencyMS < 15 || report.Nodes[0].Endpoint != "https://api.xcsave.fun/v2/healthz" || report.Nodes[1].Endpoint != "https://savecdn.uuze.cn/v3/healthz" {
 		t.Fatalf("unexpected node probes: %+v", report.Nodes)
